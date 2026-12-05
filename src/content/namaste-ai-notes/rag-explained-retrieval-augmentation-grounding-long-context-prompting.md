@@ -60,8 +60,6 @@ And the same question asked to ChatGPT, DeepSeek, or Gemini — no one can answe
 
 Below, you can see in the screenshot that I asked about MongoDB installation, and it answered with the exact timestamp. AI is answering, but using my private information!
 
- 
-
 ![](/images/namaste-ai/ss2-s4.png)
 
 So, the AI model gets connected to documents and lots of information that is not publicly available, which the company provides so it can act on that information!
@@ -90,8 +88,6 @@ But for now, understand what problems RAG is solving.
 
 ### What is RAG?
 
- 
-
 ![](/images/namaste-ai/ss-3-rag-.jpg)
 
 Ohk, ohk! Let's go more academic! He he.
@@ -112,8 +108,6 @@ So, Augmenting means we are enhancing something.
 
 So overall, it means there is private information, we need to retrieve relevant information from it, enhance it, and generate an answer.
 
- 
-
 ![](/images/namaste-ai/ss4-s4-exmaplained.png)
 
 So, from the above image, you can relate to the main theme. The prompt was, "How many leaves can I take in a month?"
@@ -128,8 +122,6 @@ Now you got the RAG pipeline as well!
 
 ### What is Grounding ?
 
- 
-
 ![](/images/namaste-ai/ss6-grounidng.png)
 
 So, one thing we need to remember is that when we ask any question, an LLM answers from what it has already learned or has in its memory, and it tries to use the same knowledge.
@@ -143,8 +135,6 @@ When you ask an LLM for a definition, sometimes it gives you a simple answer wit
 Suppose we ask, "Where can we find the Namaste AI digital notes?" You will not get a random answer. You will get the correct answer with the right link and proper grounding with evidence.
 
 See the screenshot below.
-
- 
 
 ![](/images/namaste-ai/ss5-heyashu.png)
 
@@ -186,7 +176,7 @@ But a Resume Reviewer requires more from the model, changing the model's behavio
 
 Correct? Read the entire paragraph again, and you will understand.
 
-**Retrieval-Augmented Generation (RAG) pulls fresh, external data into an LLM's prompt at query time without changing the model itself, while fine-tuning retrains the model's weights on specialized examples to change how it behaves, formats outputs, or handles a domain**. Think of RAG as an **open-book exam** (looking up facts on the fly) and fine-tuning as **studying for the exam** (baking patterns and behavior into memory) thsi si impronat intevrie urestin goi and read more about it, 
+**Retrieval-Augmented Generation (RAG) pulls fresh, external data into an LLM's prompt at query time without changing the model itself, while fine-tuning retrains the model's weights on specialized examples to change how it behaves, formats outputs, or handles a domain**. Think of RAG as an **open-book exam** (looking up facts on the fly) and fine-tuning as **studying for the exam** (baking patterns and behavior into memory) This is an important interview question. Go and read more about i
 
 ### RAG vs Long context Prompting
 
