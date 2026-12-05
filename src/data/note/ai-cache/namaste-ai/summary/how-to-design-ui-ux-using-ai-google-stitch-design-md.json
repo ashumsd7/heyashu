@@ -1,0 +1,41 @@
+{
+  "intro": "Before writing frontend code, this episode covers AI-assisted UI/UX design using Google Stitch, `DESIGN.md`, and ChatGPT visual mockups. It explains how a consistent design system keeps multi-screen apps cohesive and how `DESIGN.md` acts as a rulebook for AI coding and design tools.",
+  "sections": [
+    {
+      "heading": "Why a design system comes before coding",
+      "definition": "UI/UX is a distinct discipline—designing wireframes, visual hierarchy, colors, and consistent components before coding prevents mismatched screens.",
+      "points": [
+        "Traditionally designers built wireframes and mockups manually in tools like Figma before handing off to developers",
+        "Make My Marriage needs distinct page types: a SaaS landing page, a dedicated public wedding page, and the planner dashboard",
+        "AI speeds up UI exploration, but you still need to supply clear product context and style direction"
+      ]
+    },
+    {
+      "heading": "Google Stitch",
+      "definition": "Google Stitch is an AI-powered UI design tool from Google Labs that converts text prompts, sketches, or screenshots into responsive multi-screen user interfaces and front-end code.",
+      "points": [
+        "Generate multi-screen mockups and design systems without needing deep manual Figma expertise",
+        "Use 'Start with your design' to attach visual references or a `DESIGN.md` file",
+        "Iterate on colors, taglines, and layouts before exporting or coding"
+      ]
+    },
+    {
+      "heading": "What is DESIGN.md?",
+      "definition": "`DESIGN.md` is a concise text cheat sheet that tells AI tools and coding assistants exactly how your app should look—covering colors, typography, spacing rules, and visual style.",
+      "points": [
+        "Works like handing a one-page style rulebook to a new designer so AI doesn't guess",
+        "Keeps screens consistent across generated pages and components",
+        "You can ask ChatGPT to draft a `DESIGN.md` or color/tagline prompt based on reference apps in your category"
+      ]
+    },
+    {
+      "heading": "Prototyping with ChatGPT + Stitch",
+      "definition": "Combine ChatGPT for brainstorming visual direction, copy, and color themes with Google Stitch for structured multi-screen wireframes.",
+      "points": [
+        "Explore landing page and wedding page concepts in ChatGPT first",
+        "Tweak color codes and taglines, then feed a refined prompt into Google Stitch",
+        "Once screens feel right, you are ready to scaffold the codebase"
+      ]
+    }
+  ]
+}

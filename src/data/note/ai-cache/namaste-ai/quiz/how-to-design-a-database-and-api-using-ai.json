@@ -1,0 +1,116 @@
+{
+  "topic": "How to Design a Database & API Using AI",
+  "description": "Check your knowledge of Database Design Documents, the Make My Marriage MongoDB relationships, soft vs hard delete, and Specification-Driven Development (SDD).",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a Database Design Document (DDD)?",
+      "options": [
+        "A CSS color palette guide",
+        "A formal blueprint outlining database structure, relationships, constraints, and organization",
+        "A git commit history log"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A DDD translates high-level requirements into a concrete database plan showing collections, fields, constraints, and relationships."
+    },
+    {
+      "id": 2,
+      "question": "Which entity acts as the central parent record in Make My Marriage's database?",
+      "options": [
+        "Wedding (`wedding_id`)",
+        "Shopping Item (`item_id`)",
+        "Photo Thumbnail (`thumb_id`)"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Wedding is the central parent record; most collections include `wedding_id` to know which wedding the data belongs to."
+    },
+    {
+      "id": 3,
+      "question": "How are users and their roles (Admin, Manager, Member) connected to a wedding?",
+      "options": [
+        "Stored inside browser localStorage only",
+        "Through the `wedding_members` collection",
+        "Duplicated inside every guest photo"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Users connect to weddings via `wedding_members`, which stores their role such as Admin, Manager, or Member."
+    },
+    {
+      "id": 4,
+      "question": "If the same guest is invited to multiple events, how does the DB avoid duplicating guest data?",
+      "options": [
+        "It stores the guest once in `guests` and uses `event_attendance` to link `guest_id` and `event_id` with RSVP status",
+        "It creates a separate `guests` table for every event",
+        "It stores all guests in a single comma-separated string"
+      ],
+      "correctAnswer": 0,
+      "explanation": "`guests` holds each guest once, while `event_attendance` joins the guest with specific events and tracks RSVP/status."
+    },
+    {
+      "id": 5,
+      "question": "Which collection links vendors to multiple wedding events?",
+      "options": [
+        "`event_attendance`",
+        "`vendor_event_links`",
+        "`wedding_members`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Vendors are stored once for the wedding and connected to multiple events through `vendor_event_links`."
+    },
+    {
+      "id": 6,
+      "question": "In this architecture, who validates relationships and permissions for MongoDB?",
+      "options": [
+        "FastAPI on the backend",
+        "The browser's CSS engine",
+        "GCS image buckets"
+      ],
+      "correctAnswer": 0,
+      "explanation": "MongoDB stores the documents, while FastAPI manages and validates relationships and access permissions."
+    },
+    {
+      "id": 7,
+      "question": "What is the difference between a soft delete and a hard delete?",
+      "options": [
+        "Hard delete hides a record temporarily; soft delete wipes the disk",
+        "Hard delete permanently erases data; soft delete hides it by updating a flag like `is_deleted`",
+        "There is no difference"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Soft delete marks a record inactive (e.g., `is_deleted: true`) so history stays intact and records can be restored, whereas hard delete erases it permanently."
+    },
+    {
+      "id": 8,
+      "question": "Why does the episode note a tradeoff with keeping soft-deleted data forever?",
+      "options": [
+        "Stored data still consumes space and costs money with your database provider",
+        "Soft delete automatically breaks all APIs",
+        "MongoDB does not support boolean fields"
+      ],
+      "correctAnswer": 0,
+      "explanation": "While soft delete is safer and good practice for preserving links, storing old data incurs provider storage costs—so choose intentionally what to soft vs hard delete."
+    },
+    {
+      "id": 9,
+      "question": "What is Specification-Driven Development (SDD)?",
+      "options": [
+        "Writing code immediately with zero documentation",
+        "Defining requirements and technical specifications (PRD, Architecture, DB, API) clearly first, then using them to guide development",
+        "Only writing tests after deployment"
+      ],
+      "correctAnswer": 1,
+      "explanation": "SDD means building clear specifications upfront (PRD, System Design, DB Design, API Design) so development follows an accurate blueprint."
+    },
+    {
+      "id": 10,
+      "question": "What comes right after the Database Design Document in this episode?",
+      "options": [
+        "Creating the API Design Document",
+        "Buying a domain name",
+        "Deleting the PRD"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Once the Database Design is ready, you prompt AI to create the API Design Document before moving on to UI/UX."
+    }
+  ]
+}

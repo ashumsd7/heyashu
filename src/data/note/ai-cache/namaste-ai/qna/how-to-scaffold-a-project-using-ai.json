@@ -1,0 +1,51 @@
+{
+  "topic": "How to Scaffold a Project Using AI",
+  "description": "Q&A on environment setup, `docs/` specification context, AI project scaffolding, and the Maker-Checker governance pattern.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What tools should be ready before scaffolding a project with AI?",
+      "answer": "Node.js, Git, a GitHub (or Bitbucket) account with an initialized repo, and an AI-enabled IDE such as VS Code with the Codex extension or Cursor."
+    },
+    {
+      "id": 2,
+      "question": "What is the difference between Git and GitHub?",
+      "answer": "Git is the version control tool running locally to track and manage code changes. GitHub is a remote code-hosting platform where you push your Git repository for backup and collaboration."
+    },
+    {
+      "id": 3,
+      "question": "Why put PRD, System Design, Database Design, and API Design files inside `docs/`?",
+      "answer": "Keeping all four specifications in `docs/` inside the repository gives your AI IDE direct access to the complete architecture and requirements before it writes a single line of application code."
+    },
+    {
+      "id": 4,
+      "question": "Why ask the AI IDE to read and summarize `docs/` before scaffolding?",
+      "answer": "It lets you verify that the AI actually parsed every document accurately—for example catching binary/compressed PDFs that failed to extract—before it generates folders or code."
+    },
+    {
+      "id": 5,
+      "question": "What is scaffolding?",
+      "answer": "Scaffolding is an automated technique that sets up a project's initial skeleton—directory layout (`frontend/`, `backend/`, `docs/`), config files (`.gitignore`, `.env.example`, `docker-compose.yml`, `README.md`), and minimal working starter code."
+    },
+    {
+      "id": 6,
+      "question": "Why shouldn't you ask AI to generate the entire application in one prompt?",
+      "answer": "Asking for everything at once creates huge, hard-to-verify code. Scaffolding the folder structure and a working baseline first keeps the project organized and easy to validate step by step."
+    },
+    {
+      "id": 7,
+      "question": "How can ChatGPT and your AI IDE work together during scaffolding?",
+      "answer": "You can give your four docs to ChatGPT to craft a structured lead-architect scaffolding prompt, then pass that prompt to your AI IDE to plan and generate the repository skeleton."
+    },
+    {
+      "id": 8,
+      "question": "What is the Maker-Checker concept in AI development?",
+      "answer": "Maker-Checker is a security and governance control pattern where the entity generating code or executing tool calls (the Maker) is strictly separated from the entity validating and approving those changes (the Checker)."
+    },
+    {
+      "id": 9,
+      "question": "Why follow standard folder structures when scaffolding?",
+      "answer": "Even though no single layout is mandatory, standard conventions make the repository predictable and easy for teammates, contributors, and future readers to navigate."
+    }
+  ]
+}

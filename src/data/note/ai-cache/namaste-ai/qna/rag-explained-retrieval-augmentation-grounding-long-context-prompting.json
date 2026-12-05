@@ -1,0 +1,56 @@
+{
+  "topic": "RAG Explained: Retrieval, Augmentation, Grounding & Long-Context Prompting",
+  "description": "Q&A on how RAG works, Grounding, RAG vs Fine-Tuning, and RAG vs Long-Context Prompting.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is RAG (Retrieval-Augmented Generation) in simple terms?",
+      "answer": "RAG is a technique that lets an LLM pull fresh, private, or specialized facts from an external knowledge source (like company docs or a database) and attach them to your prompt before generating an answer."
+    },
+    {
+      "id": 2,
+      "question": "What are the three steps of a RAG pipeline?",
+      "answer": "1) Retrieval: fetch relevant passages from external documents/data. 2) Augmentation: attach those retrieved passages to the user's prompt as extra context. 3) Generation: the LLM generates an answer grounded in that context."
+    },
+    {
+      "id": 3,
+      "question": "What problems does RAG solve for LLMs?",
+      "answer": "It solves the knowledge cutoff (adding new/private info without retraining), reduces hallucinations by giving evidence, and avoids scalability/cost/context-window limits of dumping huge datasets into every prompt."
+    },
+    {
+      "id": 4,
+      "question": "Does RAG eliminate hallucinations completely?",
+      "answer": "No. Providing accurate retrieved context significantly reduces hallucinations, but it does not eliminate them 100%—models can still misinterpret context or make mistakes."
+    },
+    {
+      "id": 5,
+      "question": "How do the wedding manager and Amazon Support analogies explain RAG?",
+      "answer": "A wedding manager knows general event planning (like an LLM's pre-training), but needs your specific guest list and venue details (external data) to answer your questions. Similarly, generic ChatGPT can't track your Amazon order, while Amazon Support connected to order data via RAG can."
+    },
+    {
+      "id": 6,
+      "question": "What is Grounding, and what are its benefits?",
+      "answer": "Grounding means anchoring an LLM's response to specific retrieved source material and verifiable evidence rather than relying only on memorized training weights. It reduces hallucinations, improves accuracy, enables source verification, builds trust, and makes AI more reliable."
+    },
+    {
+      "id": 7,
+      "question": "What is the key difference between RAG and Fine-Tuning?",
+      "answer": "RAG pulls external data into the prompt at query time without modifying the model (like an open-book exam). Fine-tuning retrains the model's weights on specialized examples to change its behavior, style, or formatting (like studying for an exam)."
+    },
+    {
+      "id": 8,
+      "question": "How do you decide whether to use RAG or Fine-Tuning?",
+      "answer": "If you want to provide extra, fresh, or permission-controlled knowledge (such as a course timestamp chatbot), use RAG. If you want to change the model's behavior or domain output style (such as a Resume Reviewer), use Fine-Tuning."
+    },
+    {
+      "id": 9,
+      "question": "What is Long-Context Prompting, and when is it enough without RAG?",
+      "answer": "Long-context prompting structures large inputs (like a full PDF, codebase, or contract) directly inside an LLM's context window. For summarizing one PDF or comparing two insurance policies, long-context prompting alone is sufficient."
+    },
+    {
+      "id": 10,
+      "question": "When do you need RAG instead of—or together with—Long-Context Prompting?",
+      "answer": "When querying across hundreds or thousands of documents (e.g., 1,000 docs or 100 GB of data), you need RAG retrieval to select only relevant pieces. RAG and Long-Context Prompting also complement each other: retrieval picks relevant sources, and a large context window lets the LLM examine more of them together."
+    }
+  ]
+}

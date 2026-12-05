@@ -1,0 +1,56 @@
+{
+  "topic": "AI-Powered Project Planning: From Ideation to PRD",
+  "description": "Q&A on turning an initial project idea into a detailed PRD using conversational AI and structured brainstorming.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What problem does the 'Make My Marriage' project solve?",
+      "answer": "Indian weddings involve juggling events, guests, RSVPs, vendors, payments, tasks, shopping, invitations, and photos across many family members. Make My Marriage acts as a central Wedding Operating System to organize all of it in one place."
+    },
+    {
+      "id": 2,
+      "question": "Why is voice-to-text recommended during project ideation with ChatGPT?",
+      "answer": "Speaking your thoughts with speech-to-text saves time and lets you naturally explain rich domain details and edge cases instead of writing short, incomplete text prompts."
+    },
+    {
+      "id": 3,
+      "question": "How can you make AI produce a stronger PRD during brainstorming?",
+      "answer": "Read AI's feedback carefully, invite the LLM to ask you clarifying questions about gaps in your idea, answer those questions, and filter/finalize the feature list before asking it to write the PRD."
+    },
+    {
+      "id": 4,
+      "question": "What are the main feature modules planned for Make My Marriage?",
+      "answer": "Auth & Wedding Setup, Organiser Management, Multiple Events (Haldi, Mehndi, Sangeet, Wedding, Reception, plus custom events), Wedding Dashboard, Task Planner, Expense Tracker, Guest & Event-Level Management, Digital Invitations, RSVP & Reminders, Public Wedding Website, Live Stream, Photo Gallery, and an interactive demo wedding."
+    },
+    {
+      "id": 5,
+      "question": "How does guest access work without forcing every guest to sign up?",
+      "answer": "Only the primary admin and family organizers log in (via Google accounts). Guests do not need accounts—they can view public wedding websites, submit RSVPs, and upload photos via a QR-code upload page."
+    },
+    {
+      "id": 6,
+      "question": "What is a PRD (Product Requirements Document)?",
+      "answer": "A PRD is a written blueprint for a product or feature. It serves as a single guide explaining what is being built, why it is being built, and how it should work."
+    },
+    {
+      "id": 7,
+      "question": "Why is planning and finalizing the PRD important before coding with AI?",
+      "answer": "If requirements are unclear, you end up asking AI to make repeated heavy changes during coding—wasting tokens, time, and introducing bugs. Thorough planning keeps development focused."
+    },
+    {
+      "id": 8,
+      "question": "Should you strictly copy AI's suggested features as-is?",
+      "answer": "No. Use your own creativity—keep what fits your product, omit what doesn't, and focus on understanding the thought process rather than mimicking someone else's exact flow."
+    },
+    {
+      "id": 9,
+      "question": "What happens after you download or generate the first version of a PRD?",
+      "answer": "You read through it, spot missing details or unwanted features, and ask AI for modifications until the document accurately represents what you want to hand off to System Design."
+    },
+    {
+      "id": 10,
+      "question": "Which step in the SDLC comes right after the PRD?",
+      "answer": "System Design (Architecture), where the PRD requirements are translated into tech stack, storage, API, and deployment decisions."
+    }
+  ]
+}

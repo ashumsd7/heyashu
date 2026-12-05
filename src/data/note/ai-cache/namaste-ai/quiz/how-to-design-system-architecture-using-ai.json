@@ -1,0 +1,116 @@
+{
+  "topic": "How to Design a System Architecture Using AI",
+  "description": "Test your understanding of modular monolith design, Next.js + FastAPI + MongoDB Atlas, signed URLs for GCS/S3, Resend email limits, and architectural planning.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In the episode's workflow, moving from PRD to System Architecture shifts your role from:",
+      "options": [
+        "QA Tester to Graphic Designer",
+        "Project Manager to Engineering Lead/Developer",
+        "Database Admin to End User"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Creating the PRD is Project Manager work; deciding architecture, tech stack, and flows is the Engineering Lead's responsibility."
+    },
+    {
+      "id": 2,
+      "question": "What architecture style was chosen for Make My Marriage?",
+      "options": [
+        "20 separate microservices from day one",
+        "A modular monolithic system with clear module boundaries",
+        "A static HTML-only site with no backend"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A modular monolith keeps deployment simple early on while maintaining clear boundaries so modules can be separated later if needed."
+    },
+    {
+      "id": 3,
+      "question": "Which stack powers the main application flow in the System Design summary?",
+      "options": [
+        "Next.js → FastAPI (Python) → MongoDB Atlas",
+        "Angular → PHP → SQLite",
+        "Flutter → Ruby on Rails → Redis only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The core flow in the design summary is Next.js (frontend) → FastAPI (backend/API) → MongoDB Atlas (database)."
+    },
+    {
+      "id": 4,
+      "question": "Why shouldn't physical photo files be stored directly inside MongoDB?",
+      "options": [
+        "MongoDB cannot store text URLs",
+        "Databases are meant for structured application data and file URLs/metadata, while object storage (GCS/S3) handles media files",
+        "Images can only be stored in browser cookies"
+      ],
+      "correctAnswer": 1,
+      "explanation": "MongoDB stores URLs and metadata, while actual photos and documents live in Google Cloud Storage (GCS) or S3, optionally served via CDN."
+    },
+    {
+      "id": 5,
+      "question": "How are guest QR photo uploads secured against spam?",
+      "options": [
+        "By using an open, permanent public URL",
+        "FastAPI generates token-based expiring signed/presigned URLs for direct upload to GCS",
+        "Guests must mail a USB drive"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Expiring signed/presigned URLs let authorized guests upload within a limited window without needing a login and without exposing an open spam target."
+    },
+    {
+      "id": 6,
+      "question": "Which email provider and free-tier limit are noted in the architecture?",
+      "options": [
+        "Resend API, offering 100 emails/day free",
+        "Gmail POP3, unlimited bulk blasts",
+        "MongoDB Mailer"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The architecture uses Resend APIs (100 emails/day free) and notes that sending 1,000 emails at once requires careful design rather than naive looping."
+    },
+    {
+      "id": 7,
+      "question": "Which external API is used for Vendor Discovery?",
+      "options": [
+        "Stripe Billing API",
+        "Google Maps / Places APIs",
+        "GitHub GraphQL API"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Vendor discovery uses Google Maps/Places APIs so users can find nearby photographers, caterers, decorators, and venues."
+    },
+    {
+      "id": 8,
+      "question": "What does Amazon EC2 refer to in the deployment section?",
+      "options": [
+        "A CSS framework",
+        "A virtual server in AWS cloud that lets you run applications on demand",
+        "A MongoDB query language"
+      ],
+      "correctAnswer": 1,
+      "explanation": "An Amazon EC2 instance is an AWS virtual server; the notes mention starting on platforms like Vercel/Netlify and optionally learning migration to AWS EC2 later."
+    },
+    {
+      "id": 9,
+      "question": "If you are unsure about choosing tools during system design with AI, what should you do?",
+      "options": [
+        "Guess randomly and never ask questions",
+        "Ask the LLM to ask you clarifying questions so it can recommend the right stack",
+        "Skip system design completely"
+      ],
+      "correctAnswer": 1,
+      "explanation": "You can prompt ChatGPT/AI to interview you with questions about scale, preferences, and constraints to finalize the architecture properly."
+    },
+    {
+      "id": 10,
+      "question": "What is the key takeaway note at the end of the episode?",
+      "options": [
+        "The more time you spend designing and discussing with AI upfront, the less time you spend debugging later",
+        "System design diagrams can never change once drawn",
+        "Skip architecture and jump straight to CSS"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Spending time upfront to clarify every feature's 'who and what' reduces bugs and rework during coding."
+    }
+  ]
+}

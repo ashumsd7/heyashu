@@ -1,0 +1,56 @@
+{
+  "topic": "How to Design a Database & API Using AI",
+  "description": "Q&A on Database Design Documents, MongoDB relationship modeling with `wedding_id`, soft vs hard deletes, API design, and Specification-Driven Development.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a Database Design Document (DDD)?",
+      "answer": "A DDD is a formal technical blueprint describing the structure, collections/tables, relationships, constraints, and organization of a database system before implementation."
+    },
+    {
+      "id": 2,
+      "question": "How is the Make My Marriage database structured around `wedding_id`?",
+      "answer": "Wedding is the central parent entity. Almost every related collection—events, guests, tasks, shopping items, expenses, vendors, invitations, photos, and documents—stores `wedding_id` to tie records to that wedding."
+    },
+    {
+      "id": 3,
+      "question": "How does the database avoid duplicating guests and vendors across events?",
+      "answer": "Guests and vendors are each stored once per wedding. Junction/link collections—`event_attendance` (connecting `guest_id` + `event_id` with RSVP status) and `vendor_event_links` (connecting `vendor_id` + `event_id`)—handle many-to-many links."
+    },
+    {
+      "id": 4,
+      "question": "How are user permissions modeled in the database?",
+      "answer": "Users connect to weddings through `wedding_members`, which links `user_id` and `wedding_id` and stores their role (Admin, Manager, or Member). FastAPI enforces those permissions on requests."
+    },
+    {
+      "id": 5,
+      "question": "What does MongoDB store for photos and documents?",
+      "answer": "MongoDB does not store the binary files themselves; it stores metadata and file paths/URLs pointing to Google Cloud Storage (GCS)."
+    },
+    {
+      "id": 6,
+      "question": "What is the difference between hard delete and soft delete?",
+      "answer": "Hard delete permanently removes a record from the database, making recovery impossible. Soft delete keeps the record in the database and hides it from active views using a flag such as `is_deleted: true`."
+    },
+    {
+      "id": 7,
+      "question": "Why is soft delete useful in a wedding management app?",
+      "answer": "If a guest cancels or an item is removed by mistake, soft deleting preserves relational links (events, expenses, RSVPs) and allows easy restoration without breaking database history."
+    },
+    {
+      "id": 8,
+      "question": "When might you still consider hard delete?",
+      "answer": "Keeping every deleted record forever increases database storage size and provider cost, so you decide per entity what needs soft-delete auditability versus permanent removal."
+    },
+    {
+      "id": 9,
+      "question": "What is Specification-Driven Development (SDD)?",
+      "answer": "SDD is the practice of first creating detailed requirements and technical specifications—PRD, System Design, Database Design, and API Design—and then using those documents to guide AI and developer implementation."
+    },
+    {
+      "id": 10,
+      "question": "Why should you treat V1 of your AI-generated DB and API design as iterative?",
+      "answer": "Even well-prompted V1 documents may have small mistakes or missing fields. Understanding the relationships lets you spot issues and refine the docs cleanly before and during coding."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "topic": "How to Scaffold a Project Using AI",
+  "description": "Check your understanding of Git/GitHub setup, using a `docs/` folder for AI context, project scaffolding, and the Maker-Checker pattern.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Step 0 before writing or scaffolding project code?",
+      "options": [
+        "Deploy an empty folder to AWS",
+        "Install Node.js/Git, initialize a GitHub repository, and open it in your AI IDE",
+        "Delete your design documents"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Step 0 sets up your AI IDE, Node.js, Git, and a GitHub repository so all code changes are version-controlled from the start."
+    },
+    {
+      "id": 2,
+      "question": "What is the role of Git vs GitHub?",
+      "options": [
+        "Git is a version control tool for tracking code changes; GitHub is a hosting platform for repositories",
+        "Git is a CSS library; GitHub is a database",
+        "They are identical names for VS Code"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Git manages local version control, while platforms like GitHub or Bitbucket host the remote repository."
+    },
+    {
+      "id": 3,
+      "question": "Why were the 4 specification PDFs placed in a `docs/` folder inside the repo?",
+      "options": [
+        "So the AI IDE can read the PRD, System Design, DB, and API docs as direct context",
+        "Because Next.js requires PDFs to compile CSS",
+        "To hide them from Git"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Putting PRD, System Design, Database Design, and API Design in `docs/` lets the AI IDE inspect the specs before scaffolding."
+    },
+    {
+      "id": 4,
+      "question": "Before telling the AI IDE to write code, what should you ask it to do first?",
+      "options": [
+        "Build every feature in one prompt",
+        "Read and understand the `docs/` files and plan the folder structure first",
+        "Rewrite the PRD from memory"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Having the IDE read and summarize `docs/` first verifies it understood all specifications (and flags issues like unreadable compressed PDFs) before coding."
+    },
+    {
+      "id": 5,
+      "question": "What is 'scaffolding' in software development?",
+      "options": [
+        "Deleting unused database rows",
+        "Creating the basic skeleton, folder layout, and starter code for a project or feature",
+        "Writing end-user marketing copy"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Scaffolding quickly builds the foundational folder structure (`frontend/`, `backend/`, `docs/`, config files) and starter code before full features."
+    },
+    {
+      "id": 6,
+      "question": "Why should you follow standard folder conventions (like `frontend/`, `backend/`, `docs/`, `README.md`)?",
+      "options": [
+        "So other developers and contributors can easily understand and navigate the repository",
+        "Because GitHub rejects non-standard folder names",
+        "Because `docker-compose.yml` only works with uppercase names"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Even though no single folder layout is 'perfect', standard conventions make the repo immediately clear for collaborators and learners."
+    },
+    {
+      "id": 7,
+      "question": "What happened when the IDE tried reading the compressed Database Design PDF in the episode?",
+      "options": [
+        "It silently guessed fake schemas without saying anything",
+        "It reported that the PDF had binary/compressed streams and noted it fell back to System Design §3",
+        "It deleted the `docs/` folder"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Asking the IDE to read and summarize `docs/` first surfaced that the compressed PDF didn't extract cleanly—showing why checking AI's understanding matters."
+    },
+    {
+      "id": 8,
+      "question": "What is the 'Maker-Checker' pattern in AI software development?",
+      "options": [
+        "Using one account for both writing and auto-deploying with zero review",
+        "Strictly separating the entity that generates code/changes (Maker) from the entity that validates and approves them (Checker)",
+        "A database backup schedule"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Maker-Checker is a security and governance pattern where code generation (Maker) is separated from validation and approval (Checker)."
+    },
+    {
+      "id": 9,
+      "question": "What should you confirm once scaffolding finishes?",
+      "options": [
+        "That the skeleton app runs cleanly on localhost before layering on features",
+        "That every future feature is already 100% finished",
+        "That `.gitignore` is deleted"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Verify the scaffolded frontend/backend skeleton runs properly on localhost and commit/push the milestone before building full features."
+    }
+  ]
+}

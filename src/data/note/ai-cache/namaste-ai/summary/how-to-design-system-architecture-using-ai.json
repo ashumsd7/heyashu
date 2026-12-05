@@ -1,0 +1,43 @@
+{
+  "intro": "Once the PRD is finalized, you transition from Project Manager to Engineering Lead. This episode shows how to use AI to design a modular monolithic system architecture (Next.js, FastAPI, MongoDB Atlas, Google Cloud Storage, Resend, and Vercel/EC2) while questioning every flow—from media uploads to mass emails—before writing code.",
+  "sections": [
+    {
+      "heading": "Moving from PRD to System Architecture",
+      "definition": "Handing the PRD to AI with clear preferences (monolith vs microservices, frontend, backend, database, storage) produces a visual architecture diagram and technical baseline.",
+      "points": [
+        "Choose a modular monolithic system with clear module boundaries so parts can be split later if needed",
+        "Ask your LLM to ask you clarifying questions when you are unsure about tech stack choices",
+        "Every feature in the PRD should map to 'who' and 'what' service handles it"
+      ]
+    },
+    {
+      "heading": "Chosen tech stack & integrations",
+      "definition": "The Make My Marriage architecture separates application data, media storage, authentication, maps, live video, and email into clear responsibilities.",
+      "points": [
+        "Frontend: Next.js | Backend/API: FastAPI (Python) | Database: MongoDB Atlas (free tier)",
+        "Core request flow: Next.js → FastAPI → MongoDB Atlas",
+        "External integrations: Google OAuth (organizers), Google Maps/Places API (vendor discovery), YouTube Live, and Resend (100 free emails/day)",
+        "Deployment baseline: start simple (e.g., Vercel or single monolithic environment) with optional migration to AWS EC2 later"
+      ]
+    },
+    {
+      "heading": "Media storage & secure guest uploads",
+      "definition": "Databases like MongoDB should store URLs and metadata—not raw photo binaries. Object storage (GCS or S3) paired with signed URLs handles media safely.",
+      "points": [
+        "Store photos/documents in Google Cloud Storage (GCS) or S3, and save only URLs/metadata in MongoDB",
+        "Media upload flow: FastAPI → signed/presigned expiring URL → GCS (with optional Cloud CDN later)",
+        "Never expose a permanently open public upload URL—expiring token-based signed URLs prevent database/storage spam",
+        "Guests upload wedding photos via QR code without needing an account"
+      ]
+    },
+    {
+      "heading": "Why architecture discussions save debugging time",
+      "definition": "Questioning bottlenecks early—like whether sending 1,000 emails in one loop is wise—prevents costly rewrites later.",
+      "points": [
+        "More time spent planning and questioning AI upfront means less time debugging later",
+        "Architecture is a baseline: providers or libraries may evolve during implementation for cost, security, or performance",
+        "Focus on understanding the reasoning behind decisions rather than copying diagrams blindly"
+      ]
+    }
+  ]
+}

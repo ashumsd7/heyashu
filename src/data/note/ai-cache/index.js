@@ -7,6 +7,13 @@ import transformerSummary from "./namaste-ai/summary/how-llms-work-transformers-
 import learnSummary from "./namaste-ai/summary/how-ai-models-learn-parameters-training-prediction.json";
 import assistantSummary from "./namaste-ai/summary/how-ai-models-become-assistants-pre-training-to-post-training.json";
 import reasonSummary from "./namaste-ai/summary/how-ai-learns-to-reason-reward-models-thinking.json";
+import s2SdlcSummary from "./namaste-ai/summary/ai-powered-software-development-sdlc-tools-ai-coding.json";
+import s2PrdSummary from "./namaste-ai/summary/ai-powered-project-planning-from-ideation-to-prd.json";
+import s2ArchSummary from "./namaste-ai/summary/how-to-design-system-architecture-using-ai.json";
+import s2DbApiSummary from "./namaste-ai/summary/how-to-design-a-database-and-api-using-ai.json";
+import s2UiUxSummary from "./namaste-ai/summary/how-to-design-ui-ux-using-ai-google-stitch-design-md.json";
+import s2ScaffoldSummary from "./namaste-ai/summary/how-to-scaffold-a-project-using-ai.json";
+import s4RagSummary from "./namaste-ai/summary/rag-explained-retrieval-augmentation-grounding-long-context-prompting.json";
 
 import welcomeQuiz from "./namaste-ai/quiz/welcome-to-namaste-ai-notes.json";
 import historyQuiz from "./namaste-ai/quiz/complete-artificial-intelligence-history.json";
@@ -17,6 +24,13 @@ import transformerQuiz from "./namaste-ai/quiz/how-llms-work-transformers-attent
 import learnQuiz from "./namaste-ai/quiz/how-ai-models-learn-parameters-training-prediction.json";
 import assistantQuiz from "./namaste-ai/quiz/how-ai-models-become-assistants-pre-training-to-post-training.json";
 import reasonQuiz from "./namaste-ai/quiz/how-ai-learns-to-reason-reward-models-thinking.json";
+import s2SdlcQuiz from "./namaste-ai/quiz/ai-powered-software-development-sdlc-tools-ai-coding.json";
+import s2PrdQuiz from "./namaste-ai/quiz/ai-powered-project-planning-from-ideation-to-prd.json";
+import s2ArchQuiz from "./namaste-ai/quiz/how-to-design-system-architecture-using-ai.json";
+import s2DbApiQuiz from "./namaste-ai/quiz/how-to-design-a-database-and-api-using-ai.json";
+import s2UiUxQuiz from "./namaste-ai/quiz/how-to-design-ui-ux-using-ai-google-stitch-design-md.json";
+import s2ScaffoldQuiz from "./namaste-ai/quiz/how-to-scaffold-a-project-using-ai.json";
+import s4RagQuiz from "./namaste-ai/quiz/rag-explained-retrieval-augmentation-grounding-long-context-prompting.json";
 
 import welcomeQna from "./namaste-ai/qna/welcome-to-namaste-ai-notes.json";
 import historyQna from "./namaste-ai/qna/complete-artificial-intelligence-history.json";
@@ -27,6 +41,13 @@ import transformerQna from "./namaste-ai/qna/how-llms-work-transformers-attentio
 import learnQna from "./namaste-ai/qna/how-ai-models-learn-parameters-training-prediction.json";
 import assistantQna from "./namaste-ai/qna/how-ai-models-become-assistants-pre-training-to-post-training.json";
 import reasonQna from "./namaste-ai/qna/how-ai-learns-to-reason-reward-models-thinking.json";
+import s2SdlcQna from "./namaste-ai/qna/ai-powered-software-development-sdlc-tools-ai-coding.json";
+import s2PrdQna from "./namaste-ai/qna/ai-powered-project-planning-from-ideation-to-prd.json";
+import s2ArchQna from "./namaste-ai/qna/how-to-design-system-architecture-using-ai.json";
+import s2DbApiQna from "./namaste-ai/qna/how-to-design-a-database-and-api-using-ai.json";
+import s2UiUxQna from "./namaste-ai/qna/how-to-design-ui-ux-using-ai-google-stitch-design-md.json";
+import s2ScaffoldQna from "./namaste-ai/qna/how-to-scaffold-a-project-using-ai.json";
+import s4RagQna from "./namaste-ai/qna/rag-explained-retrieval-augmentation-grounding-long-context-prompting.json";
 
 const NAMASTE_AI_CACHE = {
   summary: {
@@ -39,6 +60,13 @@ const NAMASTE_AI_CACHE = {
     "how-ai-models-learn-parameters-training-prediction": learnSummary,
     "how-ai-models-become-assistants-pre-training-to-post-training": assistantSummary,
     "how-ai-learns-to-reason-reward-models-thinking": reasonSummary,
+    "ai-powered-software-development-sdlc-tools-ai-coding": s2SdlcSummary,
+    "ai-powered-project-planning-from-ideation-to-prd": s2PrdSummary,
+    "how-to-design-system-architecture-using-ai": s2ArchSummary,
+    "how-to-design-a-database-and-api-using-ai": s2DbApiSummary,
+    "how-to-design-ui-ux-using-ai-google-stitch-design-md": s2UiUxSummary,
+    "how-to-scaffold-a-project-using-ai": s2ScaffoldSummary,
+    "rag-explained-retrieval-augmentation-grounding-long-context-prompting": s4RagSummary,
   },
   quiz: {
     "welcome-to-namaste-ai-notes": welcomeQuiz,
@@ -50,6 +78,13 @@ const NAMASTE_AI_CACHE = {
     "how-ai-models-learn-parameters-training-prediction": learnQuiz,
     "how-ai-models-become-assistants-pre-training-to-post-training": assistantQuiz,
     "how-ai-learns-to-reason-reward-models-thinking": reasonQuiz,
+    "ai-powered-software-development-sdlc-tools-ai-coding": s2SdlcQuiz,
+    "ai-powered-project-planning-from-ideation-to-prd": s2PrdQuiz,
+    "how-to-design-system-architecture-using-ai": s2ArchQuiz,
+    "how-to-design-a-database-and-api-using-ai": s2DbApiQuiz,
+    "how-to-design-ui-ux-using-ai-google-stitch-design-md": s2UiUxQuiz,
+    "how-to-scaffold-a-project-using-ai": s2ScaffoldQuiz,
+    "rag-explained-retrieval-augmentation-grounding-long-context-prompting": s4RagQuiz,
   },
   qna: {
     "welcome-to-namaste-ai-notes": welcomeQna,
@@ -61,10 +96,27 @@ const NAMASTE_AI_CACHE = {
     "how-ai-models-learn-parameters-training-prediction": learnQna,
     "how-ai-models-become-assistants-pre-training-to-post-training": assistantQna,
     "how-ai-learns-to-reason-reward-models-thinking": reasonQna,
+    "ai-powered-software-development-sdlc-tools-ai-coding": s2SdlcQna,
+    "ai-powered-project-planning-from-ideation-to-prd": s2PrdQna,
+    "how-to-design-system-architecture-using-ai": s2ArchQna,
+    "how-to-design-a-database-and-api-using-ai": s2DbApiQna,
+    "how-to-design-ui-ux-using-ai-google-stitch-design-md": s2UiUxQna,
+    "how-to-scaffold-a-project-using-ai": s2ScaffoldQna,
+    "rag-explained-retrieval-augmentation-grounding-long-context-prompting": s4RagQna,
   },
 };
 
-const NAMASTE_AI_PDF_SLUGS = new Set(Object.keys(NAMASTE_AI_CACHE.summary));
+const NAMASTE_AI_PDF_SLUGS = new Set([
+  "welcome-to-namaste-ai-notes",
+  "complete-artificial-intelligence-history",
+  "chatgpt-vs-google-search-engine-how-llms-work",
+  "llm-language-tokenization-misconceptions",
+  "llm-embeddings-explained-1",
+  "how-llms-work-transformers-attention",
+  "how-ai-models-learn-parameters-training-prediction",
+  "how-ai-models-become-assistants-pre-training-to-post-training",
+  "how-ai-learns-to-reason-reward-models-thinking",
+]);
 
 /** Public URL for a cached Namaste AI note PDF (served from public/pdfs/namaste-ai/). */
 export function getNamasteAiPdfUrl(slug) {

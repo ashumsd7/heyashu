@@ -1,0 +1,94 @@
+{
+  "topic": "How to Design UI/UX Using AI: Google Stitch & DESIGN.md",
+  "description": "Test your understanding of AI-powered UI/UX workflows, Google Stitch, `DESIGN.md` cheat sheets, and preparing multi-screen mockups before coding.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why does the episode emphasize having a proper design system before coding?",
+      "options": [
+        "To ensure visual consistency across pages instead of guessing styles screen by screen",
+        "Because browsers cannot render unstyled HTML",
+        "To skip writing a backend API"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A design system ensures screens across the website look cohesive, with unified colors, typography, and spacing."
+    },
+    {
+      "id": 2,
+      "question": "What is Google Stitch?",
+      "options": [
+        "A Python database ORM",
+        "An AI-powered UI design tool from Google Labs that turns prompts, sketches, or screenshots into responsive interfaces and front-end code",
+        "A version control server like GitHub"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Google Stitch (from Google Labs) generates multi-screen mockups, design systems, and UI code from prompts, sketches, or screenshots."
+    },
+    {
+      "id": 3,
+      "question": "What is a `DESIGN.md` file?",
+      "options": [
+        "A database migration script",
+        "A simple text rulebook telling AI tools your exact colors, fonts, spacing rules, and design choices",
+        "A server SSL certificate"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`DESIGN.md` acts like a one-page style guide handed to AI tools so they follow consistent colors, typography, and spacing instead of guessing."
+    },
+    {
+      "id": 4,
+      "question": "Which traditional design tool does Google Stitch serve as an AI alternative to in this workflow?",
+      "options": [
+        "Figma",
+        "MongoDB Compass",
+        "Postman"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Previously designers created wireframes and mockups manually in tools like Figma; AI tools like Google Stitch accelerate this step."
+    },
+    {
+      "id": 5,
+      "question": "What does the 'Start with your design' option in Google Stitch allow you to do?",
+      "options": [
+        "Deploy a FastAPI server",
+        "Reference your existing design direction or `DESIGN.md` file when generating screens",
+        "Run unit tests on MongoDB"
+      ],
+      "correctAnswer": 1,
+      "explanation": "You can pass visual references and your `DESIGN.md` file so Stitch aligns generated screens with your chosen design system."
+    },
+    {
+      "id": 6,
+      "question": "What two distinct types of public-facing pages were prototyped first for Make My Marriage?",
+      "options": [
+        "A SaaS product landing page and a dedicated individual wedding page",
+        "An admin SQL console and a CLI terminal",
+        "Only a 404 error page"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The project needed a SaaS-style product landing page plus a dedicated wedding page where guests/users interact."
+    },
+    {
+      "id": 7,
+      "question": "How did the author prepare the prompt for Google Stitch?",
+      "options": [
+        "By pasting random binary bytes",
+        "By exploring designs, colors, and taglines with ChatGPT and studying similar category websites first",
+        "By skipping context completely"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Studying reference sites in the category and refining color codes, taglines, and prompts in ChatGPT gives Stitch better context."
+    },
+    {
+      "id": 8,
+      "question": "What comes right after finalizing UI/UX screens in this Season 2 workflow?",
+      "options": [
+        "Scaffolding the project and starting AI-assisted coding",
+        "Deleting the PRD and Database docs",
+        "Going back to Ideation from scratch"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Once PRD, System Design, DB/API Design, and UI/UX mockups are ready, the next step is scaffolding and writing code."
+    }
+  ]
+}

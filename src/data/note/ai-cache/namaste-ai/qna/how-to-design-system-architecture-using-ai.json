@@ -1,0 +1,56 @@
+{
+  "topic": "How to Design a System Architecture Using AI",
+  "description": "Q&A covering modular monolith architecture, Next.js + FastAPI + MongoDB Atlas, signed GCS URLs, external APIs, and why thorough upfront design cuts debugging time.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is your role during System Design compared to PRD creation?",
+      "answer": "PRD creation is like Project Management (defining what and why). Once the PRD is ready, you act as the Engineering Lead—choosing the architecture, tech stack, storage, and external services."
+    },
+    {
+      "id": 2,
+      "question": "What is the high-level tech stack chosen for Make My Marriage?",
+      "answer": "A modular monolithic system using Next.js for the frontend, FastAPI (Python) for the backend API, MongoDB Atlas for application data, and Google Cloud Storage (GCS) for photos and documents."
+    },
+    {
+      "id": 3,
+      "question": "Why choose a modular monolith over microservices early on?",
+      "answer": "A modular monolith keeps development and deployment simple at the start while enforcing clear module boundaries so individual modules can still be extracted later if the product scales."
+    },
+    {
+      "id": 4,
+      "question": "How does media storage work between MongoDB and GCS/S3?",
+      "answer": "Actual image and document files are stored in object storage like Google Cloud Storage (GCS) or S3, while MongoDB stores only the metadata and file paths/URLs. A CDN like Google Cloud CDN can be added later for faster delivery."
+    },
+    {
+      "id": 5,
+      "question": "How do guests upload wedding photos without logging in and without opening a security hole?",
+      "answer": "FastAPI generates token-based, expiring signed/presigned URLs. Guests (including via QR upload) can upload directly to GCS within that time window without an open permanent public URL that attackers could spam."
+    },
+    {
+      "id": 6,
+      "question": "What external services are integrated into the architecture?",
+      "answer": "Google OAuth for admin/organizer login, Google Maps/Places APIs for nearby vendor discovery, YouTube Live links for event streaming, and Resend APIs for sending emails (initially mocking Email/WhatsApp/SMS where needed)."
+    },
+    {
+      "id": 7,
+      "question": "Why should you question features like sending 1,000 emails at once during architecture design?",
+      "answer": "Calling an external email API 1,000 times synchronously in one shot hits rate limits (e.g., Resend's 100/day free tier) and slows requests. Brainstorming edge cases early lets you design batching, queues, or simpler alternatives."
+    },
+    {
+      "id": 8,
+      "question": "What does 'every feature should answer who and what' mean?",
+      "answer": "For every feature in your PRD, you should explicitly know who triggers it (Admin, Manager, Guest) and what backend component, database collection, or third-party service makes it work."
+    },
+    {
+      "id": 9,
+      "question": "Is a System Design baseline locked in forever?",
+      "answer": "No. It is a baseline blueprint—specific libraries, cloud providers (like Vercel vs AWS EC2), or implementation details can evolve during development based on cost, security, or practical constraints."
+    },
+    {
+      "id": 10,
+      "question": "Why does the episode say 'More time with AI in design = less time debugging'?",
+      "answer": "Resolving ambiguities in flows, permissions, storage, and APIs before coding prevents AI from generating conflicting code and saves hours of debugging later."
+    }
+  ]
+}

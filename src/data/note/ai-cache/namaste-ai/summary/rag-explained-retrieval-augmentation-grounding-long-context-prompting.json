@@ -1,0 +1,52 @@
+{
+  "intro": "This episode introduces Retrieval-Augmented Generation (RAG)—how to give an LLM external, private, or fresh knowledge without retraining it. It breaks down the Retrieval → Augmentation → Generation pipeline, explains Grounding as evidence-backed answering, and compares RAG against Fine-Tuning and Long-Context Prompting.",
+  "sections": [
+    {
+      "heading": "Why LLMs need external knowledge (the problem)",
+      "definition": "An LLM only knows the 'central information' from its pre-training data up to a cutoff date; it cannot answer private, company-specific, or live user queries on its own.",
+      "points": [
+        "Analogy: a wedding manager knows how events work generally, but still needs your guest list, venue, and details to plan your wedding",
+        "Generic ChatGPT cannot answer 'Where is my Amazon order?' or 'Where in NamasteDev did Akshay teach MongoDB?', whereas RAG-connected support/course chatbots can",
+        "Solves the knowledge cutoff problem without retraining the model",
+        "Reduces hallucinations and avoids stuffing hundreds of documents (e.g., 100 GB) into every prompt, which hits context-window limits and high costs"
+      ]
+    },
+    {
+      "heading": "What is RAG? (Retrieval → Augmentation → Generation)",
+      "definition": "Retrieval-Augmented Generation lets an LLM fetch relevant facts from an external knowledge source (documents, databases) and attach them as context to the prompt before generating a response.",
+      "points": [
+        "Retrieval: searching a large dataset to fetch only the relevant passages for the user's question (e.g., leave policy from HR docs)",
+        "Augmentation: enriching the user's prompt by attaching the retrieved information as context",
+        "Generation: the LLM produces a grounded answer using both its language abilities and the augmented context"
+      ]
+    },
+    {
+      "heading": "Grounding",
+      "definition": "Grounding means anchoring a model's response to specific, retrieved source evidence rather than letting it rely solely on memorized training weights.",
+      "points": [
+        "Example: answering where to find Namaste AI notes with the verified link/evidence instead of guessing",
+        "Reduces hallucinations and improves factual accuracy",
+        "Enables verifiable sources, builds user trust, and makes AI reliable in production"
+      ]
+    },
+    {
+      "heading": "RAG vs Fine-Tuning",
+      "definition": "RAG pulls fresh external data into the prompt at query time without changing the model, whereas fine-tuning retrains the model's weights on specialized examples to change how it behaves or formats outputs.",
+      "points": [
+        "Analogy: RAG is an open-book exam (looking up facts on the fly); Fine-tuning is studying for the exam (baking patterns into memory)",
+        "Use RAG when you need extra/fresh knowledge or document-level access permissions (e.g., course Q&A chatbot)",
+        "Use Fine-tuning when you want to change model behavior, tone, or task style (e.g., NamasteDev Resume Reviewer)",
+        "Key interview rule: Wanna change behavior → Fine-tuning; Wanna provide extra knowledge → RAG"
+      ]
+    },
+    {
+      "heading": "RAG vs Long-Context Prompting",
+      "definition": "Long-context prompting puts entire documents (PDFs, codebases, contracts) directly into a large context window; RAG retrieves only the relevant chunks from a large collection first.",
+      "points": [
+        "Summarizing one PDF or comparing two insurance policies: long-context prompting alone is enough",
+        "Querying across 1,000+ documents in a database: RAG is needed so retrieval selects only what matters",
+        "They can work together: retrieval narrows down relevant sources, and a larger context window lets the model examine more of them"
+      ]
+    }
+  ]
+}

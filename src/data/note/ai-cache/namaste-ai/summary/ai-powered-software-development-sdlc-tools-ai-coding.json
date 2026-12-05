@@ -1,0 +1,44 @@
+{
+  "intro": "This episode kicks off Season 2 by shifting your mindset from writing every line manually to supervising AI across the full Software Development Life Cycle (SDLC). It walks through the 12 SDLC steps, compares modern AI code editors (Codex, Cursor, Antigravity IDE, Lovable, Claude Code), and explains why core engineering fundamentals still matter.",
+  "sections": [
+    {
+      "heading": "The supervisor mindset in AI coding",
+      "definition": "Instead of writing boilerplate manually, modern developers act like commanders supervising AI models—choosing the right model, writing clear prompts, and understanding every decision instead of accepting output blindly.",
+      "points": [
+        "AI developers direct what gets built and review how it works rather than typing everything by hand",
+        "Always understand why AI wrote something a certain way instead of treating it as magic",
+        "Know how to diagnose and fix situations when AI goes off track",
+        "Learn by doing and stay curious so you remain in the top 1%"
+      ]
+    },
+    {
+      "heading": "The 12-step Software Development Life Cycle (SDLC)",
+      "definition": "Turning an idea into a live product follows a structured pipeline from planning to production, where AI can assist at every stage.",
+      "points": [
+        "Sequence: Ideation → Features → PRD → Architecture → DB → APIs → UI Design → Development → Debugging → Code Review → Testing → Deployment",
+        "Early planning checks MVP (Minimum Viable Product) scope and technical feasibility",
+        "PRD (Product Requirement Document) captures all requirements before architecture begins",
+        "ERD (Entity Relationship Diagram) maps database entities and relationships before building APIs"
+      ]
+    },
+    {
+      "heading": "AI IDEs, tools, and tech stack choices",
+      "definition": "An IDE (Integrated Development Environment) like VS Code is where code is written; AI-native editors and agents embed models directly into that workflow.",
+      "points": [
+        "AI coding tools mentioned include Cursor, Codex by OpenAI, Antigravity IDE by Google, Lovable, and Claude Code by Anthropic",
+        "Models differ in benchmarks and parameters—pick and use the right model wisely",
+        "Free tiers exist, though serious learners often invest in a coding tool subscription",
+        "Tech stack is flexible in the AI era (e.g., MERN or Python)—the underlying principles stay the same"
+      ]
+    },
+    {
+      "heading": "Adopt the change, keep the fundamentals",
+      "definition": "Specific editors, models, and frameworks evolve rapidly, so long-term skill comes from mastering fundamentals rather than tying yourself to a single tool.",
+      "points": [
+        "Tools you use today may be replaced tomorrow by better editors or models",
+        "Focus on core engineering steps: architecture, databases, APIs, testing, and debugging",
+        "If you understand the fundamentals, you can replicate workflows across any IDE or stack"
+      ]
+    }
+  ]
+}

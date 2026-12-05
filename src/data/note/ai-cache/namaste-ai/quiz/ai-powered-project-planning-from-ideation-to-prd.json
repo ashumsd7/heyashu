@@ -1,0 +1,116 @@
+{
+  "topic": "AI-Powered Project Planning: From Ideation to PRD",
+  "description": "Check your understanding of AI-assisted ideation, voice-to-text prompting, feature filtering, the Make My Marriage scope, and creating a PRD.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How did ChatGPT recommend positioning the 'Make My Marriage' project?",
+      "options": [
+        "As a simple one-page wedding invitation card",
+        "As a 'Wedding Operating System' handling messy real-world coordination, not just a wedding website",
+        "As a generic e-commerce store"
+      ],
+      "correctAnswer": 1,
+      "explanation": "ChatGPT noted that targeting people, events, vendors, payments, tasks, invitations, and photos makes it a Wedding Operating System rather than just a wedding website."
+    },
+    {
+      "id": 2,
+      "question": "What keyboard shortcut is mentioned for Windows voice-to-text prompting?",
+      "options": [
+        "Ctrl + H",
+        "Alt + F4",
+        "Ctrl + Shift + D"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The episode recommends using speech-to-text (highlighting Ctrl + H in the notes) to speak detailed context faster than typing."
+    },
+    {
+      "id": 3,
+      "question": "Why does the episode separate ideation chat tools from the coding IDE?",
+      "options": [
+        "Ideation and research happen best in conversational chat (like ChatGPT) before asking an IDE to write code",
+        "Coding IDEs cannot open markdown files",
+        "Chatbots cannot understand English"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Research and brainstorming are done in chat tools like ChatGPT first, while coding happens later in an IDE such as Cursor."
+    },
+    {
+      "id": 4,
+      "question": "In Make My Marriage, who needs to log in vs who does not?",
+      "options": [
+        "Only guests log in; admins do not",
+        "Primary users/family organizers log in with Google accounts; guests do not need an account",
+        "Everyone must create a paid account"
+      ],
+      "correctAnswer": 1,
+      "explanation": "One account manages one wedding with family organizers joining via Google accounts, while guests can RSVP and upload photos via QR without logging in."
+    },
+    {
+      "id": 5,
+      "question": "Which lifecycle flow did AI suggest for planning the wedding journey?",
+      "options": [
+        "Deployment → Testing → Coding",
+        "Engagement → Planning → Invitations → Wedding Events → Wedding Day → Post-Wedding",
+        "Payment → Checkout → Delivery"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The planning timeline follows Engagement → Planning → Invitations → Wedding Events → Wedding Day → Post-Wedding."
+    },
+    {
+      "id": 6,
+      "question": "Why should you filter and finalize features BEFORE asking AI to build?",
+      "options": [
+        "To avoid messy scope creep and burning huge amounts of AI tokens on rework",
+        "Because PRDs are legally required before running npm install",
+        "Because AI cannot add features later"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes stress: think, finalize, and filter first—otherwise asking AI to constantly change direction wastes tokens and causes mess."
+    },
+    {
+      "id": 7,
+      "question": "How are wedding photo galleries secured by default in the project plan?",
+      "options": [
+        "Publicly indexed on search engines",
+        "Private unless a shareable link is generated",
+        "Deleted every 24 hours"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Members and guests (via QR upload) can add photos, while galleries remain private by default unless a shareable link is created."
+    },
+    {
+      "id": 8,
+      "question": "What does PRD stand for?",
+      "options": [
+        "Product Requirements Document",
+        "Public Repository Deployment",
+        "Prompt Refinement Diagram"
+      ],
+      "correctAnswer": 0,
+      "explanation": "PRD stands for Product Requirements Document—a single written blueprint explaining what is being built, why, and how it should work."
+    },
+    {
+      "id": 9,
+      "question": "What should you do right after AI generates your PRD?",
+      "options": [
+        "Skip reading it and immediately deploy",
+        "Read it carefully and ask AI for modifications until the requirements are accurate",
+        "Delete the PRD before starting architecture"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Download/read the generated PRD, check for gaps, and prompt AI to refine it before moving to System Design."
+    },
+    {
+      "id": 10,
+      "question": "What does the episode compare PRD creation with AI to?",
+      "options": [
+        "Traditional project management work done before engineering starts",
+        "Writing CSS animations",
+        "Configuring DNS records"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Drafting and refining the PRD captures the actual project management work that precedes System Design."
+    }
+  ]
+}

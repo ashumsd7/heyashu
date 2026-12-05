@@ -1,0 +1,46 @@
+{
+  "topic": "How to Design UI/UX Using AI: Google Stitch & DESIGN.md",
+  "description": "Q&A covering Google Stitch, `DESIGN.md` rulebooks, ChatGPT UI prototyping, and preparing visual context before coding.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Google Stitch?",
+      "answer": "Google Stitch is an AI-powered UI design tool from Google Labs (stitch.withgoogle.com) that turns text prompts, sketches, or screenshots into responsive user interfaces, multi-screen mockups, and front-end code."
+    },
+    {
+      "id": 2,
+      "question": "What is a `DESIGN.md` file and why is it useful?",
+      "answer": "`DESIGN.md` is a plain-text design cheat sheet describing your exact color palette, fonts, spacing rules, and visual style. Giving it to AI tools stops them from guessing styles and keeps every generated screen consistent."
+    },
+    {
+      "id": 3,
+      "question": "Why shouldn't you jump straight into coding without doing UI/UX design first?",
+      "answer": "Without a design system or wireframe, screens end up inconsistent and disconnected. Designing first clarifies user flows and visual hierarchy across landing pages, wedding pages, and dashboards."
+    },
+    {
+      "id": 4,
+      "question": "How can ChatGPT help before you generate screens in Google Stitch?",
+      "answer": "You can ask ChatGPT for design references, sample `DESIGN.md` guidelines, color codes, taglines, and initial landing-page concepts, then refine them into a focused prompt for Stitch."
+    },
+    {
+      "id": 5,
+      "question": "How do reference websites in your category improve AI UI generation?",
+      "answer": "Studying real products in the same domain helps you understand common layouts and patterns, giving you better context and `DESIGN.md` rules to feed into Stitch."
+    },
+    {
+      "id": 6,
+      "question": "What main page types were designed for Make My Marriage?",
+      "answer": "A SaaS product landing page showcasing the platform, a dedicated public wedding website/page for each wedding, and the internal wedding planner dashboard."
+    },
+    {
+      "id": 7,
+      "question": "How does 'Start with your design' in Google Stitch work?",
+      "answer": "It lets you supply an existing reference or your `DESIGN.md` file up front so Stitch bases its generated multi-screen mockups on your chosen visual system."
+    },
+    {
+      "id": 8,
+      "question": "Does Google Stitch completely remove the need for human judgment in UI/UX?",
+      "answer": "No. AI handles mockup generation and layout speed, but you still choose the colors, tone, taglines, page structure, and tweaks to match your product."
+    }
+  ]
+}

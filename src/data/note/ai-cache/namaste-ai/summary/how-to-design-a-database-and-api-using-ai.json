@@ -1,0 +1,42 @@
+{
+  "intro": "After the PRD and System Architecture, this episode shows how to generate a Database Design Document (DDD) and API Design Document with AI. It explains the Make My Marriage MongoDB data model centered around `wedding_id`, soft delete vs hard delete, and Specification-Driven Development (SDD).",
+  "sections": [
+    {
+      "heading": "Database Design Document (DDD)",
+      "definition": "A Database Design Document is a formal technical blueprint outlining tables/collections, relationships, constraints, and organization before writing backend code.",
+      "points": [
+        "Treat V1 as an evolving blueprint—review relationships carefully and refine as you build",
+        "FastAPI enforces relationship validation and permissions while MongoDB stores the documents",
+        "Photos and documents live in GCS; MongoDB stores only their file paths and metadata"
+      ]
+    },
+    {
+      "heading": "Make My Marriage data model",
+      "definition": "Every wedding acts as the central parent record (`wedding_id`), with supporting collections linked cleanly by IDs instead of duplicating records.",
+      "points": [
+        "Central parent: `wedding_id` connects events, tasks, shopping items, expenses, invitations, photos, and documents",
+        "Users & roles: `wedding_members` links users (`user_id`) with roles like Admin, Manager, or Member",
+        "Guests & attendance: `guests` stores each guest once per wedding; `event_attendance` links a guest (`guest_id`) to an event (`event_id`) with RSVP status",
+        "Vendors: stored once per wedding and attached to multiple events via `vendor_event_links`"
+      ]
+    },
+    {
+      "heading": "Soft delete vs hard delete",
+      "definition": "Hard delete permanently erases a record from the database, whereas soft delete hides it via a status flag (such as `is_deleted: true`) so data can be restored and relational history stays intact.",
+      "points": [
+        "Example: soft deleting a cancelled guest RSVP preserves links and makes restoration easy if they change their mind",
+        "Hard deleting an event or parent record risks wiping attached history permanently",
+        "Balance soft delete with storage cost—decide intentionally what must be preserved vs purged"
+      ]
+    },
+    {
+      "heading": "API Design & Specification-Driven Development (SDD)",
+      "definition": "Specification-Driven Development means clearly writing down your PRD, Architecture, Database Design, and API Design specifications first, then using those specs to guide AI-assisted implementation.",
+      "points": [
+        "Generate the API Design Document right after finalizing the Database Design",
+        "Having all 4 specification PDFs gives AI editors exact context before scaffolding code",
+        "Reduces guesswork and keeps frontend/backend contracts aligned"
+      ]
+    }
+  ]
+}

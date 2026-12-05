@@ -1,0 +1,116 @@
+{
+  "topic": "AI Powered Software Development: SDLC, Tools & AI Coding",
+  "description": "Test your understanding of the AI-era supervisor mindset, the 12-step SDLC, PRD & ERD roles, AI IDEs, and why fundamentals outlast tools.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What mindset shift does this episode recommend for modern software developers?",
+      "options": [
+        "Avoid all AI tools and write every line manually",
+        "Act as a supervisor/commander who directs AI with clear prompts and understands the output",
+        "Copy-paste AI output blindly without reading or debugging it"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The episode emphasizes directing AI wisely while still understanding what is being built and how to fix things when AI messes up."
+    },
+    {
+      "id": 2,
+      "question": "Which step comes right at the start of the SDLC flow in the notes?",
+      "options": [
+        "Deployment",
+        "Ideation",
+        "Code Review"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The SDLC flow starts with Ideation → Features → PRD → Architecture → DB → APIs → UI Design → Development → Debugging → Code Review → Testing → Deployment."
+    },
+    {
+      "id": 3,
+      "question": "What does MVP stand for during feature finalization?",
+      "options": [
+        "Most Valuable Programmer",
+        "Minimum Viable Product",
+        "Model Verification Pipeline"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Early in the lifecycle, you finalize features and check feasibility for an MVP (Minimum Viable Product)."
+    },
+    {
+      "id": 4,
+      "question": "What is a PRD in the SDLC?",
+      "options": [
+        "A Product Requirement Document detailing everything needed for the product",
+        "A Python Runtime Debugger",
+        "A Production Release Database"
+      ],
+      "correctAnswer": 0,
+      "explanation": "PRD stands for Product Requirement Document—the detailed document capturing what needs to be built to solve the problem."
+    },
+    {
+      "id": 5,
+      "question": "What is an ERD used for?",
+      "options": [
+        "Styling frontend buttons",
+        "Representing database entities and their relationships",
+        "Deploying Docker containers"
+      ],
+      "correctAnswer": 1,
+      "explanation": "ERD stands for Entity Relationship Diagram, used to represent database entities and how they relate to each other."
+    },
+    {
+      "id": 6,
+      "question": "What happens in the Debugging step of the SDLC?",
+      "options": [
+        "Writing the initial PRD",
+        "Fixing problems that appear after development",
+        "Publishing marketing banners"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Debugging means identifying and fixing issues that arise during or after development, followed by code review, testing, and deployment."
+    },
+    {
+      "id": 7,
+      "question": "What does IDE stand for?",
+      "options": [
+        "Intelligent Data Engine",
+        "Integrated Development Environment",
+        "Internal Deployment Endpoint"
+      ],
+      "correctAnswer": 1,
+      "explanation": "IDE stands for Integrated Development Environment—the place where you write code, such as VS Code or AI-first editors."
+    },
+    {
+      "id": 8,
+      "question": "Which set lists AI code editors/tools mentioned in the episode?",
+      "options": [
+        "Cursor, Codex by OpenAI, Antigravity IDE by Google, Lovable, Claude Code",
+        "Photoshop, Excel, PowerPoint",
+        "MySQL Workbench only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes highlight modern AI code editors/agents including Cursor, Codex by OpenAI, Antigravity IDE by Google, Lovable, and Claude Code."
+    },
+    {
+      "id": 9,
+      "question": "Does using AI lock you into a single programming language or stack like MERN?",
+      "options": [
+        "Yes, AI only writes Node.js",
+        "No—you can use MERN, Python, or any tech stack because fundamentals stay the same",
+        "Yes, HTML and CSS are no longer supported"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explain you can use MERN, Python, or any alternative stack; the underlying engineering fundamentals remain the same."
+    },
+    {
+      "id": 10,
+      "question": "Why does the episode say 'Adopt the Change'?",
+      "options": [
+        "Because today's specific editors and models may evolve tomorrow, while fundamentals endure",
+        "Because you should never learn how databases or APIs work",
+        "Because SDLC steps change every week"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Tools evolve fast, so staying curious and mastering core fundamentals lets you adapt smoothly to new models, IDEs, and stacks."
+    }
+  ]
+}

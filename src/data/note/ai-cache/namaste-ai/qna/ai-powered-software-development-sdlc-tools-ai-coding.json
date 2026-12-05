@@ -1,0 +1,56 @@
+{
+  "topic": "AI Powered Software Development: SDLC, Tools & AI Coding",
+  "description": "Quick Q&A covering the AI supervisor workflow, SDLC stages, PRD & ERD, AI coding editors, and timeless engineering fundamentals.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does it mean to be a 'supervisor' rather than just a manual coder in the AI era?",
+      "answer": "Instead of writing every line of code yourself, you guide AI with well-crafted prompts, pick the right model for the task, inspect what it produces, and fix issues when AI makes mistakes."
+    },
+    {
+      "id": 2,
+      "question": "Why shouldn't developers use AI blindly?",
+      "answer": "AI can misbehave or produce flawed code. Understanding the underlying concepts—why a database, API, or architecture is designed a certain way—helps you catch errors and stay in control."
+    },
+    {
+      "id": 3,
+      "question": "What are the 12 stages of the SDLC covered in this episode?",
+      "answer": "Ideation → Features → PRD → Architecture → DB → APIs → UI Design → Development → Debugging → Code Review → Testing → Deployment."
+    },
+    {
+      "id": 4,
+      "question": "What happens during Ideation, Features, and Feasibility?",
+      "answer": "You start with an idea, narrow down the features needed for an MVP (Minimum Viable Product), and check feasibility—whether the product can realistically be built to solve the problem."
+    },
+    {
+      "id": 5,
+      "question": "What is a PRD and why does it come before Architecture?",
+      "answer": "PRD stands for Product Requirement Document. It documents all requirements clearly so the team knows what problem is being solved before designing system architecture and databases."
+    },
+    {
+      "id": 6,
+      "question": "What is an ERD?",
+      "answer": "ERD stands for Entity Relationship Diagram. It visually represents database entities (tables/collections) and the relationships between them before you finalize the database and build APIs."
+    },
+    {
+      "id": 7,
+      "question": "What is the difference between wireframes and UI design tools like Figma?",
+      "answer": "Wireframes are the initial rough layouts of screens, whereas real UI design (using tools like Figma) defines the polished visual appearance before frontend code is written."
+    },
+    {
+      "id": 8,
+      "question": "Which AI coding tools and IDEs are mentioned in this episode?",
+      "answer": "Alongside traditional IDEs like VS Code, the notes mention AI editors and agents such as Cursor, Codex by OpenAI, Antigravity IDE by Google, Lovable, and Claude Code by Anthropic."
+    },
+    {
+      "id": 9,
+      "question": "Do you have to use MERN (MongoDB, Express, React, Node.js) to follow along?",
+      "answer": "No. In the AI era, you can build with MERN, Python, or any tech stack you prefer. The key is understanding the SDLC steps so you can replicate the workflow in any stack."
+    },
+    {
+      "id": 10,
+      "question": "Why does the episode stress 'Basic fundamentals remain the same'?",
+      "answer": "AI models, benchmarks, and code editors change constantly, but core software engineering principles—planning, architecture, database design, APIs, testing, and debugging—stay constant."
+    }
+  ]
+}

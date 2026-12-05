@@ -1,0 +1,42 @@
+{
+  "intro": "With PRD, System Design, Database Design, API Design, and UI mockups ready, this episode moves into development setup and scaffolding. It covers setting up Git, GitHub, and an AI IDE, placing specification PDFs inside a `docs/` folder, scaffolding the initial skeleton safely, and applying the Maker-Checker pattern.",
+  "sections": [
+    {
+      "heading": "Prerequisites: IDE, Node.js, Git & GitHub",
+      "definition": "Before asking AI to generate code, set up your local development environment and version control so every change is tracked and shareable.",
+      "points": [
+        "Install Node.js and Git on your machine, plus an AI editor (VS Code + Codex extension, Cursor, etc.)",
+        "Git is a version control tool that tracks local code changes",
+        "GitHub (or alternatives like Bitbucket) hosts your repository remotely so code is backed up and collaborative",
+        "Initialize/clone the repo (`easy-marriage-planner`) before scaffolding"
+      ]
+    },
+    {
+      "heading": "Feeding specifications via `docs/`",
+      "definition": "Placing your 4 specification PDFs—PRD, System Design, Database Design, and API Design—inside a `docs/` folder inside the repo gives your AI IDE full architectural context.",
+      "points": [
+        "Ask the AI IDE to read and summarize `docs/` first—before generating any code",
+        "Verify what the IDE extracted (in the demo, PRD, System Design, and API Design parsed cleanly while a compressed DB PDF needed fallback checking)",
+        "Review and confirm the proposed folder layout before scaffolding begins"
+      ]
+    },
+    {
+      "heading": "What is Scaffolding?",
+      "definition": "Scaffolding is an automated technique that creates the basic project skeleton, folder structure (`frontend/`, `backend/`, `docs/`, `.env.example`, `docker-compose.yml`, `README.md`), and starter code before full feature implementation.",
+      "points": [
+        "Don't ask AI to build the entire app in one giant prompt—scaffold the skeleton first",
+        "Use ChatGPT to craft a structured scaffolding prompt referencing your docs, then run it in your IDE",
+        "Follow standard folder conventions so collaborators and other developers can easily read your codebase",
+        "Verify the scaffolded app runs cleanly on localhost before adding features"
+      ]
+    },
+    {
+      "heading": "The Maker-Checker pattern",
+      "definition": "Maker-Checker is a security and governance control pattern in AI software development where the entity that generates code or executes tool calls (the Maker) is strictly separated from the entity that validates and approves them (the Checker).",
+      "points": [
+        "Even when AI generates large amounts of scaffold code quickly, validation and approval remain distinct responsibilities",
+        "You supervise, review structure, test locally on localhost, and push clean milestones to GitHub"
+      ]
+    }
+  ]
+}

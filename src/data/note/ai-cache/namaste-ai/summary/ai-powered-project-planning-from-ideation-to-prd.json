@@ -1,0 +1,42 @@
+{
+  "intro": "This episode walks through turning a raw idea into a structured Product Requirements Document (PRD) using AI. Using the 'Make My Marriage' Indian wedding operating system as the running project, it demonstrates voice-to-text brainstorming, filtering features with ChatGPT, and generating a blueprint PRD before writing any code.",
+  "sections": [
+    {
+      "heading": "Project ideation: Make My Marriage",
+      "definition": "Start by identifying a real, messy problem—managing Indian weddings involves multiple events, family organizers, vendors, guests, budgets, and invitations—and shape it into a product concept.",
+      "points": [
+        "Position it as a complete Wedding Operating System, not just a static wedding website",
+        "Support both primary users (groom/bride) and family organizers/siblings with shared responsibilities",
+        "Include a public landing page and an interactive demo wedding ('Ashu's Marriage') so visitors can explore"
+      ]
+    },
+    {
+      "heading": "Brainstorming & filtering features",
+      "definition": "AI can generate a comprehensive feature map, but you must stay in control—thinking creatively, asking follow-up questions, and filtering what actually belongs in the build.",
+      "points": [
+        "Core modules: Auth & Wedding Setup, Organiser Management, Multiple Events, Wedding Dashboard, Task Planner, Expense Tracker",
+        "Guest & media modules: Guest Management, Event-Level Guests, Digital Invitations, RSVP & Reminders, Wedding Website, Live Stream, Photo Gallery",
+        "Default events like Haldi, Mehndi, Sangeet, Wedding, and Reception plus custom events",
+        "QR-based photo uploads for guests and private-by-default galleries with shareable links"
+      ]
+    },
+    {
+      "heading": "Using ChatGPT & voice-to-text for planning",
+      "definition": "Use conversational AI (ChatGPT, Claude, Gemini, Grok, or Perplexity) for ideation before opening a coding IDE, and leverage voice-to-text (Ctrl + H on Windows) to share rich context quickly.",
+      "points": [
+        "Voice-to-text lets you explain messy domain details much faster than typing",
+        "Read AI's critique carefully—it often spots gaps in your initial idea before coding starts",
+        "Let the LLM ask clarifying questions and answer them to sharpen the product flow (Engagement → Planning → Invitations → Wedding Events → Wedding Day → Post-Wedding)"
+      ]
+    },
+    {
+      "heading": "Creating the PRD (Product Requirements Document)",
+      "definition": "A PRD is a written blueprint explaining what is being built, why it is being made, and how it should work—serving as the single source of truth before architecture and coding.",
+      "points": [
+        "Once features are filtered and finalized, ask AI to compile a complete PRD document",
+        "Review, download, and iterate on the PRD if anything needs refinement",
+        "Good upfront planning prevents messy rework and wasted AI tokens during development"
+      ]
+    }
+  ]
+}

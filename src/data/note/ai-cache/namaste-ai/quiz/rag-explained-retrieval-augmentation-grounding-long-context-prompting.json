@@ -1,0 +1,127 @@
+{
+  "topic": "RAG Explained: Retrieval, Augmentation, Grounding & Long-Context Prompting",
+  "description": "Test your understanding of RAG, Retrieval vs Augmentation vs Generation, Grounding, RAG vs Fine-Tuning, and RAG vs Long-Context Prompting.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why can't generic ChatGPT answer 'Where is my Amazon order?' on its own?",
+      "options": [
+        "Because ChatGPT has never seen English text",
+        "Because it only has its central training knowledge and no access to Amazon's private order data",
+        "Because it does not have a context window"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A base LLM only knows its public training corpus up to a cutoff; answering private or live user queries requires connecting external data via RAG."
+    },
+    {
+      "id": 2,
+      "question": "What does RAG stand for?",
+      "options": [
+        "Random Access Generation",
+        "Retrieval-Augmented Generation",
+        "Recursive Attention Graph"
+      ],
+      "correctAnswer": 1,
+      "explanation": "RAG stands for Retrieval-Augmented Generation: retrieve relevant information, augment the prompt with it, and generate the response."
+    },
+    {
+      "id": 3,
+      "question": "Which two major LLM issues does RAG directly help address?",
+      "options": [
+        "Knowledge cutoff and hallucinations",
+        "CSS layout bugs and syntax highlighting",
+        "Monitor refresh rates and Wi-Fi speed"
+      ],
+      "correctAnswer": 0,
+      "explanation": "RAG supplies fresh/private information without retraining (solving knowledge cutoff) and anchors answers in retrieved facts (reducing hallucinations)."
+    },
+    {
+      "id": 4,
+      "question": "In the RAG pipeline, what does 'Augmentation' mean?",
+      "options": [
+        "Deleting the user's prompt",
+        "Attaching/combining the retrieved external context with the prompt before the LLM generates an answer",
+        "Pre-training the model from scratch"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Retrieval fetches relevant facts; Augmentation enriches the prompt by adding that retrieved context before Generation."
+    },
+    {
+      "id": 5,
+      "question": "Why can't you just pass 100 GB of company documents into every prompt instead of using RAG?",
+      "options": [
+        "Because LLMs have context-window limits, and sending massive inputs every time creates huge scalability and cost problems",
+        "Because LLMs cannot read text inside prompts",
+        "Because PDF files are only readable by browsers"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Even large context windows have limits, and stuffing hundreds or thousands of documents into every query is slow, costly, and unscalable."
+    },
+    {
+      "id": 6,
+      "question": "What is 'Grounding' in RAG and LLMs?",
+      "options": [
+        "Turning off the GPU server",
+        "Anchoring the model's answer to specific retrieved source evidence rather than relying only on memorized training data",
+        "Compressing images into JPEGs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Grounding ties the LLM's output to verifiable retrieved passages or links, reducing hallucinations and building trust."
+    },
+    {
+      "id": 7,
+      "question": "How is RAG different from Fine-Tuning?",
+      "options": [
+        "RAG injects external knowledge at query time without altering model weights; Fine-tuning retrains model weights to change behavior",
+        "Fine-tuning fetches live database rows at query time; RAG changes model weights",
+        "They are two names for the exact same process"
+      ],
+      "correctAnswer": 0,
+      "explanation": "RAG is like an open-book exam (looking up external facts at query time); Fine-tuning is studying (changing model weights and behavior)."
+    },
+    {
+      "id": 8,
+      "question": "Which statement matches the NamasteDev examples in the episode?",
+      "options": [
+        "The timestamp Q&A chatbot uses RAG (extra knowledge), while the Resume Reviewer uses a fine-tuned model (changed behavior)",
+        "Both use only CSS animations",
+        "Both require retraining GPT from scratch every hour"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Finding exact episode timestamps needs extra course documents (RAG), while reviewing resumes relies on specialized model behavior (fine-tuning)."
+    },
+    {
+      "id": 9,
+      "question": "Which problem is Fine-Tuning poorly suited for compared to RAG?",
+      "options": [
+        "Changing output tone or formatting style",
+        "Enforcing document-level access permissions and answering rapidly changing private data",
+        "Specializing a model on domain-specific phrasing"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Model weights cannot easily enforce per-document access control or reflect instant updates, whereas RAG retrieves only authorized documents."
+    },
+    {
+      "id": 10,
+      "question": "When is Long-Context Prompting alone usually enough without RAG?",
+      "options": [
+        "When querying across 1,000+ documents in a large database",
+        "When summarizing a single PDF or comparing two health insurance policies that fit inside the context window",
+        "When you have 100 GB of private company files"
+      ],
+      "correctAnswer": 1,
+      "explanation": "For one PDF or two policies, passing them directly in a long-context prompt works well; across 1,000 documents, RAG retrieval is needed."
+    },
+    {
+      "id": 11,
+      "question": "Can RAG and Long-Context Prompting work together?",
+      "options": [
+        "No—they are mutually exclusive",
+        "Yes—RAG retrieves the relevant material and a larger context window lets the model examine more of it at once",
+        "Only if fine-tuning is disabled"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Retrieval selects the right subset of documents, and a large context window enables deeper reasoning across those retrieved passages."
+    }
+  ]
+}
