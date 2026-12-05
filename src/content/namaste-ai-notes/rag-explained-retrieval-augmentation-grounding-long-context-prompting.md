@@ -60,7 +60,9 @@ And the same question asked to ChatGPT, DeepSeek, or Gemini — no one can answe
 
 Below, you can see in the screenshot that I asked about MongoDB installation, and it answered with the exact timestamp. AI is answering, but using my private information!
 
-[img2]
+ 
+
+![](/images/namaste-ai/ss2-s4.png)
 
 So, the AI model gets connected to documents and lots of information that is not publicly available, which the company provides so it can act on that information!
 
@@ -88,7 +90,9 @@ But for now, understand what problems RAG is solving.
 
 ### What is RAG?
 
-[img3]
+ 
+
+![](/images/namaste-ai/ss-3-rag-.jpg)
 
 Ohk, ohk! Let's go more academic! He he.
 
@@ -108,7 +112,9 @@ So, Augmenting means we are enhancing something.
 
 So overall, it means there is private information, we need to retrieve relevant information from it, enhance it, and generate an answer.
 
-[img4]
+ 
+
+![](/images/namaste-ai/ss4-s4-exmaplained.png)
 
 So, from the above image, you can relate to the main theme. The prompt was, "How many leaves can I take in a month?"
 
@@ -122,7 +128,9 @@ Now you got the RAG pipeline as well!
 
 ### What is Grounding ?
 
-[img6]
+ 
+
+![](/images/namaste-ai/ss6-grounidng.png)
 
 So, one thing we need to remember is that when we ask any question, an LLM answers from what it has already learned or has in its memory, and it tries to use the same knowledge.
 
@@ -136,7 +144,9 @@ Suppose we ask, "Where can we find the Namaste AI digital notes?" You will not g
 
 See the screenshot below.
 
-[img5]
+ 
+
+![](/images/namaste-ai/ss5-heyashu.png)
 
 Definition:
 
@@ -144,11 +154,11 @@ In Retrieval-Augmented Generation (**RAG**), **grounding** means anchoring a lan
 
 So, the benefits of grounding are:
 
-- It reduces hallucinations.
-- Improves accuracy.
-- Verifies the source of the answer.
-- Builds trust.
-- Enables reliable AI.
+* It reduces hallucinations.
+* Improves accuracy.
+* Verifies the source of the answer.
+* Builds trust.
+* Enables reliable AI.
 
 And this is not related to RAG only. This is a basic concept of AI and LLMs.
 
