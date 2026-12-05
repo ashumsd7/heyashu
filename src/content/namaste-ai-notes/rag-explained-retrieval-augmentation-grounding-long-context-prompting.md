@@ -10,13 +10,14 @@ thumbnail: /images/namaste-ai/what-israg-ss1-.jpeg
 author: Ashutosh Anand Tiwari
 tags: "#RAG, #RetrievalAugmentedGeneration, #GenerativeAI, #LLM, #AINotes"
 profilePic: /images/blogs/pfp2.png
+episodeTitle: "Introduction to RAG"
 followLink: https://www.instagram.com/javascripterrr
 ---
 Oh ho, the real journey you were waiting for!
 
 We have made the application manually, and using AI as well, where we were just writing prompts and everything was being built automatically using an AI editor.
 
-But it was done using the knowledge AI already had. AI means the encyclopedia of information it was trained on, and that was the central information. If the information is not correct, then what?
+But it was done using the knowledge AI already had. AI ymeans the encyclopedia of information it was trained on, and that was the central information. If the information is not correct, then what?
 
 Central information means what the company model was trained on.
 

@@ -85,6 +85,7 @@ collections:
       - { label: "Feature as blog", name: "featureAsBlog", widget: "boolean", default: true, hint: "When on, this entry appears on /blog." }
       - { label: "Slug of the page", name: "title", widget: "string", hint: "This will be used as slug, Instructions: After filling out this form and adding your markdown, click the 'Save' button at the top. This action will create a Pull Request (PR) on GitHub. Within a few minutes, your PR will be merged, and your content will go live at https://heyashu.in/digital-garden/notes/namaste-ai-notes/your-slug. To track the PR status, visit https://github.com/ashumsd7/heyashu/pulls. Thank you!" }
       - { label: "Note Title", name: "name", widget: "string", hint: "This is the heading for your note, shown at the top of the page." }
+      - { label: "Episode Title", name: "episodeTitle", widget: "string", required: true, hint: "Used for NamasteDev official notes" }
       - { label: "Episode Number", name: "episode", widget: "number", hint: "Episode number" }
       - { label: "Season Number", name: "seasonNumber", widget: "number", required: false, default: 1, hint: "Season Number, By Default 1" }
       - { label: "Publish Date", name: "publishedOn", widget: "datetime", time_format: false, date_format: "MM-DD-YYYY", format: "MM-DD-YYYY" }
@@ -96,7 +97,7 @@ collections:
         choose_url: false
         hint: "Uploads to public/images/namaste-ai/ (served as /images/namaste-ai/). Do not use ImgBB or external URLs."
       - { label: "Author", name: "author", widget: "string", default: "Ashutosh Anand Tiwari" }
-      - { label: "Tags", name: "tags", required: false, default: "namaste-ai-notes", widget: "string", hint: "Add tags comma separated e.g.: AI, Machine Learning, that can be used for SEO or categorization." }
+      - { label: "Tags", name: "tags", required: false, default: "#AI, #AINotes, #LLM", widget: "string", hint: "Add tags comma separated e.g.: AI, Machine Learning, that can be used for SEO or categorization." }
       - label: "Your profile picture"
         name: "profilePic"
         widget: "image"
