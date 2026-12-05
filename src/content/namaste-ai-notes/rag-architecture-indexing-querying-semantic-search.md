@@ -21,7 +21,7 @@ Let's understand this using an example.
 
 Suppose this is the book:
 
-Software Engineering (9th Edition) by Ian Sommerville%20by%20Ian%20Sommerville.pdf)
+[Software Engineering (9th Edition) by Ian Sommerville ](https://www.uoitc.edu.iq/images/documents/informatics-institute/exam_materials/Software%20Engineering%20(9th%20Edition)%20by%20Ian%20Sommerville.pdf)
 
 And we want to build a RAG system where all the answers are generated from the pages of this book.
 
@@ -48,9 +48,11 @@ We have a 750+ page book that will be our source for the RAG system. Remember, a
 
 Refer to the image below.
 
-[img1]
+ 
 
-!image.png
+ 
+
+![](/images/namaste-ai/ss-2-rag-2.png)
 
 So, we extract the data in Step 2. Whatever source we have, for example, our book, all the text from its 750+ pages will be extracted in Step 2.
 
@@ -104,7 +106,9 @@ First, this query goes through an embedding model, which converts the question i
 
 See the image below.
 
-[img2]
+ 
+
+![](/images/namaste-ai/ss-2-rag.png)
 
 Our query is converted into an embedding, and that embedding is passed to the Vector Database.
 
