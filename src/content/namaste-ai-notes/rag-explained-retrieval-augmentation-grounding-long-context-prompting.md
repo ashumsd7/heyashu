@@ -2,15 +2,15 @@
 featureAsBlog: true
 title: rag-explained-retrieval-augmentation-grounding-long-context-prompting
 name: "RAG Explained: Retrieval, Augmentation, Grounding & Long-Context Prompting"
+episodeTitle: Introduction to RAG
 episode: 1
 seasonNumber: 4
 publishedOn: 12-05-2026
 updatedOn: 12-05-2026
 thumbnail: /images/namaste-ai/what-israg-ss1-.jpeg
 author: Ashutosh Anand Tiwari
-tags: "#RAG, #RetrievalAugmentedGeneration, #GenerativeAI, #LLM, #AINotes"
+tags: "#RAG #RetrievalAugmentedGeneration #GenerativeAI  #LLM #AINotes"
 profilePic: /images/blogs/pfp2.png
-episodeTitle: "Introduction to RAG"
 followLink: https://www.instagram.com/javascripterrr
 ---
 Oh ho, the real journey you were waiting for!
@@ -103,7 +103,7 @@ What is Retrieval? Retrieval is nothing but a synonym for fetching or getting so
 
 Now, the middle word, Augmented. What's Augmented?
 
-**AG** stands for **Retrieval-Augmented Generation**, and **augmentation** means adding or combining extra information to enhance or improve something, In AI, RAG lets a large language model (LLM) pull fresh or specialized facts from an outside source—like documents or a database—and attach that context to your prompt before generating an answer. 
+**RAG** stands for **Retrieval-Augmented Generation**, and **augmentation** means adding or combining extra information to enhance or improve something, In AI, RAG lets a large language model (LLM) pull fresh or specialized facts from an outside source—like documents or a database—and attach that context to your prompt before generating an answer. 
 
 So, Augmenting means we are enhancing something.
 
