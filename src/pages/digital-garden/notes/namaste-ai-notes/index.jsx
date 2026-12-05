@@ -6,7 +6,7 @@ import CommonHeadTags from "@/components/seo/CommonHeadTags";
 import DigiGardenFooter from "@/components/garden/DigiGardenFooter";
 import BackToGarden from "@/components/garden/BackToGarden";
 import { withDigitalGardenLayout } from "@/layouts";
-import { buildNotesSidebarList } from "@/data/note/sidebarList";
+import { buildSeasonSidebarSections } from "@/data/note/sidebarList";
 import { loadNotesMetaFromDir } from "@/data/note/loadNotesMeta";
 import {
   metaTagsForNamasteAI,
@@ -26,7 +26,14 @@ const COURSE_URL = `${SITE_ORIGIN}/digital-garden/notes/namaste-ai-notes`;
 const OG_IMAGE = metaTagsForNamasteAI.ogImage;
 
 function NamasteAiNotesLanding({ notes = [] }) {
-  const chapters = useMemo(() => buildNotesSidebarList(notes), [notes]);
+  const seasonSections = useMemo(
+    () => buildSeasonSidebarSections(notes, SEASON_ACCORDIONS),
+    [notes]
+  );
+  const chapters = useMemo(
+    () => seasonSections.flatMap((s) => s.lessons || []),
+    [seasonSections]
+  );
   const startHref =
     chapters[0]?.slug
       ? `/digital-garden/notes/namaste-ai-notes/${chapters[0].slug}`
@@ -110,10 +117,8 @@ function NamasteAiNotesLanding({ notes = [] }) {
         <h2 className="mb-4 font-fraunces text-lg font-semibold text-[#171717] dark:text-[#f0f4ef]">
           All episodes
         </h2>
-        {SEASON_ACCORDIONS.map((season) => {
-          const items = chapters.filter(
-            (ch) => (ch.seasonNumber || 1) === season.seasonNumber
-          );
+        {seasonSections.map((season) => {
+          const items = season.lessons || [];
           if (!items.length) return null;
           return (
             <section key={season.seasonNumber} className="mb-8">

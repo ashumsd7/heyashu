@@ -3,9 +3,9 @@ export const PAGE_TITLE = "Namaste AI Notes";
 export const CONTENT_LIST_TITLE = "Namaste AI";
 
 /**
- * Sidebar season accordions for Namaste AI notes.
- * Chapters are grouped by markdown frontmatter `seasonNumber`.
- * Add a row here when a new season starts.
+ * Optional season accordion overrides/placeholders for Namaste AI notes.
+ * Chapters are grouped by markdown frontmatter `seasonNumber`, and any new
+ * `seasonNumber` found in markdown files automatically gets a `Season <n>` accordion.
  */
 export const SEASON_ACCORDIONS = [
   { seasonNumber: 1, title: "Season 1" },

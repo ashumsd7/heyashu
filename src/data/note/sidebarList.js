@@ -28,25 +28,48 @@ export function buildNotesSidebarList(notes = []) {
     slug: item.slug,
   }));
 
-  return list.sort((a, b) => (Number(a.episode) || 0) - (Number(b.episode) || 0));
+  return list.sort(
+    (a, b) =>
+      a.seasonNumber - b.seasonNumber ||
+      (Number(a.episode) || 0) - (Number(b.episode) || 0)
+  );
 }
 
 /**
  * Group sidebar lessons into season accordions.
- * `seasons` is the manageable list of { seasonNumber, title }.
+ * `seasons` is an optional list of { seasonNumber, title } for custom titles
+ * or placeholder seasons; any `seasonNumber` found in `notes` is included
+ * automatically in ascending order.
  */
 export function buildSeasonSidebarSections(notes = [], seasons = []) {
   const list = buildNotesSidebarList(notes);
-  const config =
-    seasons.length > 0
-      ? seasons
-      : [...new Set(list.map((item) => item.seasonNumber))]
-          .sort((a, b) => a - b)
-          .map((n) => ({ seasonNumber: n, title: `Season ${n}` }));
+  const seasonByNumber = new Map();
 
-  return config.map((s) => ({
-    title: s.title,
-    seasonNumber: s.seasonNumber,
-    lessons: list.filter((item) => item.seasonNumber === s.seasonNumber),
-  }));
+  for (const s of seasons || []) {
+    const n = Number(s?.seasonNumber);
+    if (Number.isFinite(n) && n > 0) {
+      seasonByNumber.set(n, {
+        seasonNumber: n,
+        title: s.title || `Season ${n}`,
+      });
+    }
+  }
+
+  for (const item of list) {
+    const n = item.seasonNumber;
+    if (!seasonByNumber.has(n)) {
+      seasonByNumber.set(n, {
+        seasonNumber: n,
+        title: `Season ${n}`,
+      });
+    }
+  }
+
+  return [...seasonByNumber.values()]
+    .sort((a, b) => a.seasonNumber - b.seasonNumber)
+    .map((s) => ({
+      title: s.title,
+      seasonNumber: s.seasonNumber,
+      lessons: list.filter((item) => item.seasonNumber === s.seasonNumber),
+    }));
 }
