@@ -4,7 +4,7 @@ title: rag-chunking-strategies-fixed-size-recursive-semantic
 name: "RAG Chunking Strategies Explained: Fixed-Size, Recursive, Semantic"
 episodeTitle: " Indexing Phase and Chunking Strategies"
 episode: 3
-seasonNumber: 1
+seasonNumber: 4
 publishedOn: 12-07-2026
 updatedOn: 12-07-2026
 thumbnail: /images/namaste-ai/banner-rag.png
