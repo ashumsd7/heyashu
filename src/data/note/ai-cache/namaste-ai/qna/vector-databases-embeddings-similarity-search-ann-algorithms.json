@@ -1,0 +1,56 @@
+{
+  "topic": "Vector Databases Explained: Embeddings, Similarity Search & ANN Algorithms",
+  "description": "Q&A on embedding model selection, dense vectors, metadata & re-embedding rules, Vector DB points, and ANN indexing algorithms (HNSW, IVF, LSH, PQ).",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a dense embedding in RAG, and what do vector dimensions mean?",
+      "answer": "A dense embedding is a list of numbers (vector) capturing the semantic meaning of text where almost every coordinate holds a non-zero value. Vector dimensions are the length of that list (e.g., 768 numbers)—more dimensions carry richer detail at higher storage, speed, and compute cost."
+    },
+    {
+      "id": 2,
+      "question": "What factors should guide your choice of an embedding model?",
+      "answer": "Check retrieval quality, language support, domain support, input token limit, cost and speed, scalability, hosting mode (API vs self-hosted), and deployment constraints. Also remember an embedding model is distinct from the answering LLM."
+    },
+    {
+      "id": 3,
+      "question": "Why must batch embedding generation and database insertion be managed carefully?",
+      "answer": "Processing thousands of chunks one by one is slow, so embeddings are generated in batches respecting per-token limits, total request limits, rate limits, and memory constraints. Embedding batches and vector DB insertion batches are separate operations and don't need the same batch size."
+    },
+    {
+      "id": 4,
+      "question": "What is metadata in a Vector DB, and why is it essential?",
+      "answer": "Metadata is structured context attached to each embedded chunk—such as title, file name, URL, page number, tags, or `contentHash`. It supports precise filtering, source citations, targeted updates/deletes, debugging, and pipeline version tracking."
+    },
+    {
+      "id": 5,
+      "question": "Why can't you index chunks with one embedding model and query with a different model of the same dimension?",
+      "answer": "Having the same dimension count (e.g., 768) is necessary but not sufficient. Two unrelated embedding models map meanings into completely different coordinate spaces, so comparing their vectors produces meaningless similarity scores."
+    },
+    {
+      "id": 6,
+      "question": "When do you need to re-embed vs only update metadata?",
+      "answer": "Re-embed when chunk text or an embedded heading changes (detectable via a Content Hash of the full embedding input). Rebuild chunks/corpus when chunking strategy or embedding model changes incompatibly. Only update metadata—without re-embedding—when citation URLs or access metadata change."
+    },
+    {
+      "id": 7,
+      "question": "What is a 'Point' in a Vector Database?",
+      "answer": "A Point is the basic storage unit in a vector DB (analogous to a row in SQL). It typically contains an ID (unique UUID/integer), a Vector (the embedding array), and a Payload (metadata and source chunk text), organized by an internal search index."
+    },
+    {
+      "id": 8,
+      "question": "What is the difference between Dedicated Vector DBs and Vector-Capable DBs?",
+      "answer": "Dedicated vector databases—such as Pinecone, Qdrant, Milvus, Weaviate, and ChromaDB—are built specifically for vector storage and similarity search. Vector-capable databases—such as PostgreSQL (with `pgvector`) and MongoDB Atlas—add vector indexing and search onto general-purpose databases."
+    },
+    {
+      "id": 9,
+      "question": "Why do Vector Databases use ANN (Approximate Nearest Neighbour) instead of Exact KNN search?",
+      "answer": "Exact KNN scans every vector in the database to guarantee 100% exact neighbors, which hits the Curse of Dimensionality and severe latency/cost bottlenecks across billions of vectors. ANN trades a tiny bit of accuracy for huge speed and memory gains by indexing vectors into smart structures that skip irrelevant areas."
+    },
+    {
+      "id": 10,
+      "question": "How do HNSW, IVF, LSH, and PQ differ as ANN indexing/compression techniques?",
+      "answer": "HNSW (Hierarchical Navigable Small World) uses a multi-layered graph to take large hops and zoom into local neighbors. IVF (Inverted File Index) partitions vectors into clusters and searches only nearby clusters. LSH (Locality-Sensitive Hashing) hashes similar vectors into shared buckets for fast lookups. PQ (Product Quantization) compresses vectors into compact codes to cut memory and accelerate distance math, often combined with HNSW or IVF."
+    }
+  ]
+}

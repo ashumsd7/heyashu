@@ -258,13 +258,20 @@ h3 {
 .notes-reader-prose .prose pre,
 .notes-reader-prose .prose .markdown-pre {
   background-color: var(--nr-code-bg, #f3eee5) !important;
-  color: var(--nr-body, #3f3a34) !important;
+  color: var(--nr-code-text, #111827) !important;
   border: 1px solid var(--nr-border, #e6e0d6);
   padding: 0.9rem 1.1rem;
   font-weight: 400 !important;
   font-size: 0.88em !important;
   line-height: 1.55;
   overflow-x: auto;
+}
+
+.dark .garden-blog-prose.prose pre,
+.dark .garden-blog-prose.prose .markdown-pre {
+  background-color: var(--nr-code-bg, #0d1117) !important;
+  color: var(--nr-code-text, #e5e7eb) !important;
+  border-color: var(--nr-border, #1e3328);
 }
 
 .garden-blog-prose.prose pre code,
@@ -275,6 +282,13 @@ h3 {
   padding: 0 !important;
   font-size: inherit !important;
   font-weight: 400 !important;
+}
+
+.notes-reader:not(.dark) .notes-reader-prose .prose pre code.hljs,
+.notes-reader:not(.dark) .notes-reader-prose .prose pre code [class*="hljs-"],
+html:not(.dark) .garden-blog-prose.prose pre code.hljs,
+html:not(.dark) .garden-blog-prose.prose pre code [class*="hljs-"] {
+  color: var(--nr-code-text, #111827) !important;
 }
 
 .prose {

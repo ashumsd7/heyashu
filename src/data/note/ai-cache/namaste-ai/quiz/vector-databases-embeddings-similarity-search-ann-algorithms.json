@@ -1,0 +1,116 @@
+{
+  "topic": "Vector Databases Explained: Embeddings, Similarity Search & ANN Algorithms",
+  "description": "Test your knowledge of embedding model selection, dense embeddings, metadata & re-embedding rules, Vector DB points, and ANN algorithms (HNSW, IVF, LSH, PQ).",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Is the embedding model used during indexing the same model as the answering LLM used to generate responses?",
+      "options": [
+        "Yes, they must always be the exact same model",
+        "No—an embedding model and an answering LLM have different jobs and can even come from different providers",
+        "Yes, embedding models only generate chat replies"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The embedding model converts chunks and queries into vectors, while the answering LLM generates natural-language responses during the querying phase."
+    },
+    {
+      "id": 2,
+      "question": "What three components are stored together for entries in a Vector Database?",
+      "options": [
+        "CSS + HTML + JavaScript",
+        "Vector + Chunk Data + Metadata",
+        "SQL Schema + Docker Image + API Keys"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Vector databases store the vector embedding alongside the original chunk text and metadata (like source URL, title, and tags)."
+    },
+    {
+      "id": 3,
+      "question": "Can you index documents with Model A (768 dimensions) and query with a different Model B (also 768 dimensions)?",
+      "options": [
+        "Yes, because the dimension count matches",
+        "No—matching dimensions is necessary but not sufficient; unrelated models assign completely different meanings to coordinates",
+        "Yes, as long as both models use JSON metadata"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Document and query embeddings must share the exact same compatible embedding space, not just the same vector length."
+    },
+    {
+      "id": 4,
+      "question": "Which change requires updating ONLY metadata rather than re-embedding the chunk?",
+      "options": [
+        "Changing the chunk text",
+        "Changing a citation URL or access permission metadata",
+        "Switching to an incompatible embedding model"
+      ],
+      "correctAnswer": 1,
+      "explanation": "When only citation URLs or access metadata change—while the embedded text and heading stay identical—you only update metadata without re-embedding."
+    },
+    {
+      "id": 5,
+      "question": "How can a RAG pipeline reliably detect whether a chunk's input changed and needs re-embedding?",
+      "options": [
+        "By checking if the browser cache expired",
+        "By computing a Content Hash over the input sent to the embedding model (title, heading, text)",
+        "By counting the number of vowels"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A Content Hash of the full embedding input identifies whether anything in that input changed since the last indexing run."
+    },
+    {
+      "id": 6,
+      "question": "In a Vector Database, what are the three parts of a 'Point'?",
+      "options": [
+        "ID, Vector, and Payload (metadata/text)",
+        "Header, Footer, and Body",
+        "Username, Password, and Token"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A point—the basic row-like unit in a vector DB—consists of a unique ID, the numerical Vector, and an optional Payload of metadata and chunk data."
+    },
+    {
+      "id": 7,
+      "question": "Which pair correctly separates Dedicated Vector Databases from Vector-Capable Databases?",
+      "options": [
+        "Dedicated: PostgreSQL, MongoDB Atlas | Vector-Capable: Pinecone, Qdrant",
+        "Dedicated: Pinecone, Qdrant, Milvus, Weaviate, ChromaDB | Vector-Capable: PostgreSQL (pgvector), MongoDB Atlas",
+        "Both categories are identical to CSV files"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Pinecone, Qdrant, Milvus, Weaviate, and ChromaDB are purpose-built vector DBs, whereas PostgreSQL (pgvector) and MongoDB Atlas added vector support to existing databases."
+    },
+    {
+      "id": 8,
+      "question": "Why is Exact Search (KNN) impractical for billions of high-dimensional vectors in real-time RAG?",
+      "options": [
+        "Because KNN cannot compute Euclidean distance",
+        "Because Exact Search compares the query against every single vector, causing severe latency and scalability bottlenecks (Curse of Dimensionality)",
+        "Because KNN only works on text under 10 words"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Exact KNN guarantees 100% exact matches by scanning every stored point, which becomes too slow and expensive at large scale."
+    },
+    {
+      "id": 9,
+      "question": "Which ANN algorithm builds a multi-layered graph so searches can take large hops before zooming in locally?",
+      "options": [
+        "HNSW (Hierarchical Navigable Small World)",
+        "IVF (Inverted File Index)",
+        "LSH (Locality-Sensitive Hashing)"
+      ],
+      "correctAnswer": 0,
+      "explanation": "HNSW is a popular graph-based index that navigates across coarse upper layers before refining within the local neighborhood."
+    },
+    {
+      "id": 10,
+      "question": "What does Product Quantization (PQ) primarily do in vector indexing?",
+      "options": [
+        "Converts images into PDFs",
+        "Compresses large vectors into compact representations to save memory and speed up distance calculations",
+        "Replaces metadata with random UUIDs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "PQ is a compression technique—often paired in a hybrid setup with algorithms like HNSW or IVF—that shrinks vector size for lower memory usage and faster distance math."
+    }
+  ]
+}

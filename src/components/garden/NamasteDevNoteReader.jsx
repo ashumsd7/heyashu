@@ -144,7 +144,7 @@ export default function NamasteDevNoteReader({
             prose-li:!text-[var(--nr-body)] prose-li:!leading-[1.7]
             prose-a:!text-[var(--nr-accent)]
             prose-img:!rounded-none prose-img:border prose-img:border-[var(--nr-border)]
-            prose-pre:!rounded-none prose-pre:!text-[var(--nr-body)] prose-pre:!bg-[var(--nr-code-bg)]
+            prose-pre:!rounded-none prose-pre:!text-[var(--nr-code-text)] prose-pre:!bg-[var(--nr-code-bg)]
             prose-code:!text-[var(--nr-heading)] prose-code:!bg-[var(--nr-hover)] prose-code:!font-medium"
           style={{ fontSize: "var(--nr-font-size, 18px)" }}
         >

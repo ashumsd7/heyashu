@@ -28,7 +28,8 @@ export const READER_THEMES = {
       "--nr-hover": "#eef2f4",
       "--nr-heading": "#0a0a0a",
       "--nr-body": "#1f2937",
-      "--nr-code-bg": "#1a1f1c",
+      "--nr-code-bg": "#eef2f4",
+      "--nr-code-text": "#111827",
     },
   },
   dark: {
@@ -56,6 +57,7 @@ export const READER_THEMES = {
       "--nr-heading": "#fafafa",
       "--nr-body": "#d4d4d4",
       "--nr-code-bg": "#0a0a0a",
+      "--nr-code-text": "#f3f4f6",
     },
   },
   eye: {
@@ -82,7 +84,8 @@ export const READER_THEMES = {
       "--nr-hover": "#e8dcc6",
       "--nr-heading": "#2f281f",
       "--nr-body": "#4a4034",
-      "--nr-code-bg": "#2a241c",
+      "--nr-code-bg": "#e8dcc6",
+      "--nr-code-text": "#1c1917",
     },
   },
 };

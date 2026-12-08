@@ -1,0 +1,45 @@
+{
+  "intro": "This episode covers the second half of the RAG Indexing Phase: converting chunks into dense vector embeddings and storing them in Vector Databases. It explains how to pick an embedding model, batch processing, metadata & re-embedding rules (with content hashes), Vector DB points, and why Approximate Nearest Neighbour (ANN) algorithms like HNSW, IVF, LSH, and PQ beat exact KNN search at scale.",
+  "sections": [
+    {
+      "heading": "Selecting an Embedding Model & Dense Embeddings",
+      "definition": "An embedding model converts text chunks into dense numerical vectors (e.g., 768 coordinates where almost every number holds a value) that capture semantic meaning rather than exact keywords.",
+      "points": [
+        "Embedding model ≠ Answering LLM: they serve separate roles and can come from different providers",
+        "Popular models include Voyage 4, Gemini Embedding 2, OpenAI text-embedding-3-small/large, Cohere Embed 5, BGE-M3, Qwen3 Embedding 8B, nomic-embed-text-v1.5, and all-MiniLM-L6-v2",
+        "Evaluate models on retrieval quality, language & domain support, input token limits, cost/speed, scalability, hosting (API vs self-hosted), and deployment constraints",
+        "Vector dimensions affect storage, speed, and cost; batch embedding respects token, rate, and memory limits separately from DB insertion batches"
+      ]
+    },
+    {
+      "heading": "Metadata, Consistency & When to Re-Embed",
+      "definition": "Vector databases store Vector + Chunk Data + Metadata together, and require query and document embeddings to stay in the exact same embedding space.",
+      "points": [
+        "Metadata (title, URL, page number, tags, `contentHash`) enables filtering, citations, updates, deletions, and debugging",
+        "Matching dimension counts alone is NOT enough—never mix different embedding models between indexing and querying",
+        "Re-embed when chunk text or embedded headings change; rebuild the corpus when the chunking strategy or embedding model changes incompatibly",
+        "Only update metadata (no re-embedding) when citation URLs or access metadata change; use a Content Hash of the full embedding input to detect changes"
+      ]
+    },
+    {
+      "heading": "Vector Databases & Points",
+      "definition": "A vector database stores, indexes, and searches high-dimensional vectors by semantic similarity (Cosine Similarity, Euclidean Distance, Dot Product) rather than exact keyword matching.",
+      "points": [
+        "Three core stages: Vectorization → Indexing (HNSW, IVF, LSH) → Similarity Search",
+        "Two categories: Dedicated Vector DBs (Pinecone, Qdrant, Milvus, Weaviate, ChromaDB) and Vector-Capable DBs (PostgreSQL pgvector, MongoDB Atlas)",
+        "A Point is the basic storage unit (like a row), containing an ID (UUID/int), a Vector (embedding array), and a Payload (optional metadata + source text)"
+      ]
+    },
+    {
+      "heading": "ANN Search vs Exact KNN & Indexing Algorithms",
+      "definition": "Approximate Nearest Neighbour (ANN) algorithms trade a tiny fraction of exactness for massive speed and memory gains by using smart indexes that skip irrelevant regions instead of scanning every vector (KNN / Exact Search).",
+      "points": [
+        "Exact search / KNN hits the Curse of Dimensionality and scalability bottlenecks when comparing billions of high-dimensional vectors",
+        "HNSW (Hierarchical Navigable Small World): most popular graph-based multi-layer index taking big hops before zooming into local neighbors",
+        "IVF (Inverted File Index): clusters vectors and searches only clusters closest to the query",
+        "LSH (Locality-Sensitive Hashing): hashes similar items into the same buckets for rapid lookup",
+        "PQ (Product Quantization): compresses vectors to cut memory and speed up distance math, often combined as a hybrid with other algorithms"
+      ]
+    }
+  ]
+}

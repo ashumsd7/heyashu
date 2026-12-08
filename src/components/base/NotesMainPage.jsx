@@ -759,7 +759,7 @@ const NotesMainPage = ({
                 ) : null}
 
                 <div id="ai-markdown-content" className="notes-reader-prose">
-                  <NotesContent markdownContent={msxSource} large garden />
+                  <NotesContent markdownContent={msxSource} large garden inReader />
                 </div>
 
                 {/* Prev / Next */}
@@ -1036,7 +1036,7 @@ const NotesMainPage = ({
         .notes-reader-prose .prose pre,
         .notes-reader-prose .prose .markdown-pre {
           background-color: var(--nr-code-bg) !important;
-          color: var(--nr-body) !important;
+          color: var(--nr-code-text, var(--nr-body)) !important;
           border: 1px solid var(--nr-border);
           font-weight: normal;
         }
@@ -1045,6 +1045,10 @@ const NotesMainPage = ({
           background: transparent !important;
           border: none;
           padding: 0;
+        }
+        .notes-reader:not(.dark) .notes-reader-prose .prose pre code.hljs,
+        .notes-reader:not(.dark) .notes-reader-prose .prose pre code [class*="hljs-"] {
+          color: var(--nr-code-text, #111827) !important;
         }
         [data-notes-theme="eye"] .notes-reader-prose .prose {
           letter-spacing: 0.015em;
