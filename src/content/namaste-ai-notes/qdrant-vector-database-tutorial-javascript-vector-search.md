@@ -20,7 +20,7 @@ We have selected **Qdrant**, a vector database that we will be exploring in this
 
 People often misspell it as "Quadrant DB", but it's actually **Qdrant**, developed by Qdrant Tech. So, we will explore this in this episode.
 
-<https://qdrant.tech/>
+https://qdrant.tech/
 
 They say it's a vector search engine. They don't just call it a vector database. Actually, this domain itself is very large. We will set up the code and see how to do this.
 
@@ -30,7 +30,7 @@ On the website, click on **Developers** and then **Documentation**. After that, 
 
 Or just follow this guide:
 
-<https://qdrant.tech/documentation/cloud-quickstart/>
+https://qdrant.tech/documentation/cloud-quickstart/
 
 You can also set it up using Docker, but we are setting it up using the cloud.
 
