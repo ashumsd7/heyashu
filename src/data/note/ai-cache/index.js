@@ -14,6 +14,7 @@ import s2DbApiSummary from "./namaste-ai/summary/how-to-design-a-database-and-ap
 import s2UiUxSummary from "./namaste-ai/summary/how-to-design-ui-ux-using-ai-google-stitch-design-md.json";
 import s2ScaffoldSummary from "./namaste-ai/summary/how-to-scaffold-a-project-using-ai.json";
 import s4RagSummary from "./namaste-ai/summary/rag-explained-retrieval-augmentation-grounding-long-context-prompting.json";
+import s4RagChunkingSummary from "./namaste-ai/summary/rag-chunking-strategies-fixed-size-recursive-semantic.json";
 
 import welcomeQuiz from "./namaste-ai/quiz/welcome-to-namaste-ai-notes.json";
 import historyQuiz from "./namaste-ai/quiz/complete-artificial-intelligence-history.json";
@@ -31,6 +32,7 @@ import s2DbApiQuiz from "./namaste-ai/quiz/how-to-design-a-database-and-api-usin
 import s2UiUxQuiz from "./namaste-ai/quiz/how-to-design-ui-ux-using-ai-google-stitch-design-md.json";
 import s2ScaffoldQuiz from "./namaste-ai/quiz/how-to-scaffold-a-project-using-ai.json";
 import s4RagQuiz from "./namaste-ai/quiz/rag-explained-retrieval-augmentation-grounding-long-context-prompting.json";
+import s4RagChunkingQuiz from "./namaste-ai/quiz/rag-chunking-strategies-fixed-size-recursive-semantic.json";
 
 import welcomeQna from "./namaste-ai/qna/welcome-to-namaste-ai-notes.json";
 import historyQna from "./namaste-ai/qna/complete-artificial-intelligence-history.json";
@@ -48,6 +50,7 @@ import s2DbApiQna from "./namaste-ai/qna/how-to-design-a-database-and-api-using-
 import s2UiUxQna from "./namaste-ai/qna/how-to-design-ui-ux-using-ai-google-stitch-design-md.json";
 import s2ScaffoldQna from "./namaste-ai/qna/how-to-scaffold-a-project-using-ai.json";
 import s4RagQna from "./namaste-ai/qna/rag-explained-retrieval-augmentation-grounding-long-context-prompting.json";
+import s4RagChunkingQna from "./namaste-ai/qna/rag-chunking-strategies-fixed-size-recursive-semantic.json";
 
 const NAMASTE_AI_CACHE = {
   summary: {
@@ -67,6 +70,7 @@ const NAMASTE_AI_CACHE = {
     "how-to-design-ui-ux-using-ai-google-stitch-design-md": s2UiUxSummary,
     "how-to-scaffold-a-project-using-ai": s2ScaffoldSummary,
     "rag-explained-retrieval-augmentation-grounding-long-context-prompting": s4RagSummary,
+    "rag-chunking-strategies-fixed-size-recursive-semantic": s4RagChunkingSummary,
   },
   quiz: {
     "welcome-to-namaste-ai-notes": welcomeQuiz,
@@ -85,6 +89,7 @@ const NAMASTE_AI_CACHE = {
     "how-to-design-ui-ux-using-ai-google-stitch-design-md": s2UiUxQuiz,
     "how-to-scaffold-a-project-using-ai": s2ScaffoldQuiz,
     "rag-explained-retrieval-augmentation-grounding-long-context-prompting": s4RagQuiz,
+    "rag-chunking-strategies-fixed-size-recursive-semantic": s4RagChunkingQuiz,
   },
   qna: {
     "welcome-to-namaste-ai-notes": welcomeQna,
@@ -103,6 +108,7 @@ const NAMASTE_AI_CACHE = {
     "how-to-design-ui-ux-using-ai-google-stitch-design-md": s2UiUxQna,
     "how-to-scaffold-a-project-using-ai": s2ScaffoldQna,
     "rag-explained-retrieval-augmentation-grounding-long-context-prompting": s4RagQna,
+    "rag-chunking-strategies-fixed-size-recursive-semantic": s4RagChunkingQna,
   },
 };
 

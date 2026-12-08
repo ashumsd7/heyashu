@@ -1,0 +1,116 @@
+{
+  "topic": "RAG Chunking Strategies Explained: Fixed-Size, Recursive, Semantic",
+  "description": "Test your understanding of the RAG indexing pipeline, document loaders, OCR, all 8 chunking strategies, chunk sizing, and common chunking mistakes.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the three-step flow of a Document Loader in a RAG indexing pipeline?",
+      "options": [
+        "Training ⇒ Fine-Tuning ⇒ Deployment",
+        "Fetching ⇒ Parsing ⇒ Extraction",
+        "Compression ⇒ Encryption ⇒ Deletion"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A document loader fetches raw files/sources, parses their format (PDF, HTML, text, etc.), and extracts standardized text + metadata objects."
+    },
+    {
+      "id": 2,
+      "question": "Why is OCR (Optical Character Recognition) needed in a RAG indexing pipeline?",
+      "options": [
+        "To speed up CSS rendering in browsers",
+        "To convert text locked inside images, scans, or non-selectable PDFs into machine-readable text before chunking and embedding",
+        "To reduce vector database disk usage by deleting PDFs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Without OCR, RAG systems cannot read or retrieve text from scanned documents, images, or non-selectable PDFs."
+    },
+    {
+      "id": 3,
+      "question": "What is the main drawback of fixed-size chunking?",
+      "options": [
+        "It requires running an LLM on every sentence",
+        "It ignores document structure and can split sentences, code blocks, tables, or separate a rule from its exception",
+        "It can only work on HTML files"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Fixed-size chunking cuts at uniform token/word/character counts regardless of meaning, risking broken sentences and separated rules/exceptions."
+    },
+    {
+      "id": 4,
+      "question": "How does recursive chunking work?",
+      "options": [
+        "It tries larger natural boundaries first (paragraphs, lines, sentences) and falls back to smaller units only when a piece still exceeds max chunk size",
+        "It always creates exactly one chunk per PDF page",
+        "It deletes every second paragraph"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Recursive chunking attempts coarser separators first and recursively falls back to finer separators only if chunks remain too large."
+    },
+    {
+      "id": 5,
+      "question": "Which component does semantic chunking use to detect topic shifts between neighboring sections?",
+      "options": [
+        "An embedding model (comparing vector similarity between neighboring sentence groups)",
+        "A regex matching only HTML `<div>` tags",
+        "A fixed 100-character counter"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Semantic chunking embeds small text groups with an embedding model and compares neighbor similarity to detect where meaning changes."
+    },
+    {
+      "id": 6,
+      "question": "Why is LLM-based chunking rarely used in real-world production indexing at scale?",
+      "options": [
+        "Because LLMs cannot read paragraphs",
+        "Because it is slow and computationally expensive compared to simpler splitters",
+        "Because it ignores all punctuation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "While LLM-based chunking gives high boundary accuracy, calling an LLM across thousands of documents is slow and impractical for many real-world pipelines."
+    },
+    {
+      "id": 7,
+      "question": "What is the typical chunk overlap range mentioned for sliding window chunking?",
+      "options": [
+        "10% to 25% of a chunk's size",
+        "80% to 95% of a chunk's size",
+        "0% always—overlap is never used"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Sliding window overlap typically repeats around 10% to 25% of the previous chunk so context isn't abruptly lost at boundaries."
+    },
+    {
+      "id": 8,
+      "question": "What is a common starting baseline for chunk size in RAG before tuning for a specific app?",
+      "options": [
+        "5 tokens with 90% overlap",
+        "Around 512 tokens with about 10–20% overlap",
+        "100,000 tokens per chunk"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes highlight ~512 tokens with 10–20% overlap as a practical starting point, while stressing there is no single fixed 'best' size."
+    },
+    {
+      "id": 9,
+      "question": "Why is the chunk `'This is available for 7 days.'` considered a bad chunk?",
+      "options": [
+        "It uses numbers instead of words",
+        "It lacks standalone identity and context—you don't know whether it refers to movie tickets, cricket tickets, or course refunds",
+        "It is longer than 512 tokens"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A chunk must carry enough identity (document/section context) to make complete sense on its own when retrieved."
+    },
+    {
+      "id": 10,
+      "question": "What happens if a chunking pipeline strips away source locations and headings?",
+      "options": [
+        "Retrieval becomes faster with zero downsides",
+        "Citations become difficult and chunks lose crucial section context",
+        "The embedding model automatically reconstructs the missing URLs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dropping headings removes meaning, and discarding source locations/metadata makes accurate citations hard."
+    }
+  ]
+}

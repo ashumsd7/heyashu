@@ -1,0 +1,56 @@
+{
+  "topic": "RAG Chunking Strategies Explained: Fixed-Size, Recursive, Semantic",
+  "description": "Q&A covering the RAG indexing pipeline, document loaders, OCR, chunking strategies, sizing trade-offs, and common chunking mistakes.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is an Indexing Pipeline in a RAG system?",
+      "answer": "It is the data-preparation workflow that loads raw documents (PDFs, text, HTML, spreadsheets, images, audio/video), cleans and splits them into chunks, converts those chunks into vector embeddings, and stores them with source metadata in a searchable index or vector database."
+    },
+    {
+      "id": 2,
+      "question": "What does a Document Loader do, and how should you explain document parsing in an interview?",
+      "answer": "A document loader handles Fetching ⇒ Parsing ⇒ Extraction—converting raw sources into standardized text + metadata objects. In interviews, explain format-specific handling: character encodings/broken lines in text files, stripping ads/nav/footers and handling CSR/SSR in HTML, careful table parsing, and OCR for scanned PDFs/images (e.g., tools like Sarvam AI), followed by cleaning noise and duplicates."
+    },
+    {
+      "id": 3,
+      "question": "What is OCR in RAG, and why is it important?",
+      "answer": "OCR (Optical Character Recognition) converts text locked inside images, scans, or non-selectable PDFs into machine-readable text before chunking and embedding. Without OCR, RAG systems cannot read or retrieve content from visual documents."
+    },
+    {
+      "id": 4,
+      "question": "What is a 'chunk' in RAG, and what makes a good chunk?",
+      "answer": "A chunk is an independently retrievable unit of content passed to an embedding model. A good chunk is small enough for focused retrieval, complete enough to preserve meaning, and carries enough identity (like document/section context) to stand alone."
+    },
+    {
+      "id": 5,
+      "question": "How do Fixed-Size, Page-Based, and Paragraph-Based chunking compare?",
+      "answer": "Fixed-size splits at uniform token/word/character counts (simple, but cuts sentences and rules from exceptions). Page-based keeps each PDF page as a chunk (easy, but topics often span pages). Paragraph-based splits on blank lines/line breaks (preserves paragraphs, but can split multi-paragraph topics)."
+    },
+    {
+      "id": 6,
+      "question": "How does Recursive Chunking balance chunk size and natural boundaries?",
+      "answer": "Recursive chunking tries larger natural separators first—such as sections or paragraphs, then lines, sentences, words, and finally characters—only splitting further when a piece still exceeds the configured maximum chunk size."
+    },
+    {
+      "id": 7,
+      "question": "How does Semantic Chunking work, and why does it need an embedding model?",
+      "answer": "Semantic chunking splits text into sentences or small groups, uses an embedding model to turn each group into vectors, compares similarity between neighboring vectors, and starts a new chunk when a large drop in similarity signals a topic shift. It handles weak formatting well, at the cost of extra compute and variable chunk sizes."
+    },
+    {
+      "id": 8,
+      "question": "What are Document Structure-Based and LLM-Based chunking?",
+      "answer": "Document structure-based (layout-aware) chunking uses structural markers like headings, subheadings, lists, tables, and code brackets as boundaries. LLM-based chunking asks an LLM to read the text and pick natural breaks—very accurate, but too slow and costly for most large-scale workflows."
+    },
+    {
+      "id": 9,
+      "question": "What is Sliding Window Chunking (chunk overlap), and what is its tradeoff?",
+      "answer": "Sliding window chunking overlaps consecutive chunks by repeating a slice (typically 10%–25%) of the previous chunk's end so context at boundaries isn't lost. The tradeoff is higher storage usage and redundant results during retrieval."
+    },
+    {
+      "id": 10,
+      "question": "What is the best chunk size in RAG, and what common mistakes should you avoid?",
+      "answer": "There is no single fixed best size—it depends on the use case (FAQs keep Q&A together; policies keep rule + scope + exception together), though ~512 tokens with 10–20% overlap is a common starting point. Avoid splitting all formats identically, separating rules from exceptions, dropping headings, making tiny/huge chunks, excessive overlap, exceeding embedding limits, or losing source metadata for citations."
+    }
+  ]
+}

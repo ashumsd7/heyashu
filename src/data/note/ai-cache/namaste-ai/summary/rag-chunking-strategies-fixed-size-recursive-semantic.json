@@ -1,0 +1,51 @@
+{
+  "intro": "This episode dives into the RAG Indexing Pipeline and Chunking Strategies—how raw documents (text, HTML, PDFs, scanned images) are loaded, cleaned, and split into searchable units before embedding. It compares 8 chunking strategies, explains why ~512 tokens with 10–20% overlap is a practical starting baseline, and highlights common chunking mistakes.",
+  "sections": [
+    {
+      "heading": "The RAG Indexing Pipeline & Document Loaders",
+      "definition": "An indexing pipeline loads raw documents, cleans and splits them into chunks, converts chunks into vector embeddings, and stores them in a searchable index/vector DB while preserving source metadata.",
+      "points": [
+        "Document Loader flow: Fetching ⇒ Parsing ⇒ Extraction into standardized document objects (text + metadata)",
+        "Text & HTML challenges: encodings, broken lines, tables, ads/nav/footer noise, and CSR vs SSR rendering",
+        "OCR (Optical Character Recognition) extracts machine-readable text from images, scans, and non-selectable PDFs (e.g., tools like Sarvam AI for Indian languages/workflows)",
+        "Text cleaning removes noise and duplicates while preserving paragraph structure and meaning"
+      ]
+    },
+    {
+      "heading": "Basic chunking: Fixed-Size, Page-Based & Paragraph-Based",
+      "definition": "A chunk is an independently retrievable unit of content passed to an embedding model; simple splitters use fixed lengths or surface layout boundaries.",
+      "points": [
+        "Fixed-size chunking splits by fixed characters, words, or tokens—simple and predictable, but ignores structure and can cut sentences, tables, or rules from exceptions",
+        "Page-based chunking treats each page (such as a PDF page) as a chunk, though a single topic often spans across pages",
+        "Paragraph-based chunking splits at blank lines/line breaks, which preserves paragraphs better but can separate multi-paragraph topics"
+      ]
+    },
+    {
+      "heading": "Smart chunking: Recursive, Structure-Aware & Sliding Window",
+      "definition": "More adaptive splitters respect natural boundaries, document layout, or overlapping context windows to reduce broken thoughts.",
+      "points": [
+        "Recursive chunking tries larger breaks first (sections/paragraphs → lines → sentences → words → characters) and splits further only when a piece exceeds max size",
+        "Document structure-based (layout-aware) chunking follows headings, subheadings, lists, tables, or code brackets",
+        "Sliding window chunking repeats a slice of the previous chunk—typically 10%–25% overlap—to preserve boundary context at the cost of extra storage and redundancy"
+      ]
+    },
+    {
+      "heading": "Meaning-based chunking: Semantic & LLM-Based",
+      "definition": "Instead of counting characters or separators, meaning-based splitters detect where the topic actually shifts.",
+      "points": [
+        "Semantic chunking splits sentences/groups, generates vector embeddings via an embedding model, measures similarity between neighbors, and starts a new chunk on big topic shifts",
+        "Semantic chunking handles poorly formatted text well, but needs extra compute, more parameters, and produces variable chunk sizes",
+        "LLM-based chunking lets an LLM decide start/end boundaries for high accuracy, though it is slow and usually impractical at scale"
+      ]
+    },
+    {
+      "heading": "Choosing chunk size & avoiding common mistakes",
+      "definition": "There is no universal 'best' chunk size or strategy—it depends on document type and retrieval needs, though every chunk must carry enough identity to stand alone.",
+      "points": [
+        "Common starting baseline: ~512 tokens with 10–20% overlap, adjusted per use case (FAQs keep Q&A together; policies keep rule + scope + exception together)",
+        "A good chunk stands alone (e.g., 'Refund requests for recorded courses may be submitted within seven days of purchase' instead of 'This is available for 7 days')",
+        "Avoid: splitting all formats identically, separating rules from exceptions, dropping headings, tiny or huge chunks, excessive overlap, exceeding embedding limits, or losing source metadata needed for citations"
+      ]
+    }
+  ]
+}
