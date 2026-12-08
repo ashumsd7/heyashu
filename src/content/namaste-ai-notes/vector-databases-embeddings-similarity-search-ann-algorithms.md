@@ -14,7 +14,7 @@ tags: "#RAG #VectorDatabase #ANN #ApproximateNearestNeighbor #HNSW #IVF #LSH
   #ProductQuantization #Embeddings #SemanticSearch #SimilaritySearch
   #GenerativeAI #LLM #ArtificialIntelligence #NamasteAINotes"
 profilePic: /images/blogs/pfp2.png
-followLink: https://www.instagram.com/javascripterrr
+followLink: https://www.instagram.com/javascripterrrhttps://heyashu.in/admin/#/collections/namaste-ai-notes
 ---
 Till now, we have covered how chunking happens, and now the chunks are ready for embedding. We are learning RAG, and there are two phases. We are learning the first phase. Here, we will learn how to select an embedding model, what dense embedding is, vector dimensions, batch embedding generation, metadata and source references, and how to keep embedding models consistent.
 Now, let's explore!
