@@ -106,6 +106,7 @@ export default function App({ Component, pageProps }) {
               {getLayout(<Component {...pageProps} />)}
               {router.pathname !== "/journey" &&
               !router.pathname.startsWith("/digital-garden/namaste-dev-notes") &&
+              !router.pathname.startsWith("/thank-you") &&
               router.pathname !== "/pvt" ? (
               <div className="fixed right-3 bottom-[50px] flex flex-col gap-6  items-end">
                 {/* <StartTour
