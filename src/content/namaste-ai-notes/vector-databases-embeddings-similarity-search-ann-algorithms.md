@@ -26,26 +26,26 @@ So, the embedding model converts chunks into searchable numerical representation
 
 There are many popular embedding models available in the market, each from a different company. Below are some of the names:
 
-- **Voyage 4 Large / Voyage 4** — Voyage AI (MongoDB)
-- **Gemini Embedding 2** — Google
-- **text-embedding-3-small / text-embedding-3-large** — OpenAI
-- **Embed 5** — Cohere
-- **Qwen3 Embedding 8B** — Alibaba Cloud
-- **BGE-M3** — BAAI
-- **EmbeddingGemma-300m** — Google
-- **nomic-embed-text-v1.5** — Nomic AI
-- **all-MiniLM-L6-v2** — Hugging Face
+* **Voyage 4 Large / Voyage 4** — Voyage AI (MongoDB)
+* **Gemini Embedding 2** — Google
+* **text-embedding-3-small / text-embedding-3-large** — OpenAI
+* **Embed 5** — Cohere
+* **Qwen3 Embedding 8B** — Alibaba Cloud
+* **BGE-M3** — BAAI
+* **EmbeddingGemma-300m** — Google
+* **nomic-embed-text-v1.5** — Nomic AI
+* **all-MiniLM-L6-v2** — Hugging Face
 
 These models are trained to do this task. We can choose any of them, but how do we select one?
 
-- **Retrieval Quality:** How good are the results? Will the model retrieve relevant information accurately?
-- **Language Support:** Does it support the languages we need?
-- **Domain Support:** We need to check the domain we are working in. Will it support that field or not?
-- **Input Limit:** Can it encode your chunks completely?
-- **Cost and Speed:** How much does it cost, and how fast is it?
-- **Scalability:** Can your index and query at the required volume?
-- **Hosting:** Is it API-hosted or self-hosted?
-- **Deployment Constraints:** Where can the source data be processed?
+* **Retrieval Quality:** How good are the results? Will the model retrieve relevant information accurately?
+* **Language Support:** Does it support the languages we need?
+* **Domain Support:** We need to check the domain we are working in. Will it support that field or not?
+* **Input Limit:** Can it encode your chunks completely?
+* **Cost and Speed:** How much does it cost, and how fast is it?
+* **Scalability:** Can your index and query at the required volume?
+* **Hosting:** Is it API-hosted or self-hosted?
+* **Deployment Constraints:** Where can the source data be processed?
 
 These are all the things you need to check before selecting an embedding model.
 
@@ -71,7 +71,9 @@ More dimensions affect storage, speed, and cost as well. Every model comes with 
 
 When we receive chunks, there can be thousands of them. We can process them sequentially, but to handle this efficiently, batch processing is adopted.
 
-[img2]
+ 
+
+![](/images/namaste-ai/img2-batch-chunking.png)
 
 Batch sizing must respect per-token limits, total request limits, rate limits, and memory constraints. And remember, an embedding batch and a database insertion batch are separate operations. They don't need to have identical sizes.
 
@@ -106,17 +108,17 @@ For each document, we'll create a metadata file containing JSON that contains in
 
 In this example, the metadata allows you to build more precise queries for your AI application, like:
 
-- Find all tragedies written before 1600
-- Search for plays with themes of revenge
+* Find all tragedies written before 1600
+* Search for plays with themes of revenge
 
 Now, I think you got it. What metadata is and how it makes our tasks easier. Metadata supports:
 
-- Filtering
-- Citation
-- Updating
-- Deleting
-- Debugging
-- Tracking model and pipeline changes
+* Filtering
+* Citation
+* Updating
+* Deleting
+* Debugging
+* Tracking model and pipeline changes
 
 Different types of data can have different types of metadata. For example, an HTML document will have different metadata, and a poem document will have different metadata. Got it?
 
@@ -128,12 +130,12 @@ The embedding model used for querying and the embedding model used for embedding
 
 #### **When Do We Need to Re-Embed?**
 
-- Chunk text changes ⇒ Re-embed that chunk.
-- Heading included in the embedding input changes ⇒ Re-embed.
-- Citation URL changes ⇒ Only update the metadata.
-- Access metadata changes ⇒ Only update the metadata.
-- Chunking strategy changes ⇒ Rebuild the affected chunks.
-- Embedding model changes incompatibly ⇒ Rebuild the corpus.
+* Chunk text changes ⇒ Re-embed that chunk.
+* Heading included in the embedding input changes ⇒ Re-embed.
+* Citation URL changes ⇒ Only update the metadata.
+* Access metadata changes ⇒ Only update the metadata.
+* Chunking strategy changes ⇒ Rebuild the affected chunks.
+* Embedding model changes incompatibly ⇒ Rebuild the corpus.
 
 A `Content Hash` can help identify changes in the input. The hash should be generated from the input sent to the embedding model, including the title, heading, and all other relevant data.
 
@@ -163,9 +165,9 @@ Algorithms organize vectors in high-dimensional space based on spatial proximity
 
 Common indexing methods include:
 
-- **HNSW (Hierarchical Navigable Small World)**
-- **IVF (Inverted File Index)**
-- **LSH (Locality-Sensitive Hashing)**
+* **HNSW (Hierarchical Navigable Small World)**
+* **IVF (Inverted File Index)**
+* **LSH (Locality-Sensitive Hashing)**
 
 These are indexing techniques that we will discuss properly. Stay tuned!
 
@@ -222,7 +224,9 @@ Understood?
 
 For theory and learning, I got this image. Check it.
 
-#### [img3]
+####  
+
+![](/images/namaste-ai/img-2comapre.jpg)
 
 Now, the question comes: Why not use Exact Search?
 
@@ -234,7 +238,9 @@ That's not possible and not effective. Each vector cannot be matched exactly.
 
 See the image below to learn properly. You can learn the terminology so that you can properly explain it to others. If you're curious, you can dig deeper. It's your wish!
 
-[img4]
+ 
+
+![](/images/namaste-ai/img-d-diff.png)
 
 #### **How ANN Search Works?**
 
@@ -262,6 +268,8 @@ Product Quantization shrinks large vectors into smaller, compact representations
 
 Below, I'm attaching an image to show the differences between them all.
 
-[img4]
+ 
+
+![](/images/namaste-ai/img-4-diff-last.png)
 
 Okay, then that's all for this episode. We'll meet in the next episode. Take care, bye-bye! And remember, never disrespect your parents.
