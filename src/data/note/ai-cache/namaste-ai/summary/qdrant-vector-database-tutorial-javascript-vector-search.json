@@ -1,0 +1,41 @@
+{
+  "intro": "This hands-on episode walks through setting up Qdrant—an open-source, Rust-based vector search engine—with JavaScript/TypeScript. From creating a Qdrant Cloud cluster and installing `@qdrant/js-client-rest` to creating a 384-dimensional Cosine collection, upserting menu item points with `all-MiniLM-L6-v2`, and running semantic search queries, it puts RAG indexing and querying concepts into practice.",
+  "sections": [
+    {
+      "heading": "What is Qdrant & Cloud Cluster Setup",
+      "definition": "Qdrant (by Qdrant Tech, often misspelled 'Quadrant') is an open-source, high-performance vector search engine written in Rust, deployable via Docker or Qdrant Cloud.",
+      "points": [
+        "Sign up on Qdrant Cloud, create a cluster by choosing a name and region, and immediately save the Cluster URL and API Key (shown only once)",
+        "Initialize a Node/TypeScript project (`npm init`), store `QDRANT_URL` and `QDRANT_API_KEY` in `.env`, and add `.env` and `node_modules` to `.gitignore`",
+        "Install `@qdrant/js-client-rest`, `dotenv`, and `@types/node`, then connect using `new QdrantClient({ url, apiKey })`"
+      ]
+    },
+    {
+      "heading": "Creating a Collection & Embedding Configuration",
+      "definition": "Before inserting data, create a Qdrant collection specifying the vector size and distance metric that match your chosen embedding model.",
+      "points": [
+        "Create the collection with `client.createCollection('items', { vectors: { size: 384, distance: 'Cosine' } })`",
+        "Uses `sentence-transformers/all-MiniLM-L6-v2`, a lightweight English sentence-embedding model outputting 384-dimensional dense vectors",
+        "Vector size (384) must match the embedding model's output dimensions, and Cosine similarity measures how close meanings are"
+      ]
+    },
+    {
+      "heading": "Upserting Points & Inspecting Vectors",
+      "definition": "Each item stored in Qdrant is a point with a unique ID, an embedding vector (generated from text via Cloud Inference), and a JSON payload of searchable metadata.",
+      "points": [
+        "Map menu items into points `{ id, vector: { text, model: 'sentence-transformers/all-MiniLM-L6-v2' }, payload: { item_name, description, price, category } }`",
+        "Insert points into the collection using `await client.upsert('items', { points })`",
+        "In Qdrant Cloud Console, inspect stored 384-number float arrays, payloads, and neighbor-point visualizations"
+      ]
+    },
+    {
+      "heading": "Running Semantic Search (`client.query`)",
+      "definition": "Querying embeds the search phrase with the exact same embedding model and returns the top matching points ranked by similarity score.",
+      "points": [
+        "Query with `client.query('items', { query: { text: 'vegetarian dishes', model: 'sentence-transformers/all-MiniLM-L6-v2' }, with_payload: true, limit: 5 })`",
+        "`with_payload: true` ensures item names, descriptions, and prices come back alongside each `result.score`",
+        "Practice homework: index 500 quotes into Qdrant and retrieve categories like motivational quotes via semantic search"
+      ]
+    }
+  ]
+}

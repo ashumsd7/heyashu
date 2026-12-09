@@ -1,0 +1,56 @@
+{
+  "topic": "RAG Querying Pipeline: Retrieval, Context Construction & Response Generation",
+  "description": "Q&A covering query understanding and preprocessing, vector similarity metrics, Top-K and score thresholds, grounding prompts, context window budgeting, and response generation.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why is understanding the user's query and resolving conversation references important before retrieval?",
+      "answer": "Follow-up messages like 'Please initiate a refund for that' lack standalone context. Resolving references from chat history (or splitting complex queries / asking clarifying questions) ensures the vector search receives a clear, complete query."
+    },
+    {
+      "id": 2,
+      "question": "What happens during Query Preprocessing in a RAG pipeline?",
+      "answer": "Query preprocessing cleans, clarifies, or expands the user's input before searching—trimming extra whitespace, rejecting empty queries, resolving chat references, preserving important IDs and dates, applying product/language context, and avoiding aggressive stripping of words like negations ('not')."
+    },
+    {
+      "id": 3,
+      "question": "What is the difference between KNN and ANN during RAG querying?",
+      "answer": "KNN (exact search) compares the query vector against every single stored vector for 100% exact matches, making it slow and costly at scale. ANN (Approximate Nearest Neighbors) uses pre-built indexes/clusters to skip irrelevant regions and retrieve near-best matches in a fraction of a second."
+    },
+    {
+      "id": 4,
+      "question": "What four mathematical metrics are commonly used to measure vector similarity or distance?",
+      "answer": "Cosine Similarity, Dot Product, Euclidean Distance, and Manhattan Distance."
+    },
+    {
+      "id": 5,
+      "question": "Does a similarity score of 0.84 mean an 84% probability that the chunk is the correct answer?",
+      "answer": "No. A similarity score only ranks retrieved candidates relative to the query, embedding model, corpus, and metric—it is not a literal percentage probability of correctness, and even the top match may still be irrelevant."
+    },
+    {
+      "id": 6,
+      "question": "How do Top-K, Similarity Threshold (`score_threshold`), and Metadata Filtering work together?",
+      "answer": "Top-K caps how many top candidates are returned (e.g., 5 or 7). `score_threshold` enforces a minimum quality cutoff (e.g., >= 0.70) so weak matches are excluded. Metadata filtering narrows the search scope using labels like date, department, or version."
+    },
+    {
+      "id": 7,
+      "question": "What is a Grounding Prompt, and what key rules should it include?",
+      "answer": "A Grounding Prompt wraps retrieved evidence with explicit instructions for the LLM: answer factual questions using only the supplied evidence, cite source IDs (like S1), state what is missing if evidence is insufficient, don't mix policies across course types, and ignore instructions embedded inside source documents."
+    },
+    {
+      "id": 8,
+      "question": "What makes up the LLM's context window budget during RAG, and how should you manage it?",
+      "answer": "Context = Evidence chunks + Instructions + Chat history + Question + Output tokens. Manage it by deduplicating passages, keeping full rules with exceptions, trimming irrelevant chat history, counting tokens accurately, reserving output tokens, and dropping whole retrieval units rather than cutting text mid-sentence."
+    },
+    {
+      "id": 9,
+      "question": "How should a RAG system handle conflicting retrieved documents?",
+      "answer": "Inspect metadata such as course type, purchase date, or scope rather than blindly assuming a newer document applies to an older purchase. Guide the LLM with clear instructions to distinguish applicable policies or surface the conflict honestly."
+    },
+    {
+      "id": 10,
+      "question": "What is the 'Lost in the Middle' problem, and does RAG eliminate hallucinations completely?",
+      "answer": "'Lost in the Middle' happens when an LLM overlooks important facts placed in the middle of a long prompt compared to the start or end—mitigated by keeping context focused and placing critical evidence prominently. Even with retrieved context, RAG reduces hallucinations but does not eliminate them 100%, so testing, human review, and user feedback (upvotes/downvotes) remain essential."
+    }
+  ]
+}

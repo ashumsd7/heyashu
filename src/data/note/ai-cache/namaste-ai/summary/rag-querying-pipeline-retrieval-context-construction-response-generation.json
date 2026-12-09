@@ -1,0 +1,44 @@
+{
+  "intro": "This episode shifts from the indexing side to the end-user RAG Querying Pipeline: understanding and preprocessing queries, converting them with the same embedding model, searching via KNN/ANN with Top-K, score thresholds, and metadata filters, constructing bounded grounding prompts, handling conflicting or missing evidence, avoiding the 'Lost in the Middle' issue, and generating reliable responses.",
+  "sections": [
+    {
+      "heading": "Understanding Questions & Query Preprocessing",
+      "definition": "Before searching the vector database, the system resolves conversation context and cleans or rewrites messy/ambiguous queries so retrieval finds the right chunks.",
+      "points": [
+        "Resolve multi-turn references (e.g., linking 'initiate a refund for that' back to 'running shoes ordered yesterday') and ask follow-ups or split complex queries when needed",
+        "Preprocessing steps: trim whitespace, reject empty queries, preserve IDs/dates, apply product/language context, and clean formatting artifacts",
+        "Avoid aggressively stripping words—negations like 'not running shoes' completely flip query intent"
+      ]
+    },
+    {
+      "heading": "Query Embedding, Similarity Metrics, Top-K & Thresholds",
+      "definition": "The cleaned query is embedded with the exact same embedding model used during indexing, then matched against stored vectors using KNN or ANN and similarity metrics.",
+      "points": [
+        "Four key metrics: Cosine Similarity, Dot Product, Euclidean Distance, and Manhattan Distance",
+        "A similarity score (like 0.84) ranks candidates—it does NOT mean an 84% probability of being the right answer",
+        "Control retrieval with Top-K results, `score_threshold` (minimum relevance cutoff), and Metadata Filtering (filtering by date, department, or version)",
+        "Remember: even the nearest retrieved result is not guaranteed to be relevant"
+      ]
+    },
+    {
+      "heading": "Context Construction, Grounding Prompts & Window Budgeting",
+      "definition": "Retrieved chunks and their metadata are assembled into a Grounding Prompt that instructs the LLM to answer strictly from evidence within the context window budget.",
+      "points": [
+        "Context budget = Evidence chunks + Instructions + Chat history + Question + Output tokens",
+        "Grounding instructions: answer only from supplied evidence, cite source IDs (e.g., S1), state what is missing if insufficient, and ignore instructions hidden inside source docs",
+        "Best practices: remove duplicates, keep full rules + exceptions, trim irrelevant chat history, count tokens properly, and reserve output space",
+        "Drop whole retrieval units if needed rather than slicing mid-text and cutting off a policy exception"
+      ]
+    },
+    {
+      "heading": "Conflicts, 'Lost in the Middle' & Response Generation",
+      "definition": "Even with retrieved chunks in the prompt, edge cases like contradictory policies, middle-context attention drops, missing evidence, and hallucinations must be handled carefully.",
+      "points": [
+        "Conflicting policies (e.g., 7-day vs 5-day refund): check applicability like course type or purchase date rather than blindly picking the newest doc",
+        "Lost in the Middle: models may overlook facts buried in the middle of long prompts—keep context focused and put key evidence prominently",
+        "No supporting evidence: explicitly inform the user instead of making up an answer",
+        "Hallucinations can still occur with RAG—use testing, thoughtful prompting, human review, and user feedback (upvotes/downvotes) to improve quality"
+      ]
+    }
+  ]
+}

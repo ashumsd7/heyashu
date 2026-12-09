@@ -16,6 +16,8 @@ import s2ScaffoldSummary from "./namaste-ai/summary/how-to-scaffold-a-project-us
 import s4RagSummary from "./namaste-ai/summary/rag-explained-retrieval-augmentation-grounding-long-context-prompting.json";
 import s4RagChunkingSummary from "./namaste-ai/summary/rag-chunking-strategies-fixed-size-recursive-semantic.json";
 import s4VectorDbSummary from "./namaste-ai/summary/vector-databases-embeddings-similarity-search-ann-algorithms.json";
+import s4QdrantSummary from "./namaste-ai/summary/qdrant-vector-database-tutorial-javascript-vector-search.json";
+import s4QueryingSummary from "./namaste-ai/summary/rag-querying-pipeline-retrieval-context-construction-response-generation.json";
 
 import welcomeQuiz from "./namaste-ai/quiz/welcome-to-namaste-ai-notes.json";
 import historyQuiz from "./namaste-ai/quiz/complete-artificial-intelligence-history.json";
@@ -35,6 +37,8 @@ import s2ScaffoldQuiz from "./namaste-ai/quiz/how-to-scaffold-a-project-using-ai
 import s4RagQuiz from "./namaste-ai/quiz/rag-explained-retrieval-augmentation-grounding-long-context-prompting.json";
 import s4RagChunkingQuiz from "./namaste-ai/quiz/rag-chunking-strategies-fixed-size-recursive-semantic.json";
 import s4VectorDbQuiz from "./namaste-ai/quiz/vector-databases-embeddings-similarity-search-ann-algorithms.json";
+import s4QdrantQuiz from "./namaste-ai/quiz/qdrant-vector-database-tutorial-javascript-vector-search.json";
+import s4QueryingQuiz from "./namaste-ai/quiz/rag-querying-pipeline-retrieval-context-construction-response-generation.json";
 
 import welcomeQna from "./namaste-ai/qna/welcome-to-namaste-ai-notes.json";
 import historyQna from "./namaste-ai/qna/complete-artificial-intelligence-history.json";
@@ -54,6 +58,8 @@ import s2ScaffoldQna from "./namaste-ai/qna/how-to-scaffold-a-project-using-ai.j
 import s4RagQna from "./namaste-ai/qna/rag-explained-retrieval-augmentation-grounding-long-context-prompting.json";
 import s4RagChunkingQna from "./namaste-ai/qna/rag-chunking-strategies-fixed-size-recursive-semantic.json";
 import s4VectorDbQna from "./namaste-ai/qna/vector-databases-embeddings-similarity-search-ann-algorithms.json";
+import s4QdrantQna from "./namaste-ai/qna/qdrant-vector-database-tutorial-javascript-vector-search.json";
+import s4QueryingQna from "./namaste-ai/qna/rag-querying-pipeline-retrieval-context-construction-response-generation.json";
 
 const NAMASTE_AI_CACHE = {
   summary: {
@@ -75,6 +81,8 @@ const NAMASTE_AI_CACHE = {
     "rag-explained-retrieval-augmentation-grounding-long-context-prompting": s4RagSummary,
     "rag-chunking-strategies-fixed-size-recursive-semantic": s4RagChunkingSummary,
     "vector-databases-embeddings-similarity-search-ann-algorithms": s4VectorDbSummary,
+    "qdrant-vector-database-tutorial-javascript-vector-search": s4QdrantSummary,
+    "rag-querying-pipeline-retrieval-context-construction-response-generation": s4QueryingSummary,
   },
   quiz: {
     "welcome-to-namaste-ai-notes": welcomeQuiz,
@@ -95,6 +103,8 @@ const NAMASTE_AI_CACHE = {
     "rag-explained-retrieval-augmentation-grounding-long-context-prompting": s4RagQuiz,
     "rag-chunking-strategies-fixed-size-recursive-semantic": s4RagChunkingQuiz,
     "vector-databases-embeddings-similarity-search-ann-algorithms": s4VectorDbQuiz,
+    "qdrant-vector-database-tutorial-javascript-vector-search": s4QdrantQuiz,
+    "rag-querying-pipeline-retrieval-context-construction-response-generation": s4QueryingQuiz,
   },
   qna: {
     "welcome-to-namaste-ai-notes": welcomeQna,
@@ -115,6 +125,8 @@ const NAMASTE_AI_CACHE = {
     "rag-explained-retrieval-augmentation-grounding-long-context-prompting": s4RagQna,
     "rag-chunking-strategies-fixed-size-recursive-semantic": s4RagChunkingQna,
     "vector-databases-embeddings-similarity-search-ann-algorithms": s4VectorDbQna,
+    "qdrant-vector-database-tutorial-javascript-vector-search": s4QdrantQna,
+    "rag-querying-pipeline-retrieval-context-construction-response-generation": s4QueryingQna,
   },
 };
 

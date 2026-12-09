@@ -1,0 +1,56 @@
+{
+  "topic": "Qdrant Vector Search Engine — Practical Tutorial with JavaScript",
+  "description": "Q&A on Qdrant Cloud setup, `@qdrant/js-client-rest`, creating a 384-d Cosine collection, `all-MiniLM-L6-v2`, upserting points, and semantic querying.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Qdrant, and why is it called a vector search engine?",
+      "answer": "Qdrant (developed by Qdrant Tech, written in Rust) is an open-source, high-performance vector search engine designed not only to store vectors, but to index, filter payloads, and run fast similarity searches at scale."
+    },
+    {
+      "id": 2,
+      "question": "How do you set up and connect to Qdrant Cloud in a Node/TypeScript project?",
+      "answer": "Create a cluster in the Qdrant Cloud Console, save the cluster endpoint (`QDRANT_URL`) and API key (`QDRANT_API_KEY`) in `.env` (listed in `.gitignore`), install `@qdrant/js-client-rest`, `dotenv`, and `@types/node`, and instantiate `new QdrantClient({ url: process.env.QDRANT_URL!, apiKey: process.env.QDRANT_API_KEY! })`."
+    },
+    {
+      "id": 3,
+      "question": "How do you create a Qdrant collection, and what do `size` and `distance` mean?",
+      "answer": "Call `await client.createCollection('items', { vectors: { size: 384, distance: 'Cosine' } })`. `size: 384` specifies the number of dimensions produced by the embedding model, and `distance: 'Cosine'` selects Cosine Similarity for comparing vectors."
+    },
+    {
+      "id": 4,
+      "question": "What is `sentence-transformers/all-MiniLM-L6-v2` used for in this tutorial?",
+      "answer": "It is a lightweight English sentence-embedding model that converts sentences or short text (like a menu item name + description) into a 384-dimensional dense vector for semantic search."
+    },
+    {
+      "id": 5,
+      "question": "How are records structured and inserted into Qdrant?",
+      "answer": "Records are mapped into an array of points—each having an `id`, a `vector` (`{ text, model: 'sentence-transformers/all-MiniLM-L6-v2' }`), and a `payload` (`item_name`, `description`, `price`, `category`)—and inserted via `await client.upsert('items', { points })`."
+    },
+    {
+      "id": 6,
+      "question": "How does Qdrant handle embedding generation in the tutorial code?",
+      "answer": "Using Qdrant Cloud Inference, passing `{ text, model: 'sentence-transformers/all-MiniLM-L6-v2' }` inside `upsert` and `query` embeds the text into 384-dimensional float arrays automatically."
+    },
+    {
+      "id": 7,
+      "question": "How do you perform semantic search on a Qdrant collection?",
+      "answer": "Call `await client.query('items', { query: { text: queryText, model: 'sentence-transformers/all-MiniLM-L6-v2' }, with_payload: true, limit: 5 })`. Qdrant embeds `queryText`, finds the top 5 closest vectors, and returns each point's similarity `score` and `payload`."
+    },
+    {
+      "id": 8,
+      "question": "Why is `with_payload: true` important when querying Qdrant?",
+      "answer": "Without `with_payload: true`, Qdrant focuses on IDs and similarity scores. Enabling `with_payload: true` returns the attached metadata (`item_name`, `description`, `price`, etc.) so your app can display or pass the context to an LLM."
+    },
+    {
+      "id": 9,
+      "question": "What can you inspect inside the Qdrant Cloud Console after upserting points?",
+      "answer": "You can browse the `'items'` collection, view individual points with their payloads and raw 384-number embedding arrays, and visualize how points sit near neighboring points."
+    },
+    {
+      "id": 10,
+      "question": "Why must `.env` and `node_modules` be added to `.gitignore`?",
+      "answer": "`.env` contains your private `QDRANT_API_KEY` and `QDRANT_URL` credentials that should never be leaked to GitHub, while `node_modules` contains installable dependencies."
+    }
+  ]
+}

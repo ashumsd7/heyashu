@@ -1,0 +1,116 @@
+{
+  "topic": "Qdrant Vector Search Engine — Practical Tutorial with JavaScript",
+  "description": "Test your understanding of Qdrant setup, `@qdrant/js-client-rest`, collection vector configuration, `all-MiniLM-L6-v2`, upserting points, and semantic querying.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which programming language is Qdrant written in?",
+      "options": [
+        "PHP",
+        "Rust",
+        "Ruby"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Qdrant is an open-source, high-performance vector search engine written in Rust."
+    },
+    {
+      "id": 2,
+      "question": "Why should you copy and save the Qdrant Cloud API key and cluster endpoint right after creating a cluster?",
+      "options": [
+        "Because they expire every 5 seconds",
+        "Because you won't be able to view/access the key again next time from the creation dialog",
+        "Because Qdrant emails them only to GitHub"
+      ],
+      "correctAnswer": 1,
+      "explanation": "When you hit Create in Qdrant Cloud, the API key and endpoint are displayed once—save them safely in `.env` (and keep `.env` in `.gitignore`)."
+    },
+    {
+      "id": 3,
+      "question": "Which npm package is installed to talk to Qdrant from JavaScript/TypeScript?",
+      "options": [
+        "`@qdrant/js-client-rest`",
+        "`mongoose-vector`",
+        "`qdrant-css-loader`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The tutorial installs `@qdrant/js-client-rest` alongside `dotenv` and `@types/node`."
+    },
+    {
+      "id": 4,
+      "question": "In `client.createCollection('items', { vectors: { size: 384, distance: 'Cosine' } })`, why is `size` set to `384`?",
+      "options": [
+        "Because Qdrant only supports 384 items per database",
+        "Because `sentence-transformers/all-MiniLM-L6-v2` outputs 384-dimensional dense vectors",
+        "Because Node.js strings have a max length of 384"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The collection's vector `size` must match the embedding model's output dimensions (`all-MiniLM-L6-v2` produces 384 numbers per vector)."
+    },
+    {
+      "id": 5,
+      "question": "Which distance metric is configured when creating the `'items'` collection in this tutorial?",
+      "options": [
+        "Manhattan",
+        "Cosine",
+        "Levenshtein"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The collection uses `distance: 'Cosine'` to measure semantic similarity between vectors."
+    },
+    {
+      "id": 6,
+      "question": "What does each point passed to `client.upsert('items', { points })` contain?",
+      "options": [
+        "Only a raw HTML file",
+        "`id`, `vector` (text + embedding model), and `payload` (`item_name`, `description`, `price`, `category`)",
+        "Only an SQL primary key"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Each Qdrant point combines a unique `id`, the `vector` definition/embedding, and a `payload` object holding structured metadata."
+    },
+    {
+      "id": 7,
+      "question": "Why does `search.ts` pass `model: 'sentence-transformers/all-MiniLM-L6-v2'` inside `client.query(...)` as well?",
+      "options": [
+        "Because the query text must be embedded using the exact same model space used during indexing",
+        "To delete old vectors in the collection",
+        "To convert JSON into TypeScript"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Both stored chunks and search queries must use the same embedding model so their vectors live in a compatible semantic space."
+    },
+    {
+      "id": 8,
+      "question": "What does setting `with_payload: true` in `client.query(...)` do?",
+      "options": [
+        "Re-creates the cluster from scratch",
+        "Returns the stored metadata (`item_name`, `description`, `price`, etc.) along with each matching point and `score`",
+        "Limits results to 1000 items"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`with_payload: true` tells Qdrant to include the saved payload fields in `results.points` instead of returning only IDs and scores."
+    },
+    {
+      "id": 9,
+      "question": "What does `limit: 5` control in `client.query(...)`?",
+      "options": [
+        "Maximum number of top matching points returned",
+        "Maximum number of characters in `.env`",
+        "Minimum cosine similarity score"
+      ],
+      "correctAnswer": 0,
+      "explanation": "`limit: 5` returns the top 5 closest matches ranked by similarity `score`."
+    },
+    {
+      "id": 10,
+      "question": "What homework exercise is assigned at the end of this Qdrant tutorial?",
+      "options": [
+        "Build a custom Rust compiler",
+        "Add 500 quotes to Qdrant DB and query motivational or other quote categories using vector search",
+        "Rewrite `.gitignore` in Python"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The homework asks you to insert 500 quotes into Qdrant and fetch quotes semantically just like the menu item search example."
+    }
+  ]
+}
