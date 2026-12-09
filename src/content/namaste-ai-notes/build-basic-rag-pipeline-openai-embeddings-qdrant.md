@@ -103,7 +103,9 @@ Then, we created a file named `createEmbedding.js` and wrote our code to take th
 
 Below, I am pasting the code we have written in the `createEmbedding.js` file, along with an image that will help you understand how things are working.
 
-\[img2 openai]
+
+
+![](/images/namaste-ai/img-2-emdding.png)
 
 ```jsx
 //createEmbedding.js
@@ -171,6 +173,8 @@ Let's proceed with the coding.
 And remember, we store **ID, Vector, and Payload** in the vector DB. The vector contains the embeddings, while the payload contains metadata.
 
 So, we have stored everything in the DB. See the working code below, but you can also get it from the repo.
+
+![](/images/namaste-ai/img-3-ss.png)
 
 ```jsx
 //storeEmbedding.js
