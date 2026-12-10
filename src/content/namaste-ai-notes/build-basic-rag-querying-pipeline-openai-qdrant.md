@@ -31,7 +31,7 @@ Now, we need to create an embedding for the query. It's the same way we did it w
 
 Once the query is ready, we will retrieve the chunks. We will create a `retrieveChunk.js` file. There, based on the query, we will go to the DB and retrieve some Top-K items or vectors.
 
-LPFAZ00051918406
+ 
 
 ### Retrieve Chunks
 
