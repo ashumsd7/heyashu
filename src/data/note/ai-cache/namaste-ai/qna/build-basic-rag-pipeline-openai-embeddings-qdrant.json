@@ -1,0 +1,51 @@
+{
+  "topic": "Build a Basic RAG Pipeline with OpenAI Embeddings & Qdrant",
+  "description": "Q&A on building Phase 1 of a RAG pipeline: loading text files, paragraph chunking, OpenAI embeddings (`text-embedding-3-small`), and storing points in Qdrant.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the 10 end-to-end steps of the basic RAG pipeline outlined in Episode 7?",
+      "answer": "1) Create a knowledge base, 2) Document loading, 3) Chunking, 4) Embedding creation, 5) Store in a vector DB (Indexing Phase), followed by 6) Create a query, 7) Embed the query, 8) Retrieve relevant chunks, 9) Pass chunks + query to the LLM, and 10) Get results (Querying Phase)."
+    },
+    {
+      "id": 2,
+      "question": "How does `loadDocument.js` load source documents?",
+      "answer": "It resolves the path (checking `cwd` and falling back to the project root using `import.meta.dirname` and `existsSync`) and reads the file as a UTF-8 string via `node:fs/promises` `readFile`."
+    },
+    {
+      "id": 3,
+      "question": "How does `chunkDocument.js` split documents into chunks?",
+      "answer": "It uses paragraph chunking: `text.split(/\\r?\\n\\s*\\r?\\n/)` splits on blank lines across Windows/Unix line endings, `.map((c) => c.trim())` cleans whitespace, and `.filter(Boolean)` drops empty entries."
+    },
+    {
+      "id": 4,
+      "question": "How are embeddings generated with OpenAI in `createEmbedding.js`?",
+      "answer": "After installing `openai` and loading `OPENAI_API_KEY` via `dotenv`, it calls `openai.embeddings.create({ model: 'text-embedding-3-small', input: chunks, encoding_format: 'float', dimensions: 1536 })` and maps `response.data` to extract each `item.embedding`."
+    },
+    {
+      "id": 5,
+      "question": "Can `openai.embeddings.create` embed an array of chunks in one call?",
+      "answer": "Yes. Passing the `chunks` array as `input` generates a 1536-dimensional embedding vector for each chunk in `response.data` in a single batched request."
+    },
+    {
+      "id": 6,
+      "question": "How does `storeEmbedding.js` connect to Qdrant and validate credentials?",
+      "answer": "It loads `QDRANT_HOST` and `QDRANT_API_KEY` from `.env`, throws an explicit error if either is missing, instantiates `new QdrantClient({ url, apiKey })`, and checks `client.collectionExists('heyashu')`."
+    },
+    {
+      "id": 7,
+      "question": "What goes into each point saved in Qdrant by `storeEmbedding.js`?",
+      "answer": "Each point has `id: idx + 1`, `vector: embedding[idx]` (the 1536-d OpenAI vector), and `payload: { text: chunk, file_path: path, paragraph: idx + 1 }`."
+    },
+    {
+      "id": 8,
+      "question": "Why are `file_path` and `paragraph` included in the Qdrant `payload`?",
+      "answer": "During Phase 2 querying, storing `file_path` and `paragraph` alongside `text` lets the context builder pass exact source references to the LLM so answers include accurate citations."
+    },
+    {
+      "id": 9,
+      "question": "How do you make sure Qdrant collection dimensions match OpenAI `text-embedding-3-small`?",
+      "answer": "The Qdrant collection's `vectors.size` must match the embedding model's `dimensions` (1536 here) and use the same embedding model during both indexing and querying."
+    }
+  ]
+}

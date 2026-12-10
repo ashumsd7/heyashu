@@ -1,0 +1,116 @@
+{
+  "topic": "Build a Basic RAG Pipeline with OpenAI Embeddings & Qdrant",
+  "description": "Test your understanding of Phase 1 RAG coding: `loadDocument.js`, paragraph chunking, OpenAI `text-embedding-3-small` embeddings, and upserting points into Qdrant.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which two source files were added inside `src/docs/` for this basic RAG knowledge base?",
+      "options": [
+        "`index.html` and `styles.css`",
+        "`heyashu.txt` (Ashutosh) and `sam-altman.txt`",
+        "`users.sql` and `orders.csv`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The tutorial sets up `src/docs/` with two text files—one for Ashutosh (`heyashu.txt`) and one for Sam Altman (`sam-altman.txt`)."
+    },
+    {
+      "id": 2,
+      "question": "What does `loadDocument.js` return when given a text file path?",
+      "options": [
+        "A 1536-dimensional vector array",
+        "A UTF-8 string containing the file's contents via `readFile(..., 'utf-8')`",
+        "A Qdrant cluster endpoint"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`loadDocument` resolves the file path and reads the file as a UTF-8 string."
+    },
+    {
+      "id": 3,
+      "question": "Which chunking strategy does `chunkDocument.js` implement using `text.split(/\\r?\\n\\s*\\r?\\n/)`?",
+      "options": [
+        "Fixed-token chunking",
+        "Paragraph chunking (splitting at blank lines, trimming, and filtering empty strings)",
+        "HTML DOM tree chunking"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Splitting on `/\\r?\\n\\s*\\r?\\n/` breaks the text at paragraph boundaries, trims whitespace, and removes empty entries."
+    },
+    {
+      "id": 4,
+      "question": "Which OpenAI model and vector dimension size are configured in `createEmbedding.js`?",
+      "options": [
+        "`text-embedding-3-small` with `dimensions: 1536`",
+        "`all-MiniLM-L6-v2` with `dimensions: 384`",
+        "`gpt-4o-mini` with `dimensions: 100`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Unlike the earlier Qdrant tutorial (`all-MiniLM-L6-v2`, 384-d), this pipeline uses OpenAI's `text-embedding-3-small` with `dimensions: 1536`."
+    },
+    {
+      "id": 5,
+      "question": "What does `encoding_format: 'float'` ensure when calling `openai.embeddings.create(...)`?",
+      "options": [
+        "Embeddings are returned as numeric floating-point arrays",
+        "Chunks are converted to PDFs",
+        "Qdrant skips indexing"
+      ],
+      "correctAnswer": 0,
+      "explanation": "`encoding_format: 'float'` requests standard floating-point number arrays for each chunk in `response.data`."
+    },
+    {
+      "id": 6,
+      "question": "Why does `createEmbedding.js` import `config` from `dotenv`?",
+      "options": [
+        "To split paragraphs into sentences",
+        "To load `OPENAI_API_KEY` from the `.env` file into `process.env`",
+        "To start a React dev server"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`dotenv` reads `.env` so `process.env.OPENAI_API_KEY` is available without hardcoding secrets in code."
+    },
+    {
+      "id": 7,
+      "question": "In `storeEmbedding.js`, what three properties does each point passed to `client.upsert('heyashu', { points })` have?",
+      "options": [
+        "`id`, `vector`, and `payload`",
+        "`name`, `email`, and `password`",
+        "`html`, `css`, and `js`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Every Qdrant point consists of a unique `id`, the numerical `vector` (`embedding[idx]`), and a `payload` object."
+    },
+    {
+      "id": 8,
+      "question": "Which metadata fields are saved inside each point's `payload` in `storeEmbedding.js`?",
+      "options": [
+        "`apiKey` and `password`",
+        "`text` (the chunk), `file_path`, and `paragraph` (1-based index)",
+        "`dimensions` and `encoding_format`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Saving `text`, `file_path`, and `paragraph` lets the querying phase reconstruct context and cite exact sources."
+    },
+    {
+      "id": 9,
+      "question": "Why did the tutorial write `loadDocument` and `chunkDocument` manually instead of using a third-party framework?",
+      "options": [
+        "Because third-party libraries don't exist for Node.js",
+        "To keep the first implementation transparent and clearly show how each RAG step works under the hood",
+        "Because `openai` forbids third-party loaders"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Writing basic raw functions makes it easy to understand document loading and chunking before adopting third-party libraries."
+    },
+    {
+      "id": 10,
+      "question": "Which phase of RAG is completed at the end of Episode 7 (`storeEmbedding.js`)?",
+      "options": [
+        "The Indexing Pipeline (Phase 1) — data is loaded, chunked, embedded, and stored in Qdrant",
+        "The UI Styling phase",
+        "The Response Generation phase"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Once `client.upsert` saves the embeddings in Qdrant, Phase 1 (Indexing) is done and Phase 2 (Querying) follows in Episode 8."
+    }
+  ]
+}

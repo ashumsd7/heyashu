@@ -1,0 +1,41 @@
+{
+  "intro": "This hands-on Phase 1 episode builds a complete RAG Indexing Pipeline from scratch in Node.js using plain `.txt` files (`heyashu.txt`, `sam-altman.txt`), paragraph chunking, OpenAI's `text-embedding-3-small` model (1536 dimensions), and Qdrant Cloud via `@qdrant/js-client-rest`.",
+  "sections": [
+    {
+      "heading": "End-to-end RAG plan & Document Loading (`loadDocument.js`)",
+      "definition": "The indexing pipeline starts with raw source files in `src/docs/` and reads them into UTF-8 text strings before chunking and embedding.",
+      "points": [
+        "Full 10-step flow: knowledge base → load → chunk → embed → store in vector DB (Phase 1), then query → embed query → retrieve → pass to LLM → respond (Phase 2)",
+        "`loadDocument(filePath)` uses `node:fs/promises` (`readFile`) and `node:path` (`resolve`) with `existsSync` fallback to load UTF-8 text files",
+        "Here we build raw helper functions from scratch for clarity, rather than hiding everything inside third-party loader libraries"
+      ]
+    },
+    {
+      "heading": "Paragraph Chunking (`chunkDocument.js`)",
+      "definition": "Loaded text is split into clean paragraph units at blank lines so each stored chunk stays focused and readable.",
+      "points": [
+        "`text.split(/\\r?\\n\\s*\\r?\\n/)` handles both Windows (`\\r\\n`) and Unix (`\\n`) blank-line boundaries",
+        "Maps `.trim()` and `.filter(Boolean)` to strip extra whitespace and discard empty chunks",
+        "Simple and transparent for structured `.txt` files before scaling to advanced splitters"
+      ]
+    },
+    {
+      "heading": "Generating OpenAI Embeddings (`createEmbedding.js`)",
+      "definition": "Install `openai` (`npm i openai`), load `OPENAI_API_KEY` from `.env`, and convert all chunks into 1536-dimensional float vectors in one API call.",
+      "points": [
+        "Uses `openai.embeddings.create({ model: 'text-embedding-3-small', input: chunks, encoding_format: 'float', dimensions: 1536 })`",
+        "Extracts vector arrays via `response.data?.map((item) => item.embedding)`",
+        "Each chunk becomes an array of 1,536 floating-point numbers representing its semantic meaning"
+      ]
+    },
+    {
+      "heading": "Storing Vectors & Metadata in Qdrant (`storeEmbedding.js`)",
+      "definition": "Connect to Qdrant using `QDRANT_HOST` and `QDRANT_API_KEY`, verify the `'heyashu'` collection exists, and upsert each chunk as a point with ID, vector, and payload.",
+      "points": [
+        "Each Qdrant point stores `id: idx + 1`, `vector: embedding[idx]`, and `payload: { text: chunk, file_path: path, paragraph: idx + 1 }`",
+        "Storing `file_path` and `paragraph` in `payload` enables accurate source citations during Phase 2 querying",
+        "Calls `await client.upsert('heyashu', { points })` to persist all indexed chunks into Qdrant"
+      ]
+    }
+  ]
+}

@@ -251,7 +251,7 @@ And this is the response we got:
 
 Hello! **heyashu.in** is a website with sections including a Digital Garden, Tech, Blogs, Products, and Travel.
 
-**Yes, Namaste AI Digital Notes are available there.** You can find a sample chapter, “Welcome to Namaste AI Notes,” here: <https://heyashu.in/digital-garden/notes/namaste-ai-notes/welcome-to-namaste-ai-notes>
+**Yes, Namaste AI Digital Notes are available there.** You can find a sample chapter, “Welcome to Namaste AI Notes,” here: [ https://heyashu.in/digital-garden/notes/namaste-ai-notes/welcome-to-namaste-ai-notes](https://heyashu.in/digital-garden/notes/namaste-ai-notes/welcome-to-namaste-ai-notes)
 
 **Source:** `src/docs/heyashu.txt`, paragraphs 35 and 71.
 

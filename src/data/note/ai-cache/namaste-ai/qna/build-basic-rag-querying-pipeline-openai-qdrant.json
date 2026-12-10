@@ -1,0 +1,51 @@
+{
+  "topic": "Build a Basic RAG Querying Pipeline with OpenAI & Qdrant",
+  "description": "Q&A on building Phase 2 of a RAG pipeline: query embedding, Qdrant retrieval, context construction, grounded LLM response generation, and practical upgrades.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the four steps inside `query.js` for the Phase 2 querying pipeline?",
+      "answer": "1) Embed the user query using `createEmbeddings([query])`, 2) Retrieve Top-K matching chunks from Qdrant via `retrieveChunks(embedding)`, 3) Format those chunks into readable text via `buildContext(relevantChunks)`, and 4) Generate a grounded answer via `generateResponse(query, builtContext)`."
+    },
+    {
+      "id": 2,
+      "question": "Why does `query.js` reuse `createEmbeddings` from Phase 1?",
+      "answer": "Query embeddings must be produced by the exact same embedding model (`text-embedding-3-small`) and dimensions used when indexing the documents into Qdrant so similarity comparison is valid."
+    },
+    {
+      "id": 3,
+      "question": "How does `retrieveChunks.js` query Qdrant?",
+      "answer": "It calls `await client.query('heyashu', { query: embedding, with_payload: true, limit: 3 })` to fetch the top 3 closest points along with their similarity `score` and stored `payload`."
+    },
+    {
+      "id": 4,
+      "question": "Why is `buildContext.js` needed between retrieval and calling the LLM?",
+      "answer": "Qdrant returns structured point objects (`id`, `score`, `payload`), while LLMs reason better over clean text. `buildContext.js` extracts `text`, `file_path`, and `paragraph` and formats them into clear blocks (`File: ... - Paragraph ... - ...`) separated by blank lines."
+    },
+    {
+      "id": 5,
+      "question": "How does `generateResponse.js` call the LLM and enforce grounding?",
+      "answer": "It calls `openai.responses.create` passing `input: \"Questions is ${userQuery} Context is ${context}\"` and strict `instructions` requiring the model to answer only from the supplied context, cite source files/paragraphs, never answer out of context, and say politely if the knowledge base doesn't contain the answer."
+    },
+    {
+      "id": 6,
+      "question": "How did the model know to cite `src/docs/heyashu.txt`, paragraphs 35 and 71 in the sample output?",
+      "answer": "Because `storeEmbedding.js` saved `file_path` and `paragraph` in each point's payload, `buildContext.js` included those metadata labels in the context text, and `generateResponse.js` instructed the LLM to always cite sources (including multiple paragraphs when applicable)."
+    },
+    {
+      "id": 7,
+      "question": "Does retrieving top chunks guarantee the results are always right?",
+      "answer": "No. Nearest embeddings in the vector DB are only similarity-based candidates—some retrieved chunks may only partially match or be irrelevant, which is why good chunking, retrieval tuning, and strict grounding prompts matter."
+    },
+    {
+      "id": 8,
+      "question": "How can you adapt this basic pipeline to your own dataset?",
+      "answer": "Add or replace `.txt` documents in `src/docs/`, re-run the indexing pipeline (`loadDocument` → `chunkDocument` → `createEmbeddings` → `storeEmbedding`) into your Qdrant collection, and refine the instructions in `generateResponse.js` for your domain."
+    },
+    {
+      "id": 9,
+      "question": "What upgrades does Episode 8 suggest after getting the basic pipeline running?",
+      "answer": "Refine prompts, use better indexing strategies to improve retrieval quality, centralize OpenAI and Qdrant client instances in a shared config file instead of recreating them everywhere, manage secrets via `.env`, and add proper error handling."
+    }
+  ]
+}

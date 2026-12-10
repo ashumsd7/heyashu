@@ -1,0 +1,41 @@
+{
+  "intro": "This hands-on Phase 2 episode completes the working RAG application in Node.js (`query.js`). It embeds the user's question with the same OpenAI embedding function, retrieves the Top-3 matching chunks from Qdrant (`retrieveChunks.js`), formats them with file paths and paragraph numbers (`buildContext.js`), and generates a grounded, source-cited reply using OpenAI (`generateResponse.js`).",
+  "sections": [
+    {
+      "heading": "Embedding the User Query & Retrieving Chunks (`retrieveChunks.js`)",
+      "definition": "The user's question is embedded with the exact same `createEmbeddings([query])` function used in Phase 1, then sent to Qdrant to fetch the Top-K nearest chunks.",
+      "points": [
+        "`const [embedding] = await createEmbeddings([query])` ensures the query vector matches the stored collection's embedding space",
+        "`client.query('heyashu', { query: embedding, with_payload: true, limit: 3 })` returns the top 3 matching points",
+        "Each returned point includes a similarity `score` and its `payload` (`text`, `file_path`, `paragraph`)"
+      ]
+    },
+    {
+      "heading": "Constructing Context (`buildContext.js`)",
+      "definition": "Raw Qdrant point objects are transformed into a clean text prompt block pairing every chunk's content with its file path and paragraph index.",
+      "points": [
+        "Maps each retrieved chunk into: `File: ${file_path} - Paragraph ${paragraphIndex} - ${text}.`",
+        "Joins chunks with `\\n\\n` so the LLM clearly distinguishes separate pieces of evidence",
+        "Including `file_path` and `paragraphIndex` gives the LLM what it needs to cite sources accurately"
+      ]
+    },
+    {
+      "heading": "Generating Grounded Responses (`generateResponse.js`)",
+      "definition": "Calls `openai.responses.create` with strict grounding instructions so the LLM answers only from the provided context and cites its sources.",
+      "points": [
+        "Passes `instructions` telling the model: answer only from given context, politely say when the knowledge base lacks the answer, never answer out of context, and always cite sources (including multiple paragraphs if relevant)",
+        "Passes `input` containing `\"Questions is ${userQuery} Context is ${context}\"`",
+        "Returns `res.output_text`—producing grounded replies with exact source file and paragraph references (e.g., `src/docs/heyashu.txt`, paragraphs 35 and 71)"
+      ]
+    },
+    {
+      "heading": "Recommended Production Upgrades",
+      "definition": "While this 4-file pipeline proves the full RAG loop works end-to-end, real-world apps benefit from cleaner configuration, better prompts, and retrieval tuning.",
+      "points": [
+        "Centralize OpenAI and Qdrant client instances in a shared config file instead of recreating them per module",
+        "Use `.env` cleanly across modules and refine system instructions",
+        "Improve indexing/chunking and retrieval logic as you scale to multiple files and larger datasets"
+      ]
+    }
+  ]
+}
