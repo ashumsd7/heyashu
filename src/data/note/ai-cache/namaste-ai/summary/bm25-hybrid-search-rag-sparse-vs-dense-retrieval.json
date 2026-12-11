@@ -1,0 +1,41 @@
+{
+  "intro": "This episode breaks down Sparse (Keyword/Lexical) Retrieval and the Okapi BM25 ranking algorithm in RAG. It covers text analysis & tokenization, inverted indexes and posting lists, Term Frequency (TF), Inverse Document Frequency (IDF), Document Length Normalization, and how BM25 pairs with Dense search to form Hybrid Search RAG.",
+  "sections": [
+    {
+      "heading": "Lexical Search & Text Analysis / Tokenization",
+      "definition": "Lexical search finds documents by matching exact words or tokens (such as `ERR_PAYMENT_402` or close word forms) rather than semantic vectors, following a pipeline of analysis, lookup, candidate collection, and ranking.",
+      "points": [
+        "Text analysis breaks queries into searchable tokens (e.g., `'Refund requests are accepted.'` → `['refund', 'request', 'are', 'accepted']`)",
+        "Analyzers may perform lowercasing, stemming, stopword removal, accent normalization, and synonym expansion",
+        "Be careful not to collapse distinct technical terms—e.g., `C++` should remain distinguishable (`['C', '+', '+']`) rather than becoming plain `C`"
+      ]
+    },
+    {
+      "heading": "Inverted Indexes & Posting Lists",
+      "definition": "An inverted index is a fast lookup table mapping each word/token directly to the document or chunk IDs containing it—avoiding a linear scan of every document.",
+      "points": [
+        "Maps each term to a Posting List of matching document/chunk IDs (e.g., `Refund → D1, D3`; `Course → D1, D2, D3`)",
+        "A query like `Recorded refund` checks only the posting lists for `Recorded` and `refund` instead of scanning 10,000 pages",
+        "Posting lists can also store term frequencies and word positions for ranking and phrase matching"
+      ]
+    },
+    {
+      "heading": "TF, IDF & Document Length Normalization",
+      "definition": "Scoring keyword matches requires weighing how often a word appears in a chunk (TF), how rare it is across the corpus (IDF), and how long the chunk is.",
+      "points": [
+        "Term Frequency (TF): how often a term appears in a chunk—more occurrences help, though 10× frequency doesn't automatically mean 10× relevance",
+        "Inverse Document Frequency (IDF): down-weights common words (`the`, `company`) and boosts rare, informative terms (`ERR_PAYMENT_401`, `payment`)",
+        "Document Length Normalization: prevents long chunks (e.g., 3,000 tokens) from automatically outranking short, focused chunks (30 tokens) purely due to length"
+      ]
+    },
+    {
+      "heading": "BM25 (Okapi BM25) & Hybrid Search",
+      "definition": "BM25 (Best Matching 25, or Okapi BM25) is a classic sparse keyword-ranking algorithm that improves on TF-IDF with diminishing returns for repeated words and document length normalization.",
+      "points": [
+        "Excels at finding exact names, error codes, IDs, and specific terminology quickly",
+        "Falls under Sparse Retrieval—not meant to guess meaning without literal word overlap",
+        "Hybrid Search combines BM25 (sparse) and vector embeddings (dense) together so RAG handles both exact keywords and semantic intent"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "intro": "This episode kicks off Advanced RAG by examining why basic semantic-only RAG fails in production—chunking flaws, ambiguous queries, conflicting policies, missing results, and exact-code lookups—and introduces Sparse vs. Dense retrieval along with Hybrid Search RAG.",
+  "sections": [
+    {
+      "heading": "Problems with Basic RAG",
+      "definition": "Even when the RAG pipeline runs cleanly, real-world retrieval often struggles with poor chunking, unclear questions, conflicting documents, and missing candidates.",
+      "points": [
+        "Poor chunking boundaries: splitting answers across chunks or retrieving high-similarity chunks that don't actually answer the question (e.g., commercial platform tier vs commercial use of course material)",
+        "Ambiguous queries: 'How do I reset?' (password vs device) or 'Tell me about Java' (language vs bike) need context before retrieval",
+        "Conflicting documents: multi-year corporate refund policies with overlapping keywords confuse retrieval",
+        "Missing relevant results: data not ingested, excluded by metadata filters, broken by chunking, poorly embedded, missed by ANN, or cut off by a small Top-K limit"
+      ]
+    },
+    {
+      "heading": "Limits of Pure Semantic Similarity Search",
+      "definition": "Semantic search matches meaning across different wordings (like Semantic HTML picking `<nav>` for meaning), but struggles when exact identifiers or codes are required.",
+      "points": [
+        "Great for paraphrased questions where words differ but meaning aligns",
+        "Weak for exact lookups like Order ID `OD1234` or error code `ERR_PAYMENT_401`",
+        "Semantic search may confuse `ERR_PAYMENT_401` with `400`-series error descriptions instead of matching the exact code"
+      ]
+    },
+    {
+      "heading": "Dense vs. Sparse Retrieval",
+      "definition": "RAG distinguishes two complementary retrieval styles: Sparse Retrieval (keyword-based) and Dense Retrieval (meaning-based vector embeddings).",
+      "points": [
+        "Sparse Retrieval finds documents via exact keyword matches (algorithms like BM25 and TF-IDF)—mnemonic: `sk-` → Sparse = Keyword",
+        "Dense Retrieval finds documents by semantic meaning using vector embeddings—mnemonic: `DSA` → Dense = Semantic",
+        "Each catches what the other misses: sparse excels on IDs/codes/names, while dense excels on synonyms and intent"
+      ]
+    },
+    {
+      "heading": "Solution: Hybrid Search RAG",
+      "definition": "Hybrid Search RAG combines both exact keyword matching (sparse) and meaning-based vector search (dense) together before generating an answer.",
+      "points": [
+        "Unlocks accurate retrieval for both conceptual questions and exact identifiers/error codes",
+        "Sets up the next topics in Advanced RAG: BM25, Hybrid Search pipelines, RRF (Reciprocal Rank Fusion), and Ranking/Optimization"
+      ]
+    }
+  ]
+}

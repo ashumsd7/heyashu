@@ -1,0 +1,116 @@
+{
+  "topic": "BM25 and Hybrid Search in RAG Explained",
+  "description": "Test your knowledge of lexical search, tokenization & analyzers, inverted indexes & posting lists, TF, IDF, Document Length Normalization, Okapi BM25, and Hybrid Search.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does Lexical Search in RAG differ from semantic vector search?",
+      "options": [
+        "It converts everything into 1536-d dense vectors",
+        "It matches exact words/tokens (and close forms like plurals) using word indexes rather than guessing meaning via embeddings",
+        "It only searches inside PNG images"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Lexical search looks up literal words/tokens (like `ERR_PAYMENT_402`) in a word index and ranks matches."
+    },
+    {
+      "id": 2,
+      "question": "Why does the episode warn to handle terms like `C++` carefully during text analysis/tokenization?",
+      "options": [
+        "Aggressive stripping/normalization can erase `+` symbols and turn `C++` into plain `C`, losing critical distinction",
+        "Because `C++` is too long for an inverted index",
+        "Because lowercase breaks JSON"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Text analyzers (lowercasing, stemming, punctuation stripping) shouldn't collapse distinct terms like `C++` into indistinguishable tokens."
+    },
+    {
+      "id": 3,
+      "question": "What is an Inverted Index?",
+      "options": [
+        "A database sorted backwards by date",
+        "A fast lookup table mapping each word/token to the document or chunk IDs where that word appears",
+        "A neural network that reverses embeddings"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Instead of scanning every document linearly from start to finish, an inverted index maps each word directly to matching document IDs."
+    },
+    {
+      "id": 4,
+      "question": "What is a 'Posting List' inside an inverted index?",
+      "options": [
+        "A list of user comments on a blog",
+        "The list of matching document/chunk IDs (and optionally term frequencies/positions) stored for a word",
+        "A list of OpenAI API keys"
+      ],
+      "correctAnswer": 1,
+      "explanation": "For each indexed term, the posting list holds the IDs of all documents/chunks containing that term, plus optional positions and frequencies."
+    },
+    {
+      "id": 5,
+      "question": "In Term Frequency (TF), if a keyword appears 10 times in Chunk A and once in Chunk B, is Chunk A guaranteed to be 10x more relevant?",
+      "options": [
+        "Yes, always strictly 10x more relevant",
+        "No—more occurrences can signal relevance, but 10 repetitions doesn't automatically mean 10x more relevant",
+        "No, TF gives zero score to repeated words"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Repeated words shouldn't scale linearly forever; BM25 applies diminishing returns on repeated term frequency."
+    },
+    {
+      "id": 6,
+      "question": "What does Inverse Document Frequency (IDF) measure?",
+      "options": [
+        "How rare or specific a word is across the entire document collection—giving low weight to common words and high weight to rare terms",
+        "The total file size in megabytes",
+        "How many synonyms a word has in English"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Common words like `the` or `company` get low IDF scores, while rare, specific words like `ERR_PAYMENT_401` get high IDF scores."
+    },
+    {
+      "id": 7,
+      "question": "Why is Document Length Normalization important in BM25?",
+      "options": [
+        "To pad every chunk to 10,000 words",
+        "To keep search fair so a 3,000-token chunk doesn't automatically outrank a precise 30-token chunk just for having more words",
+        "To remove all stopwords from Qdrant"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Length normalization compares a document's length against the corpus average so concise, relevant chunks aren't buried by huge documents."
+    },
+    {
+      "id": 8,
+      "question": "How does BM25 (Okapi BM25) improve upon traditional TF-IDF?",
+      "options": [
+        "By adding diminishing returns for repeated words (TF saturation) and adjusting for document length normalization",
+        "By replacing all words with random numbers",
+        "By running an LLM on every single document at query time"
+      ],
+      "correctAnswer": 0,
+      "explanation": "BM25 upgrades TF-IDF with diminishing returns on repeated term occurrences and corpus-relative document length normalization."
+    },
+    {
+      "id": 9,
+      "question": "Which retrieval category does BM25 belong to?",
+      "options": [
+        "Dense Retrieval",
+        "Sparse Retrieval (keyword-based search)",
+        "Image Segmentation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "BM25 is a classic Sparse Retrieval algorithm operating on exact terms and inverted indexes."
+    },
+    {
+      "id": 10,
+      "question": "What is Hybrid Search in RAG?",
+      "options": [
+        "Mixing Sparse Retrieval (keyword/BM25) and Dense Retrieval (semantic vector search) together to retrieve better chunks",
+        "Using two different databases for storing passwords",
+        "Only using BM25 without any LLM"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Hybrid Search combines sparse keyword matching and dense semantic search so RAG captures both exact codes/terms and overall meaning."
+    }
+  ]
+}

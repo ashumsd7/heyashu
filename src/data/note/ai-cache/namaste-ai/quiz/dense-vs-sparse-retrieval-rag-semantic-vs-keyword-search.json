@@ -1,0 +1,116 @@
+{
+  "topic": "Dense vs. Sparse Retrieval in RAG Explained",
+  "description": "Test your understanding of Basic RAG failure modes, semantic search limits on exact IDs/codes, Sparse vs Dense retrieval, and Hybrid Search RAG.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why can a chunk with a high similarity score still fail to answer the user's question?",
+      "options": [
+        "Because vector DBs sort alphabetically",
+        "Because it may share overlapping keywords/topic (e.g., 'commercial platform') without actually answering the question ('Can I use course material commercially?')",
+        "Because high similarity scores always mean 0% relevance"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A chunk can look topically similar—or resemble nearby codes like 401/402/403—while failing to answer the specific question."
+    },
+    {
+      "id": 2,
+      "question": "Why are queries like 'How do I reset?' or 'Tell me about Java' risky in Basic RAG?",
+      "options": [
+        "They are too long for any context window",
+        "They are ambiguous ('reset' password vs device; 'Java' language vs bike), causing wrong retrieval without clarification",
+        "Vector databases reject single-sentence questions"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Ambiguous queries lack clear context, leading retrieval to pull irrelevant documents."
+    },
+    {
+      "id": 3,
+      "question": "Which set lists valid reasons why RAG might miss a relevant result even for a clear query?",
+      "options": [
+        "Data not ingested, filter excluded it, chunking dropped info, weak embedding, ANN missed neighbors, or Top-K limit was too small",
+        "Only CSS styling errors",
+        "Because MongoDB does not store strings"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Missing results can stem from ingestion gaps, over-strict filters, poor chunking/embeddings, ANN misses, or too-small candidate limits."
+    },
+    {
+      "id": 4,
+      "question": "When does pure Semantic Similarity Search fall short?",
+      "options": [
+        "When users search for paraphrased concepts",
+        "When users search for exact identifiers like Order ID `OD1234` or error code `ERR_PAYMENT_401`",
+        "When documents are written in English"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Semantic search can conflate `ERR_PAYMENT_401` with `400`-series descriptions; exact IDs and codes need keyword matching."
+    },
+    {
+      "id": 5,
+      "question": "What is Sparse Retrieval in RAG?",
+      "options": [
+        "Finding documents using exact keyword matches (such as BM25 or TF-IDF)",
+        "Compressing images into JPEGs",
+        "Generating answers with zero context"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Sparse retrieval relies on exact term/keyword matching (mnemonic from the notes: `sk-` → Sparse = Keyword)."
+    },
+    {
+      "id": 6,
+      "question": "What is Dense Retrieval in RAG?",
+      "options": [
+        "Matching exact SQL primary keys",
+        "Finding documents by overall semantic meaning using vector embeddings",
+        "Running `grep` on raw HTML files"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dense retrieval uses dense vector embeddings to retrieve chunks with similar meaning even when exact words differ."
+    },
+    {
+      "id": 7,
+      "question": "According to the episode's memory trick, how can you keep Sparse and Dense straight?",
+      "options": [
+        "`sk-` (Sparse = Keyword) and `DSA` (Dense = Semantic)",
+        "Sparse = CSS, Dense = HTML",
+        "Sparse = Images, Dense = Audio"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The author uses `sk-` (OpenAI key prefix) to remember Sparse = Keyword, and `DSA` to remember Dense = Semantic."
+    },
+    {
+      "id": 8,
+      "question": "Why can corporate refund policies from multiple years cause confusion in RAG?",
+      "options": [
+        "Older PDFs cannot be parsed",
+        "Different-year documents share similar keywords on inner pages, creating conflicting retrieved chunks",
+        "Refunds cannot be stored in vector DBs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Conflicting documents with overlapping phrasing get retrieved together and confuse the final answer."
+    },
+    {
+      "id": 9,
+      "question": "What is Hybrid Search RAG?",
+      "options": [
+        "Running two identical LLM prompts in parallel",
+        "Combining both exact keyword matching (sparse) and meaning-based vector search (dense) together before generating an answer",
+        "Using only BM25 and disabling embeddings"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Hybrid Search blends sparse keyword precision with dense semantic understanding for stronger retrieval."
+    },
+    {
+      "id": 10,
+      "question": "Which Advanced RAG topics are introduced as part of the roadmap after Hybrid Search?",
+      "options": [
+        "RRF (Reciprocal Rank Fusion) and Ranking/Optimization",
+        "CSS Flexbox and Tailwind Grid",
+        "DNS Propagation and SSL Certificates"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The Advanced RAG outline covers Basic RAG problems, Keyword Search/BM25, Dense & Sparse Retrieval, Hybrid Search, RRF, and Ranking & Optimization."
+    }
+  ]
+}

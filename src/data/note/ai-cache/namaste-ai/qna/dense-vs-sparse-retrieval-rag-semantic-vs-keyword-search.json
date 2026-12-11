@@ -1,0 +1,46 @@
+{
+  "topic": "Dense vs. Sparse Retrieval in RAG Explained",
+  "description": "Q&A covering Basic RAG failure modes, semantic search limitations on exact codes/IDs, Dense vs. Sparse retrieval, and Hybrid Search RAG.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the four main problems with Basic RAG covered in Episode 9?",
+      "answer": "1) Poor chunking boundaries (splitting relevant info or retrieving similar-looking wrong chunks), 2) Ambiguous queries ('How do I reset?', 'Tell me about Java'), 3) Conflicting documents (e.g., refund policies across different years), and 4) Missing relevant results."
+    },
+    {
+      "id": 2,
+      "question": "Why can a valid question still fail to retrieve the right chunk in Basic RAG?",
+      "answer": "Several causes: the document was never ingested, a metadata filter excluded it, chunking stripped needed context, the embedding model represented it poorly, ANN search missed useful neighbors, or the Top-K candidate limit was too small."
+    },
+    {
+      "id": 3,
+      "question": "Why isn't a high similarity score enough to guarantee a good answer?",
+      "answer": "Chunks with similar codes (like 401, 402, 403) or shared words (like 'commercial version' vs 'commercial use of course material') can score high semantically without actually answering the user's question."
+    },
+    {
+      "id": 4,
+      "question": "Where does Semantic Similarity Search work well, and where does it struggle?",
+      "answer": "Semantic search excels when users phrase the same meaning with different words. It struggles with exact identifiers such as Order IDs (`OD1234`) or error codes (`ERR_PAYMENT_401`), where vector similarity might mistakenly match `400`-series descriptions instead of the exact code."
+    },
+    {
+      "id": 5,
+      "question": "What is the difference between Sparse Retrieval and Dense Retrieval?",
+      "answer": "Sparse retrieval finds documents via exact keyword matching (using algorithms like BM25 or TF-IDF). Dense retrieval finds documents by matching overall semantic meaning using vector embeddings."
+    },
+    {
+      "id": 6,
+      "question": "What mnemonic does the episode give to remember Sparse vs Dense retrieval?",
+      "answer": "Remember `sk-` (OpenAI key prefix) for **S**parse = **K**eyword search, and `DSA` for **D**ense = **S**emantic search."
+    },
+    {
+      "id": 7,
+      "question": "What is Hybrid Search RAG, and why is it the solution?",
+      "answer": "Hybrid Search RAG combines both sparse keyword matching and dense semantic vector search together before sending context to the LLM—giving you both exact precision on IDs/codes/terms and semantic understanding of intent."
+    },
+    {
+      "id": 8,
+      "question": "What topics make up the Advanced RAG roadmap introduced in this episode?",
+      "answer": "Problems with Basic RAG, Keyword Search & BM25, Dense & Sparse Retrieval, Hybrid Search RAG, RRF (Reciprocal Rank Fusion), and Ranking & Optimization."
+    }
+  ]
+}

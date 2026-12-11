@@ -1,0 +1,46 @@
+{
+  "topic": "BM25 and Hybrid Search in RAG Explained",
+  "description": "Q&A on lexical search, text analysis/tokenization, inverted indexes & posting lists, TF, IDF, length normalization, Okapi BM25, and Hybrid Search.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Lexical Search in RAG, and what steps does a keyword search pipeline follow?",
+      "answer": "Lexical search finds chunks by matching exact words or tokens (or close forms like plurals) rather than semantic vectors. Its pipeline analyzes the text, looks up matching terms in an index, collects candidate documents, and scores/ranks them."
+    },
+    {
+      "id": 2,
+      "question": "What happens during Text Analysis and Tokenization before keyword search?",
+      "answer": "The query is broken into searchable tokens (e.g., `'Refund requests are accepted.'` → `['refund', 'request', 'are', 'accepted']`) and may undergo lowercasing, stemming, stopword removal, accent normalization, or synonym expansion—while avoiding collapsing distinct technical terms like `C++`."
+    },
+    {
+      "id": 3,
+      "question": "What are an Inverted Index and a Posting List?",
+      "answer": "An inverted index is a lookup table mapping each word/token to the documents/chunks where it appears, so search doesn't scan every document linearly. The list of matching document/chunk IDs (plus optional term frequencies and positions) stored for a word is its posting list."
+    },
+    {
+      "id": 4,
+      "question": "What is Term Frequency (TF), and what is its limitation?",
+      "answer": "Term Frequency measures how often a word appears in a document or chunk. While more occurrences can suggest relevance, appearing 10 times does not automatically make a chunk 10 times more relevant than appearing once."
+    },
+    {
+      "id": 5,
+      "question": "What is Inverse Document Frequency (IDF), and why does it matter?",
+      "answer": "IDF measures how rare or specific a word is across the entire document collection. Common words (`the`, `company`) get low IDF scores, whereas rare, informative words (`ERR_PAYMENT_401`, `payment`) get high scores so search focuses on terms that actually narrow down the right chunks."
+    },
+    {
+      "id": 6,
+      "question": "What is Document Length Normalization?",
+      "answer": "It adjusts scores based on document length relative to the corpus average so that a 3,000-token chunk doesn't automatically beat a concise, exact 30-token chunk just because it contains more words."
+    },
+    {
+      "id": 7,
+      "question": "What is BM25 (Okapi BM25), and how does it improve on TF-IDF?",
+      "answer": "BM25 (Best Matching 25) is a classic sparse keyword-ranking algorithm that improves on traditional TF-IDF by adding diminishing returns for repeated words (preventing keyword stuffing from dominating) and adjusting for document length normalization."
+    },
+    {
+      "id": 8,
+      "question": "What is Hybrid Search in RAG?",
+      "answer": "Hybrid Search combines Sparse Retrieval (exact keyword matching like BM25) and Dense Retrieval (meaning-based vector embeddings) at the same time so the RAG system retrieves stronger context for both exact IDs/codes and conceptual questions."
+    }
+  ]
+}
