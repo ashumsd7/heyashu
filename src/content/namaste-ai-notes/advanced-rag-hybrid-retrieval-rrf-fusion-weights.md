@@ -31,7 +31,8 @@ RRF combines positions in ranked lists. The RRF formula is used to solve this pr
 
 Below is a link to the research paper on RRF. If you are interested, you can read it to understand RRF in more detail:
 
-<https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf>
+ 
+[Read this paper ](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
 
 So, how does it work?
 
