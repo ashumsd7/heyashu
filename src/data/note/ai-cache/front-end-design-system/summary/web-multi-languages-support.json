@@ -1,0 +1,22 @@
+{
+  "intro": "This episode shows how to build multi-language (localization) support in web applications using Config-Driven UI—either via language-keyed JSON files or API calls triggered when a user picks a language.",
+  "sections": [
+    {
+      "heading": "Multi-Language Support via Config-Driven UI",
+      "definition": "Multi-language support loads website text in the user's selected local language by relying on configuration files instead of hardcoded UI strings.",
+      "points": [
+        "Powered by Config-Driven UI: UI content is controlled by configuration rather than hardcoded text",
+        "Two common ways to supply translations: a local JSON file or an API call triggered when the user selects a language from a dropdown",
+        "You can also keep the selected language in a store so the app updates content dynamically when the language changes"
+      ]
+    },
+    {
+      "heading": "Language-Keyed JSON Structure",
+      "definition": "Storing translated sections under language codes (such as `en` and `hi`) lets the UI render the matching array of items for the active language.",
+      "points": [
+        "Each language key (`en`, `hi`, etc.) maps to an array of structured entries with fields like `id`, `title`, and `description`",
+        "Switching the selected language key swaps every displayed title and description cleanly without altering component JSX"
+      ]
+    }
+  ]
+}

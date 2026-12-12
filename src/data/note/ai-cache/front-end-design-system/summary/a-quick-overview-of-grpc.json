@@ -1,0 +1,40 @@
+{
+  "intro": "gRPC is a high-performance RPC framework created by Google that lets a client invoke functions on a remote server directly. This episode covers HTTP/2 transport, Protocol Buffers (Protobuf), comparisons with REST APIs, and its pros and cons.",
+  "sections": [
+    {
+      "heading": "What Is gRPC and How It Works",
+      "definition": "RPC stands for Remote Procedure Call (with 'g' for Google), allowing a client machine to directly call functions on a server over HTTP/2.",
+      "points": [
+        "Maintains a single long-lived HTTP/2 connection and supports bidirectional streaming",
+        "Primarily used for server-to-server communication, though browsers can interact via a gRPC client talking to a gRPC server",
+        "Requires less CPU resources and runs faster on mobile devices thanks to compact serialization"
+      ]
+    },
+    {
+      "heading": "Protocol Buffers (Protobuf)",
+      "definition": "Instead of JSON, gRPC uses Google's Protocol Buffers (Protobuf) as an Interface Definition Language (IDL) and binary serialization format.",
+      "points": [
+        "Uses .proto files (proto3) to strictly define request and response contracts",
+        "Transmits compact binary data rather than text-based JSON",
+        "Supports automatic code generation and cross-language deserialization, making gRPC language-agnostic"
+      ]
+    },
+    {
+      "heading": "gRPC vs REST API",
+      "definition": "gRPC trades REST's human-readable JSON flexibility for HTTP/2 speed, strict contracts, and built-in code generation.",
+      "points": [
+        "Transport: REST uses HTTP/HTTPS; gRPC uses HTTP/2 by default",
+        "Data format: REST uses JSON/XML/Text; gRPC uses binary Protocol Buffers",
+        "Contract & Codegen: REST has no enforced IDL and relies on third-party codegen; gRPC enforces Protobuf IDL and provides automatic code generation"
+      ]
+    },
+    {
+      "heading": "Advantages and Disadvantages of gRPC",
+      "definition": "While gRPC can be up to 10x faster than REST with bidirectional streaming, it comes with browser and caching limitations.",
+      "points": [
+        "Advantages: 10x faster than REST, HTTP/2 security, bidirectional streaming, automatic code generation, language-agnostic .proto contracts, service discovery support",
+        "Disadvantages: binary data is not human-readable, limited browser support, no edge caching (because it uses POST requests), and a steeper learning curve"
+      ]
+    }
+  ]
+}

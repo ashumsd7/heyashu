@@ -1,0 +1,33 @@
+{
+  "intro": "Need live updates like cricket scores or notifications without keeping a permanent connection open? This episode introduces short polling—repeatedly calling an API at regular intervals—along with a JavaScript example and its scalability limits.",
+  "sections": [
+    {
+      "heading": "What Is Short Polling?",
+      "definition": "Short polling is a client-server communication technique where the frontend repeatedly requests data from a backend API at regular intervals—like knocking on a kitchen door every few seconds to ask if food is ready.",
+      "points": [
+        "Does not keep a persistent connection open; each poll is a separate short-lived request",
+        "Retrieves fresh data on each call at a high calling frequency",
+        "Ideal when payloads are small and responses are fast (just a few milliseconds and a few bytes)"
+      ]
+    },
+    {
+      "heading": "Implementation Example with setInterval",
+      "definition": "Short polling can be implemented on the frontend by calling fetch inside a recurring timer.",
+      "points": [
+        "A fetchData() function calls fetch('http://localhost:3000/getData') and updates the DOM (#currentTime)",
+        "fetchData() runs immediately on load, then repeats periodically via setInterval(fetchData, 5000)",
+        "Always remember to clear the interval when no longer needed",
+        "Network tab inspection shows repeated fast calls (e.g., 2–7 ms) transferring minimal bytes"
+      ]
+    },
+    {
+      "heading": "Use Cases and Tradeoffs",
+      "definition": "While simple to build for lightweight real-time checks, short polling runs into scalability limits on large systems.",
+      "points": [
+        "Common uses: real-time systems, notification checks, live cricket updates (like Cricinfo), analytics, and basic chat apps (though not the best fit for chat)",
+        "Characteristics: short-lived connections, no persistent data/state held open, low per-request resource usage",
+        "Limitation: repeatedly hitting an API is not scalable for large-scale applications or APIs with limited server resources"
+      ]
+    }
+  ]
+}

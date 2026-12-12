@@ -1,0 +1,33 @@
+{
+  "intro": "Episode 12 introduces databases and DBMS fundamentals, surveys major database categories, traces the fascinating histories of MySQL, PostgreSQL, and MongoDB, and compares how RDBMS and NoSQL structure data.",
+  "sections": [
+    {
+      "heading": "What is a Database & Types of Databases",
+      "definition": "A database is an organized collection of data managed by a DBMS (Database Management System) that lets you create, read, update, and delete information.",
+      "points": [
+        "DBMS software handles data storage and CRUD operations",
+        "Categories include Relational (MySQL, PostgreSQL), NoSQL (MongoDB), In-Memory (Redis), Distributed (CockroachDB), Time-Series (InfluxDB), Graph (Neo4J), Object-Oriented (db40), Hierarchical (IBM IMS), Network (IDMS), Cloud (Amazon RDS), and Multi-Model"
+      ]
+    },
+    {
+      "heading": "RDBMS, SQL & Their History",
+      "definition": "Relational databases follow E.F. Codd's rules, store data in structured tables with foreign keys, and are queried using Structured Query Language (SQL).",
+      "points": [
+        "In 1970, **E.F. Codd** introduced Codd's 12 rules (13 rules numbered 0–12) defining relational databases",
+        "**MySQL** was created by **Michael Widenius** and named after his eldest daughter **My** (inspiring MaxDB and MariaDB too); it was later acquired by Sun Microsystems and then Oracle",
+        "**PostgreSQL** evolved from **Michael Stonebraker**'s **Ingres** project at UC—he launched **Post Ingres** around 1985 focusing on SQL",
+        "**SQL** stands for **Structured Query Language** (unrelated to movie sequels)"
+      ]
+    },
+    {
+      "heading": "NoSQL & MongoDB",
+      "definition": "MongoDB is a Document-based NoSQL database created in 2009 that stores flexible JSON-like documents in collections without requiring table joins or normalization.",
+      "points": [
+        "NoSQL categories include Document, Key-Value, Graph, Wide-Column, and Multi-Model databases",
+        "MongoDB was created in 2009 by **10gen** (later renamed **MongoDB Inc.**), with 'Mongo' derived from 'Gigante' (huge) and built in **C++** plus some JavaScript",
+        "RDBMS uses tables, rows, columns, and **foreign keys** (e.g., `student_id` linking `student` and `hobbies` tables)",
+        "MongoDB uses **collections** containing **documents** with **fields**, removing the need for joins and strict normalization"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "topic": "Web Multi-Languages Support",
+  "description": "Test your understanding of implementing localization and multi-language support using Config-Driven UI, JSON files, APIs, and state stores.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which frontend design concept powers multi-language support according to the lesson?",
+      "options": [
+        "Config-Driven UI",
+        "Code Obfuscation",
+        "HSTS Preloading"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Multi-language support works through Config-Driven UI, where UI text comes from configuration files instead of hardcoded strings."
+    },
+    {
+      "id": 2,
+      "question": "Which two ways are mentioned for supplying localized content when a user chooses a language?",
+      "options": [
+        "A JSON file or calling an API when a language is selected from the dropdown",
+        "Recompiling TypeScript or writing inline SVG paths",
+        "Using `window.scrollY` or `Cache-Control` headers"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The lesson lists using a JSON file or calling an API upon dropdown language selection."
+    },
+    {
+      "id": 3,
+      "question": "How is the sample `jsonData` organized in the lesson?",
+      "options": [
+        "As a flat list of CSS selectors",
+        "As an object keyed by language code (`en`, `hi`, etc.), each mapping to an array of items with `id`, `title`, and `description`",
+        "As a recursive comment tree with `replies`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`jsonData` uses language keys (`en`, `hi`) pointing to arrays of content objects (`id`, `title`, `description`)."
+    },
+    {
+      "id": 4,
+      "question": "How can an application update across pages when the user switches languages?",
+      "options": [
+        "By using a store to manage language data so content updates based on the selected language",
+        "By disabling JavaScript execution",
+        "By removing source maps from the build"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A store can hold and update the active language data so the UI updates whenever the selected language changes."
+    },
+    {
+      "id": 5,
+      "question": "What does Config-Driven UI prevent you from doing when supporting multiple languages?",
+      "options": [
+        "Hardcoding text values directly in the UI components",
+        "Using JSON objects in JavaScript",
+        "Rendering titles and descriptions"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Config-Driven UI separates UI structure from hardcoded copy so text swaps dynamically by language config."
+    }
+  ]
+}

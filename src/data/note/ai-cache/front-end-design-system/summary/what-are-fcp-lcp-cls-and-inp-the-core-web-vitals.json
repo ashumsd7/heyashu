@@ -1,0 +1,42 @@
+{
+  "intro": "To improve web performance, you first need to measure it. This episode explains Core Web Vitals—LCP, FID, CLS, and the newer INP—alongside FCP, browser-centric vs user-centric metrics, and how to inspect them in Chrome DevTools.",
+  "sections": [
+    {
+      "heading": "Core Web Vitals: LCP, FID, and CLS",
+      "definition": "Just as vital organs sustain the human body, Core Web Vitals measure loading speed, interactivity, and visual stability on a web page.",
+      "points": [
+        "FCP (First Contentful Paint): time when the first visual content appears on the page",
+        "LCP (Largest Contentful Paint): time to load the largest/major elements—Good is within 2.5s, 2.5–4s needs improvement, above 4s is bad",
+        "FID (First Input Delay): time from when an element is loaded until it becomes interactive—Under 100ms is great, 100–300ms needs improvement, above 300ms is poor",
+        "CLS (Cumulative Layout Shift): unexpected position shifts of elements during load or while scrolling (such as a late-loading top ad banner pushing content down)"
+      ]
+    },
+    {
+      "heading": "INP (Interaction to Next Paint)",
+      "definition": "Introduced in March 2024 as a core metric, INP expands interactivity tracking beyond the very first input to cover ongoing interactions.",
+      "points": [
+        "FID only measured the first button/element interaction, missing delays on scripts loaded later during scrolling or interaction",
+        "INP tracks how quickly the page responds across user interactions until the next paint",
+        "Response time within 500ms is considered okay; above that is not good"
+      ]
+    },
+    {
+      "heading": "User-Centric vs Browser-Centric Metrics",
+      "definition": "Performance metrics fall into browser-centric technical timings and user-centric experience measurements.",
+      "points": [
+        "Browser-centric metrics: TTFB (Time to First Byte), Network Requests count, DNS Resolution, Connection Time, DOM Content Loaded Time, and Page Load Event",
+        "User-centric metrics: FCP, LCP, FID, INP, TBT (Total Blocking Time—time between FCP and interactivity), and CLS",
+        "Other vitals include TTMFP (Time to Maximum First Paint) and TTI (Time to Interactive)"
+      ]
+    },
+    {
+      "heading": "Measuring Metrics with Tools and DevTools",
+      "definition": "You can inspect Web Vitals using both online scoring services and built-in browser profiling.",
+      "points": [
+        "External tools: Google PageSpeed Insights, Microsoft Clarity, and Sentry",
+        "Chrome DevTools Performance tab: click Record, reload the page for 5–6 seconds, and stop to inspect FCP, LCP, and timeline events",
+        "Chrome DevTools Lighthouse tab: generates detailed performance audits and Core Web Vitals scores"
+      ]
+    }
+  ]
+}

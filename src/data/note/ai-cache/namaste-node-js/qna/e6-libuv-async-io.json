@@ -1,0 +1,36 @@
+{
+  "topic": "E6: libuv & Async IO in Node.js",
+  "description": "Conceptual Q&A covering synchronous JS execution, V8's Call Stack, and how `libuv` powers asynchronous non-blocking I/O in Node.js.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Is Node.js synchronous or asynchronous?",
+      "answer": "Node.js as a runtime is asynchronous and capable of non-blocking I/O, even though its V8 JavaScript engine executes JavaScript synchronously on a single thread. Node.js gains its asynchronous capabilities from `libuv`."
+    },
+    {
+      "id": 2,
+      "question": "How does the restaurant analogy explain synchronous vs. asynchronous code?",
+      "answer": "In a synchronous restaurant, someone ordering an instant Coke must wait behind people who ordered 5-minute noodles and 10-minute pizza. In an asynchronous restaurant, long-running orders wait in a separate queue so instant orders (like Coke) are served immediately without blocking."
+    },
+    {
+      "id": 3,
+      "question": "How does V8 execute synchronous JavaScript code?",
+      "answer": "V8 parses and tokenizes the code, creates a Global Execution Context inside the Call Stack, and runs code line by line. Each function call creates a new execution context on the Call Stack and pops it off once complete, while the Memory Heap and Garbage Collector manage memory."
+    },
+    {
+      "id": 4,
+      "question": "What is `libuv` and why does Node.js need it?",
+      "answer": "`libuv` is a C library that acts as middleware between the V8 engine and the Operating System. Because V8 cannot inherently wait for timers or talk to the OS for files, databases, or networking, `libuv` handles those async operations via its event loop and thread pool and returns callbacks to V8."
+    },
+    {
+      "id": 5,
+      "question": "Is `setTimeout` a feature of the JavaScript V8 engine?",
+      "answer": "No. V8 only converts and executes JavaScript code and cannot manage time on its own. Timer operations like `setTimeout` are offloaded to `libuv` in Node.js."
+    },
+    {
+      "id": 6,
+      "question": "Where can you inspect the `libuv` C code inside Node.js?",
+      "answer": "You can find the `libuv` dependency code directly in the Node.js GitHub repository under `deps/uv` (`https://github.com/nodejs/node/tree/main/deps/uv`)."
+    }
+  ]
+}

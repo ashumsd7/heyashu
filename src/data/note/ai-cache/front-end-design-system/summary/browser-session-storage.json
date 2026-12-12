@@ -1,0 +1,32 @@
+{
+  "intro": "This episode covers Browser Session Storage—a synchronous, 5MB, string-serialized store scoped to a single browser tab/session—highlighting how it behaves on reloads, tab switches, and duplicated tabs.",
+  "sections": [
+    {
+      "heading": "Session Lifetime & API Methods",
+      "definition": "Session Storage mirrors the Local Storage API and 5MB synchronous limits, but automatically clears when the browser session ends (closing the tab or window).",
+      "points": [
+        "API methods: `sessionStorage.setItem('name', 'heyahsu')`, `sessionStorage.getItem('name')`, `sessionStorage.removeItem('name')`, and `sessionStorage.clear()`",
+        "Shares the `5MB` size limit, synchronous execution, and serialized string structure of Local Storage",
+        "Retains data across page reloads, but clears once the tab or window closes"
+      ]
+    },
+    {
+      "heading": "Tab Isolation & Duplication Behavior",
+      "definition": "Session Storage is strictly isolated per tab, even across tabs on the exact same domain.",
+      "points": [
+        "Switching to another tab within the same domain does not give access to the first tab's stored data",
+        "Reloading the same tab preserves the stored data",
+        "Duplicating a tab initializes a fresh Session Storage state for the new tab and does not sync changes with the original"
+      ]
+    },
+    {
+      "heading": "When to Use & What to Avoid",
+      "definition": "Session Storage is tailored for short-lived, current-session state rather than heavy, async, or long-term data.",
+      "points": [
+        "Best suited for temporary data tied to the current tab session",
+        "Avoid storing sensitive data",
+        "Avoid large datasets, asynchronous workloads (since operations are synchronous), or data needing long-term persistence"
+      ]
+    }
+  ]
+}

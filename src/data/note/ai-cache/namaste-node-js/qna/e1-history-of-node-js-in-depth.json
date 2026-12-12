@@ -1,0 +1,41 @@
+{
+  "topic": "E1: History of Node.js in Depth",
+  "description": "Detailed Q&A covering the definition of Node.js and its evolution from 2009 through the OpenJS Foundation merger.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How is Node.js defined in Episode 1?",
+      "answer": "Node.js is an open-source, cross-platform JavaScript runtime built on top of Chrome's V8 JS Engine. It executes JavaScript outside web browsers, uses an event-driven architecture, and supports asynchronous / non-blocking I/O."
+    },
+    {
+      "id": 2,
+      "question": "Which free prerequisite course is recommended in Episode 1?",
+      "answer": "The episode recommends watching Namaste JavaScript (available for free on namastedev.com/learn/namaste-javascript) to build a strong JavaScript foundation."
+    },
+    {
+      "id": 3,
+      "question": "What happened in 2009, 2010, and 2011 in Node.js history?",
+      "answer": "In 2009, Ryan Dahl released the first version of Node.js (initially for macOS and Linux). In 2010, NPM was born as a public package manager. In 2011, Joyent and Microsoft added Windows support."
+    },
+    {
+      "id": 4,
+      "question": "What changed in Node.js leadership in 2012?",
+      "answer": "Joyent announced they would no longer manage Node.js, and Isaac Z. Schlueter—the creator of NPM—took over leadership."
+    },
+    {
+      "id": 5,
+      "question": "What caused the IO.js fork in 2014, and what problem did it create?",
+      "answer": "Because Node.js development had slowed down, contributors led by Fedor Indutny forked Node.js to create IO.js in 2014. This scattered the ecosystem because two separate versions were running simultaneously."
+    },
+    {
+      "id": 6,
+      "question": "How did Node.js and IO.js reunite in 2015?",
+      "answer": "In September 2015, the Node.js Foundation was established as a legal organization to resolve the conflicts between io.js and Node.js and bring development back together."
+    },
+    {
+      "id": 7,
+      "question": "What happened in 2019 regarding Node.js governance?",
+      "answer": "Two JavaScript foundations merged in 2019, forming the OpenJS Foundation, which manages Node.js today."
+    }
+  ]
+}

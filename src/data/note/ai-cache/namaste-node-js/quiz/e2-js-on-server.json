@@ -1,0 +1,83 @@
+{
+  "topic": "E2: JS on Server",
+  "description": "Test your understanding of servers, DNS, V8's C++ architecture, the Node.js runtime, and programming language levels.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In simple terms, what is a server according to Episode 2?",
+      "options": [
+        "A special browser extension for React apps",
+        "A computer/machine that provides a service or serves a page",
+        "A programming language created after C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A server is simply a computer (either local on your machine or a remote/cloud computer) that handles requests and serves pages or services."
+    },
+    {
+      "id": 2,
+      "question": "What role does DNS play in client-server communication?",
+      "options": [
+        "It compiles JavaScript into binary code",
+        "It translates a human-readable domain name into an IP address",
+        "It embeds V8 inside C++ applications"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Because humans cannot easily remember IP addresses like 54.161.234.33, DNS translates domain names (like heyashu.in) to the server's IP address."
+    },
+    {
+      "id": 3,
+      "question": "Roughly how much of Chrome's V8 engine repository is written in C++?",
+      "options": [
+        "About 25%",
+        "Less than 10%",
+        "Over 70%"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Episode 2 notes that checking the V8 GitHub repository shows over 70% of V8's code is written in C++."
+    },
+    {
+      "id": 4,
+      "question": "Why isn't V8 alone enough to build backend servers?",
+      "options": [
+        "V8 only executes ECMAScript/JS and cannot handle HTTP requests or databases on its own",
+        "V8 only runs on Windows",
+        "V8 cannot convert JavaScript to machine code"
+      ],
+      "correctAnswer": 0,
+      "explanation": "V8 only runs ECMAScript (and WebAssembly). Node.js wraps V8 in C++ and adds server capabilities like HTTP requests and database access."
+    },
+    {
+      "id": 5,
+      "question": "Approximately what percentage of the Node.js codebase is written in JavaScript?",
+      "options": [
+        "0% — it is 100% C++",
+        "About 25%",
+        "Over 90%"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 2 highlights that Node.js is not purely C++—about 25% of its codebase is written in JavaScript alongside C++."
+    },
+    {
+      "id": 6,
+      "question": "Which category does assembly language (such as `ADD A, B`) belong to?",
+      "options": [
+        "Low-level / binary machine language",
+        "Middle-level language",
+        "High-level language"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Binary (010101) is low-level machine language, assembly (`ADD A, B`) is middle-level language, and C, C++, Java, and JavaScript are high-level languages."
+    },
+    {
+      "id": 7,
+      "question": "What major career benefit does running JavaScript on the server give a developer?",
+      "options": [
+        "They never need DNS or IP addresses",
+        "One developer with JS knowledge can manage both frontend and backend",
+        "They can skip learning ECMAScript standards"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Running JS on the server lets a single developer who knows JavaScript handle both frontend and backend as a full-stack engineer."
+    }
+  ]
+}

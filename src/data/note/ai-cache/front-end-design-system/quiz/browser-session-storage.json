@@ -1,0 +1,72 @@
+{
+  "topic": "Browser Session Storage",
+  "description": "Test your knowledge of Browser Session Storage, including its lifecycle, 5MB synchronous string limits, tab isolation, and tab duplication behavior.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the key difference between Session Storage and Local Storage?",
+      "options": [
+        "Session Storage has a 4KB limit instead of 5MB",
+        "Session Storage gets cleared when the browser session ends (closing the tab or window)",
+        "Session Storage automatically sends data on every HTTP request"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Both share the 5MB limit and synchronous string-based API, but Session Storage clears when you close the tab or window."
+    },
+    {
+      "id": 2,
+      "question": "What happens to Session Storage data when you reload the same tab?",
+      "options": [
+        "It is immediately wiped on reload",
+        "The data remains intact after the reload",
+        "It is moved into Cookies"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Session storage retains data even after a page reload in the same tab."
+    },
+    {
+      "id": 3,
+      "question": "If you open another tab on the exact same domain, can it read the first tab's Session Storage?",
+      "options": [
+        "Yes, all tabs on the same domain share Session Storage",
+        "No, switching tabs within the same domain won't expose the stored data",
+        "Only if you call `sessionStorage.clear()` first"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Session Storage is isolated per tab—switching tabs within the same domain will not share the stored data."
+    },
+    {
+      "id": 4,
+      "question": "What happens when you duplicate a tab that has Session Storage data?",
+      "options": [
+        "The duplicated tab stays continuously synced with the original tab",
+        "The duplicated tab initializes as a fresh state and does not sync with the original",
+        "The browser deletes Session Storage in both tabs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "As noted in the episode, duplicating a tab initializes a fresh state for that tab and does not sync with the original."
+    },
+    {
+      "id": 5,
+      "question": "What should you avoid storing in Session Storage?",
+      "options": [
+        "Temporary current-session UI state",
+        "Sensitive data, large datasets, asynchronous operations, or long-term persistent data",
+        "Serialized string flags for the active tab"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Avoid sensitive data, large datasets, async-heavy workflows (it is synchronous), and data that needs long-term persistence."
+    },
+    {
+      "id": 6,
+      "question": "How is data structured and sized in Session Storage?",
+      "options": [
+        "5MB limit, synchronous, using serialized data (strings)",
+        "Unlimited size, asynchronous, using SQL tables",
+        "4KB limit, synchronous, using binary blobs only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Session Storage has a 5MB limit, is synchronous, and uses serialized data for storage."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "topic": "WebSockets & Socket.io",
+  "description": "Test your knowledge of full-duplex communication, 101 Switching Protocols, Socket.io events, and WebSocket scaling challenges.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does 'full-duplex' communication mean in WebSockets?",
+      "options": [
+        "Only the server can push updates to the client",
+        "Client and server can transmit data in both directions simultaneously without interruption",
+        "The client must send a new HTTP request for every message"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Full-duplex means both the client and the server can send data to each other at the same time over the open connection."
+    },
+    {
+      "id": 2,
+      "question": "Which HTTP status code upgrades an initial HTTP handshake to a WebSocket connection?",
+      "options": [
+        "200 OK",
+        "307 Temporary Redirect",
+        "101 Switching Protocols"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The initial HTTP handshake is upgraded to WebSocket using the 101 Switching Protocols status code."
+    },
+    {
+      "id": 3,
+      "question": "What underlying transport connection does a WebSocket maintain after the upgrade?",
+      "options": [
+        "A single long-lived TCP connection",
+        "Repeated UDP datagrams every 5 seconds",
+        "A new HTTP connection per message"
+      ],
+      "correctAnswer": 0,
+      "explanation": "After upgrading, WebSocket maintains a single long-lived TCP connection until either the client or server explicitly closes it."
+    },
+    {
+      "id": 4,
+      "question": "In the Socket.io server code, what does io.emit('chat-message', message) do?",
+      "options": [
+        "Disconnects the sender's socket",
+        "Broadcasts the received message to all connected clients",
+        "Saves the message to a .proto file"
+      ],
+      "correctAnswer": 1,
+      "explanation": "io.emit broadcasts the event and payload to all connected clients so every user's chat UI updates without reloading."
+    },
+    {
+      "id": 5,
+      "question": "Which URL schemes are used for WebSocket connections (unsecured and secured)?",
+      "options": [
+        "ftp:// and ftps://",
+        "rpc:// and grpcs://",
+        "ws:// and wss://"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Just as the web uses http:// and https://, WebSockets use ws:// and wss://."
+    },
+    {
+      "id": 6,
+      "question": "Where in Chrome DevTools can you inspect live WebSocket messages after upgrading?",
+      "options": [
+        "Under the Network tab -> Messages tab",
+        "Under the Elements tab -> Styles",
+        "Under the Lighthouse tab -> CLS"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In the Network tab, selecting the WebSocket request lets you open the Messages tab to see live incoming and outgoing messages."
+    },
+    {
+      "id": 7,
+      "question": "Which of the following is a known challenge when scaling WebSockets?",
+      "options": [
+        "It cannot send data from server to client",
+        "High server resource usage from long-lived connections and strict/sticky sessions behind load balancers",
+        "It only supports GET requests and blocks JSON"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Challenges include high memory/resource usage per open connection, connection limits, sticky sessions with load balancers, authentication, and resource cleanup."
+    }
+  ]
+}

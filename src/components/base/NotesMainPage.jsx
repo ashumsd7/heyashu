@@ -20,6 +20,7 @@ import {
   NotesReaderAiDrawers,
   useNotesReaderAi,
 } from "@/components/garden/NotesReaderAiToolkit";
+import { AI_CACHED_COLLECTIONS, hasAiCache } from "@/data/note/ai-cache";
 import DownloadNotePdfButton from "@/components/garden/DownloadNotePdfButton";
 import BookModeButton from "@/components/garden/BookModeButton";
 import dynamic from "next/dynamic";
@@ -175,6 +176,14 @@ const NotesMainPage = ({
       ? slugParam
       : null;
   const showBookMode = subDomain === "namaste-ai-notes" && Boolean(notePdfSlug);
+  const cacheCollection = AI_CACHED_COLLECTIONS.has(subDomain)
+    ? subDomain
+    : null;
+  const aiCacheSlug =
+    cacheCollection && typeof slugParam === "string" ? slugParam : undefined;
+  const showQuick = hasAiCache("summary", aiCacheSlug, cacheCollection);
+  const showQuiz = hasAiCache("quiz", aiCacheSlug, cacheCollection);
+  const showQna = hasAiCache("qna", aiCacheSlug, cacheCollection);
   const chapterPath =
     typeof slugParam === "string"
       ? `/digital-garden/notes/${subDomain}/${slugParam}`
@@ -410,6 +419,9 @@ const NotesMainPage = ({
                   {/* Desktop AI actions */}
                   <NotesReaderAiButtons
                     className="hidden md:flex"
+                    showQuick={showQuick}
+                    showQuiz={showQuiz}
+                    showQna={showQna}
                     activeMode={
                       ai.quickOpen
                         ? "quick"
@@ -813,6 +825,9 @@ const NotesMainPage = ({
             <NotesReaderAiButtons
               variant="compact"
               className="flex w-full items-center justify-center gap-1.5"
+              showQuick={showQuick}
+              showQuiz={showQuiz}
+              showQna={showQna}
               activeMode={
                 ai.quickOpen
                   ? "quick"
@@ -944,11 +959,8 @@ const NotesMainPage = ({
       
         <NotesReaderAiDrawers
           {...ai}
-          cacheSlug={
-            subDomain === "namaste-ai-notes" && typeof slugParam === "string"
-              ? slugParam
-              : undefined
-          }
+          cacheSlug={aiCacheSlug}
+          cacheCollection={cacheCollection}
         />
 
         {showBookMode ? (

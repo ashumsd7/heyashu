@@ -1,0 +1,94 @@
+{
+  "topic": "FCP, LCP, CLS & INP: Core Web Vitals",
+  "description": "Test your knowledge of Core Web Vitals thresholds, layout shifts, INP vs FID, and user-centric vs browser-centric metrics.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does LCP (Largest Contentful Paint) measure, and what is considered a 'good' score?",
+      "options": [
+        "Time for the first byte to arrive; under 100ms is good",
+        "Time to load the largest/maximum elements of the page; 2.5 seconds or less is good",
+        "Number of unexpected layout shifts; under 500ms is good"
+      ],
+      "correctAnswer": 1,
+      "explanation": "LCP measures how long it takes to load the major/largest page elements. Within 2.5 seconds is good, 2.5–4 seconds needs improvement, and over 4 seconds is bad."
+    },
+    {
+      "id": 2,
+      "question": "What is the difference between FCP and LCP?",
+      "options": [
+        "FCP measures when the first thing appears on the page; LCP measures when the largest/major content appears",
+        "FCP is a browser-centric metric; LCP measures DNS resolution",
+        "FCP measures scroll jank; LCP measures server CPU"
+      ],
+      "correctAnswer": 0,
+      "explanation": "FCP (First Contentful Paint) marks when the very first content appears, whereas LCP (Largest Contentful Paint) marks when the largest main content is rendered."
+    },
+    {
+      "id": 3,
+      "question": "What threshold is considered 'great' for FID (First Input Delay)?",
+      "options": [
+        "Under 2.5 seconds",
+        "Between 300ms and 500ms",
+        "Under 100ms"
+      ],
+      "correctAnswer": 2,
+      "explanation": "For FID, under 100ms is great, 100ms–300ms needs improvement, and above 300ms indicates poor performance."
+    },
+    {
+      "id": 4,
+      "question": "Why was INP (Interaction to Next Paint) introduced in March 2024 alongside/beyond FID?",
+      "options": [
+        "Because FID only measured initial first-click interactivity, whereas INP tracks responsiveness across ongoing interactions (even when scripts load later)",
+        "Because FID could not be measured in Chrome DevTools",
+        "Because INP measures DNS resolution and TLS handshakes"
+      ],
+      "correctAnswer": 0,
+      "explanation": "FID only tracked the first interaction, whereas INP measures responsiveness for interactions throughout the page lifecycle, including scripts loaded on scroll or later interactions."
+    },
+    {
+      "id": 5,
+      "question": "According to the episode, what INP response time is considered okay?",
+      "options": [
+        "Within 2.5 seconds",
+        "Within 500ms",
+        "Above 1000ms"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state that for INP, a response time within 500ms is okay; otherwise it is not good."
+    },
+    {
+      "id": 6,
+      "question": "What causes CLS (Cumulative Layout Shift), and when can it happen?",
+      "options": [
+        "Slow DNS lookup during initial connection",
+        "Unexpected movement of elements (like a top ad banner pushing content down), happening both on initial load and while scrolling",
+        "Using async scripts instead of defer"
+      ],
+      "correctAnswer": 1,
+      "explanation": "CLS occurs when rendered elements shift position unexpectedly—such as an ad banner appearing above existing content—both during initial load and as new content loads while scrolling."
+    },
+    {
+      "id": 7,
+      "question": "Which of the following is classified as a browser-centric metric rather than a user-centric metric?",
+      "options": [
+        "Total Blocking Time (TBT)",
+        "Cumulative Layout Shift (CLS)",
+        "Time to First Byte (TTFB)"
+      ],
+      "correctAnswer": 2,
+      "explanation": "TTFB, Network Requests, DNS Resolution, Connection Time, DOM Content Loaded Time, and Page Load Event are browser-centric metrics, whereas FCP, LCP, FID, INP, TBT, and CLS are user-centric."
+    },
+    {
+      "id": 8,
+      "question": "How can you measure FCP and LCP in real time inside Chrome DevTools?",
+      "options": [
+        "Open the Performance tab, click Record, reload the page for 5–6 seconds, and stop (or run Lighthouse)",
+        "Open the Console tab and run setInterval",
+        "Inspect the Application tab's Cookies list"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Recording a page reload in the DevTools Performance tab or running an audit in the Lighthouse tab reveals FCP, LCP, and other web vitals."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "topic": "A Quick Overview of gRPC",
+  "description": "Test your understanding of Remote Procedure Calls, Protocol Buffers, HTTP/2, and gRPC vs REST tradeoffs.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does RPC stand for in gRPC, and who created gRPC?",
+      "options": [
+        "Remote Procedure Call, created by Google",
+        "Resource Protocol Cache, created by GitHub",
+        "Rapid Payload Compression, created by Meta"
+      ],
+      "correctAnswer": 0,
+      "explanation": "RPC stands for Remote Procedure Call, and the 'g' stands for Google, which created gRPC."
+    },
+    {
+      "id": 2,
+      "question": "Which transport protocol does gRPC require by default?",
+      "options": [
+        "HTTP/1.0",
+        "HTTP/2",
+        "FTP"
+      ],
+      "correctAnswer": 1,
+      "explanation": "gRPC uses HTTP/2 as its default transport protocol, enabling a single long-lived connection and bidirectional streaming."
+    },
+    {
+      "id": 3,
+      "question": "What format and file type does gRPC use instead of JSON?",
+      "options": [
+        "GraphQL SDL (.graphql)",
+        "XML documents (.xml)",
+        "Protocol Buffers / Protobuf (.proto)"
+      ],
+      "correctAnswer": 2,
+      "explanation": "gRPC uses Protocol Buffers (Protobuf) defined in .proto (proto3) files for binary serialization and deserialization."
+    },
+    {
+      "id": 4,
+      "question": "Why is gRPC described as language-agnostic?",
+      "options": [
+        "Because .proto definitions enable automatic code generation and deserialization in any language",
+        "Because browsers natively execute .proto files without compilation",
+        "Because it converts every function into JavaScript"
+      ],
+      "correctAnswer": 0,
+      "explanation": "You define the contract once in a .proto file, and Protobuf generates code so requests and responses can be serialized and deserialized in any supported language."
+    },
+    {
+      "id": 5,
+      "question": "Where is gRPC mainly used according to the notes?",
+      "options": [
+        "Static HTML caching at the edge",
+        "Server-to-server communication",
+        "Styling web documents"
+      ],
+      "correctAnswer": 1,
+      "explanation": "gRPC is mainly used for server-to-server communication, though browsers can also talk to a gRPC server using a gRPC client."
+    },
+    {
+      "id": 6,
+      "question": "Why does gRPC lack edge caching?",
+      "options": [
+        "Because it runs over SMTP",
+        "Because it disables TLS encryption",
+        "Because it relies on POST requests"
+      ],
+      "correctAnswer": 2,
+      "explanation": "One disadvantage listed for gRPC is no edge caching due to its use of POST requests."
+    },
+    {
+      "id": 7,
+      "question": "Which of the following is a downside of gRPC compared to REST?",
+      "options": [
+        "Binary payloads are not human-readable and browser support is limited",
+        "It uses more CPU resources than JSON",
+        "It cannot support bidirectional streaming"
+      ],
+      "correctAnswer": 0,
+      "explanation": "gRPC transmits binary Protobuf payloads (not human-readable), has limited browser support, lacks edge caching, and has a steeper learning curve."
+    }
+  ]
+}

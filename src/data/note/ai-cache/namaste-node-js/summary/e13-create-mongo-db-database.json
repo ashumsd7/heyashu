@@ -1,0 +1,33 @@
+{
+  "intro": "Episode 13 moves from theory to practice by setting up a cloud-managed MongoDB Atlas cluster, inspecting it with MongoDB Compass, and writing Node.js code using the official `mongodb` NPM driver to read and insert documents.",
+  "sections": [
+    {
+      "heading": "MongoDB Editions & Atlas Setup",
+      "definition": "You can self-manage a local MongoDB install or use MongoDB Atlas (managed cloud hosting) with a free M0 cluster.",
+      "points": [
+        "MongoDB comes in a free **Community** edition for developers and a paid **Enterprise** edition for large companies",
+        "In **MongoDB Atlas** (Mongo-managed), create a free **M0** deployment (e.g., in Mumbai), create a database user/password, and click **Connect**",
+        "Copy the `mongodb+srv://...` connection URI into `database.js` and replace `<db_password>` with your actual password"
+      ]
+    },
+    {
+      "heading": "Visualizing with MongoDB Compass",
+      "definition": "MongoDB Compass provides a graphical interface (GUI) to browse databases, create collections, and insert JSON documents.",
+      "points": [
+        "Connect Compass using the Atlas connection URI",
+        "Create a database (e.g., `Notes`) and a collection (e.g., `user`)",
+        "Insert a JSON document (`firstName`, `website`, `city`)—MongoDB automatically generates a unique `_id` (`ObjectId`)"
+      ]
+    },
+    {
+      "heading": "Connecting & Querying from Node.js",
+      "definition": "Install the official `mongodb` driver, ignore `node_modules` in Git, and use `MongoClient` with `async/await` to read and insert data.",
+      "points": [
+        "Run `npm install mongodb` (which creates `node_modules`, `package.json`, and `package-lock.json`)",
+        "Run `git init` and add `node_modules` to `.gitignore` so the heavy (>50MB) dependency folder is not pushed to Git",
+        "Import `{ MongoClient }` from `'mongodb'`, connect with `await client.connect()`, and select `client.db(dbname)` and `db.collection('user')`",
+        "Read documents with `await userCollection.find({}).toArray()` and insert documents with `await userCollection.insertMany([newData])`"
+      ]
+    }
+  ]
+}

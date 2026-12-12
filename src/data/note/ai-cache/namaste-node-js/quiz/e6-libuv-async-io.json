@@ -1,0 +1,83 @@
+{
+  "topic": "E6: libuv & Async IO in Node.js",
+  "description": "Test your understanding of synchronous vs. asynchronous execution, V8's Call Stack, and why `libuv` makes Node.js non-blocking.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does pure JavaScript execute code inside the JS engine?",
+      "options": [
+        "Synchronously and single-threaded (line by line)",
+        "Across unlimited parallel Call Stacks by default",
+        "Only after waiting for `libuv` on every variable assignment"
+      ],
+      "correctAnswer": 0,
+      "explanation": "JavaScript is synchronous and single-threaded: it executes one task at a time, line by line, inside the Call Stack."
+    },
+    {
+      "id": 2,
+      "question": "In the restaurant analogy, why does asynchronous execution help Person D (who wants a Coke)?",
+      "options": [
+        "Person D skips paying for the order",
+        "Slow orders like pizza and noodles are handled separately, so Coke is served immediately without waiting",
+        "The restaurant stops taking orders until pizza finishes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Moving time-consuming tasks (pizza/noodles) to a separate queue prevents blocking quick tasks (Coke for A and D)."
+    },
+    {
+      "id": 3,
+      "question": "What are the Call Stack, Memory Heap, and Garbage Collector in a JS engine?",
+      "options": [
+        "Physical hardware chips inside the CPU",
+        "C++ software components inside the JS engine",
+        "Third-party NPM packages"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 6 notes that the Call Stack, Garbage Collector, and Memory Heap are not hardware—they are C++ code inside the JS engine."
+    },
+    {
+      "id": 4,
+      "question": "Why can't V8 handle `setTimeout`, file reading, or database requests by itself?",
+      "options": [
+        "V8 is designed only to parse and execute JavaScript code, not to wait or interact with the OS",
+        "V8 blocks all C++ code",
+        "V8 only works in React"
+      ],
+      "correctAnswer": 0,
+      "explanation": "V8's responsibility is solely running JavaScript code; timers, file access, networking, and OS interaction are handled outside V8 via Node.js and `libuv`."
+    },
+    {
+      "id": 5,
+      "question": "What language is `libuv` written in, and what is its role in Node.js?",
+      "options": [
+        "Written in Java; it compiles HTML templates",
+        "Written in C; it acts as middleware between V8 and the OS for event-driven, async non-blocking I/O",
+        "Written in Python; it replaces the V8 engine"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`libuv` is a C library that acts as middleware between V8 and the Operating System, providing Node.js with its event loop, thread pool, and async I/O."
+    },
+    {
+      "id": 6,
+      "question": "Which statement accurately describes Node.js vs. V8?",
+      "options": [
+        "V8 is synchronous, while Node.js overall is asynchronous thanks to `libuv`",
+        "Both V8 and Node.js are strictly synchronous",
+        "V8 is asynchronous, while `libuv` is synchronous"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 6 emphasizes: V8 operates synchronously, while Node.js gains its asynchronous, non-blocking I/O behavior from superpowers like `libuv`."
+    },
+    {
+      "id": 7,
+      "question": "What happens in the Call Stack when a function like `multiply(a, b)` is invoked?",
+      "options": [
+        "It is sent straight to `libuv`",
+        "A new execution context is created for that function, runs, and is popped off the Call Stack",
+        "The Global Execution Context is deleted first"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In synchronous execution, a Global Execution Context runs on the Call Stack, and each function call pushes a new execution context that pops off once finished."
+    }
+  ]
+}

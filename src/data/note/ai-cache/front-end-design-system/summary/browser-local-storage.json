@@ -1,0 +1,32 @@
+{
+  "intro": "This episode explains Browser Local Storage—a synchronous, 5MB-per-domain persistent key-value store for serialized strings—along with its API methods, DevTools inspection, security risks, and ideal use cases.",
+  "sections": [
+    {
+      "heading": "Persistence & DevTools Inspection",
+      "definition": "Local Storage keeps data persistently on the user's device across page reloads, window exits, and closed tabs (except in Incognito Mode).",
+      "points": [
+        "Inspectable via browser DevTools (Inspect Mode -> Application tab, next to Network -> Local Storage)",
+        "Data survives tab closes, window closes, and page reloads in normal browsing sessions",
+        "In Incognito Mode, data does not persist once the incognito session ends"
+      ]
+    },
+    {
+      "heading": "API Methods & Technical Constraints",
+      "definition": "Local Storage exposes four synchronous methods that only accept serialized string values within a 5MB-per-domain limit.",
+      "points": [
+        "Core methods: `localStorage.setItem(key, value)`, `localStorage.getItem(key)`, `localStorage.removeItem(key)`, and `localStorage.clear()`",
+        "Size limit is `5MB` per domain; operations run synchronously on the main thread",
+        "Only serialized data (strings) are allowed, and `localStorage` is not reactive"
+      ]
+    },
+    {
+      "heading": "Security & Recommended Use Cases",
+      "definition": "Because client-side storage is exposed to JavaScript, Local Storage should store non-sensitive preferences rather than credentials.",
+      "points": [
+        "Good use cases: user preferences, selected themes, usernames, basic settings, and asset storage",
+        "Never store sensitive data such as passwords",
+        "Remain cautious of CORS and XSS attacks when reading or writing stored values"
+      ]
+    }
+  ]
+}

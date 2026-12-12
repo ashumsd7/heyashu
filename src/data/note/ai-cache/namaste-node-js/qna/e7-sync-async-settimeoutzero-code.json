@@ -1,0 +1,36 @@
+{
+  "topic": "E7: Sync, Async & setTimeoutZero in Node.js",
+  "description": "Questions and answers explaining async execution order, blocking `Sync` methods, and `setTimeout(..., 0)` behavior in Node.js.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How are synchronous and asynchronous tasks split between V8 and `libuv` in Episode 7's example?",
+      "answer": "V8 runs all synchronous statements immediately on the main thread (`console.log` and `kitneAadmiThe(num1, num2)`), while `libuv` handles asynchronous calls (`https.get`, `setTimeout`, and `fs.readFile`) without blocking. Their callbacks run only after the main thread is free."
+    },
+    {
+      "id": 2,
+      "question": "What is the difference between `fs.readFile` and `fs.readFileSync`?",
+      "answer": "`fs.readFile` is asynchronous and non-blocking, delegating the read to `libuv` so later lines execute right away. `fs.readFileSync` is synchronous and blocks the main thread until the file read finishes before moving to the next line."
+    },
+    {
+      "id": 3,
+      "question": "Why should you avoid `Sync` methods in Node.js?",
+      "answer": "Any method with `Sync` blocks V8's single main thread until that operation completes, preventing other code or requests from progressing in the meantime."
+    },
+    {
+      "id": 4,
+      "question": "Does `setTimeout(callback, 0)` execute immediately?",
+      "answer": "No. Whether the delay is 0 milliseconds or 10 seconds, `setTimeout` is handled by `libuv` and its callback can only run after the main thread finishes executing all synchronous code."
+    },
+    {
+      "id": 5,
+      "question": "Why does the `https.get` callback print \"hey I am here\" after \"Sarkar kul aadmi the ...? 6\"?",
+      "answer": "Because `https.get` makes an asynchronous network request handled by `libuv`. The synchronous `console.log` runs right away on V8's main thread, whereas the `https.get` callback waits until the API responds and the main thread is clear."
+    },
+    {
+      "id": 6,
+      "question": "What two keywords does Episode 7 recommend searching after completing the demo?",
+      "answer": "It recommends exploring `utf-8` (the text encoding passed to `fs.readFile`) and `node:crypto`, as well as browsing the official Node.js modules list."
+    }
+  ]
+}

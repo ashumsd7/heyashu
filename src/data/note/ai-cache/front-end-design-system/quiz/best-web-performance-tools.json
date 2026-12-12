@@ -1,0 +1,83 @@
+{
+  "topic": "Best Web Performance Tools",
+  "description": "Test your knowledge of real-user, simulated, and developer performance tools plus local testing best practices.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why isn't testing web performance only on your own machine sufficient?",
+      "options": [
+        "Because if something works fast on your system, it doesn't mean it performs well for all users across different devices and locations",
+        "Because Chrome DevTools does not work on localhost",
+        "Because PageSpeed Insights only tests server CPU"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Local hardware and fast local networks mask issues that real users on slower devices or distant locations face."
+    },
+    {
+      "id": 2,
+      "question": "What are the three testing personas described in the episode?",
+      "options": [
+        "Frontend, Backend, and Database",
+        "Developer mode, Simulated Environment, and Real user data",
+        "HTTP/1, HTTP/2, and HTTP/3"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Web performance tools are grouped around three personas: Developer mode, Simulated Environment, and Real user data."
+    },
+    {
+      "id": 3,
+      "question": "What is Chrome CrUX?",
+      "options": [
+        "A JavaScript bundler for React",
+        "A tool for writing .proto contracts",
+        "Chrome's User Experience Report showing how real Chrome users experience a website"
+      ],
+      "correctAnswer": 2,
+      "explanation": "CrUX (Chrome User Experience Report) captures real-world field performance data from actual Chrome users."
+    },
+    {
+      "id": 4,
+      "question": "Which tool is highlighted for running simulated tests from distant locations?",
+      "options": [
+        "WebPageTest",
+        "Socket.io",
+        "Nodemon"
+      ],
+      "correctAnswer": 0,
+      "explanation": "WebPageTest (webpagetest.org) tests websites in simulated environments from locations far from your own."
+    },
+    {
+      "id": 5,
+      "question": "Which tool uses an injected script to measure real-user performance?",
+      "options": [
+        "Lighthouse",
+        "Request Metrics",
+        "DevTools Network tab"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Request Metrics checks real-user performance by injecting a provided script into your application."
+    },
+    {
+      "id": 6,
+      "question": "Which three Chrome DevTools features are listed under Developer Mode?",
+      "options": [
+        "Lighthouse, Network tab, and Performance tab",
+        "CrUX, Sentry, and New Relic",
+        "Google Analytics, Clarity, and WebPageTest"
+      ],
+      "correctAnswer": 0,
+      "explanation": "For Developer mode, the episode lists Lighthouse, the Network tab (to see what loads and when), and the Performance tab."
+    },
+    {
+      "id": 7,
+      "question": "What two testing habits does the author emphasize at the end of the episode?",
+      "options": [
+        "Disable JavaScript and clear cookies every 5 seconds",
+        "Always test in Incognito mode and dock out DevTools to test in full viewport",
+        "Always throttle to 0 Mbps and inspect only the Console tab"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly recommend testing web apps in incognito mode and docking out DevTools so the page renders in full viewport."
+    }
+  ]
+}

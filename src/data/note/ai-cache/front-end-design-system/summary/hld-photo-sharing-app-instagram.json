@@ -1,0 +1,46 @@
+{
+  "intro": "This episode designs a High-Level Architecture for an Instagram-like photo-sharing app—covering functional vs. non-functional requirements, framework-agnostic client-server design, data models, APIs, feed and asset optimizations, image editing, and file uploads.",
+  "sections": [
+    {
+      "heading": "Functional & Non-Functional Requirements",
+      "definition": "Designing Instagram starts by separating user-facing features from cross-cutting platform quality requirements.",
+      "points": [
+        "Functional: Feeds, Create/List Post, Reels & Create Reels, Story & Create Story, Browse/Filter, Messaging, Likes & Comments, Edit Features, and Profile & Followers",
+        "Non-Functional: Security & Privacy, Desktop vs. Mobile support, Authentication, SEO, Optimization, Accessibility, Offline Support, Testing, i18n/l10n (Internationalization & Localization), and Deployment"
+      ]
+    },
+    {
+      "heading": "System & Component Architecture",
+      "definition": "Architecture discussions should focus on client-server interactions, MVC, and data flow rather than folder structure or specific frameworks.",
+      "points": [
+        "Avoid framework or language-specific discussions; focus on MVC, client-server interactions, and data flow",
+        "Core components: Feed List (Comment Section, Add Comments), Feed Creation (Comment, Caption, User Details, Post Body), and Media (Image or Video Component)"
+      ]
+    },
+    {
+      "heading": "Data Models & API Endpoints",
+      "definition": "Normalized entities and paginated endpoints connect the feed UI and post-creation flows to backend services.",
+      "points": [
+        "Data models: Post (`id`, `caption`, `createdAt`, `updatedAt`, `userId`, `mediaIds[]`), Feed List (`postIds[]`, `totalPosts`), User (`id`, `name`, `profilePhotoUrl`), and Media (`id`, `type`: image/video)",
+        "`GET /feedList` accepts `pageNo` and `size` to drive feed response structure and frontend consumption",
+        "`/create-post` handles post creation and media uploading"
+      ]
+    },
+    {
+      "heading": "Asset & Feed Optimization",
+      "definition": "A media-heavy social feed relies on responsive media delivery and progressive rendering techniques to stay fast.",
+      "points": [
+        "Asset optimization: WebP/SVGs, `srcset`, `userAgent`, DPR (Device Pixel Ratio), device connectivity awareness, and image prefetching",
+        "Feed optimization: SSR (above-the-fold strategies), Lazy Loading, Infinite Scroll (Virtualization, Intersection Observer), Code Splitting, Loading Shimmers, Preserving Feed State, Web Workers, and Optimistic Updates"
+      ]
+    },
+    {
+      "heading": "Image Editing & File Upload Implementation",
+      "definition": "Client-side media preparation and resilient upload mechanisms complete the photo-sharing workflow.",
+      "points": [
+        "Image editing: Crop, resizing, and filters implemented using the Canvas API or CSS Filters",
+        "File upload: HTTPS POST supporting `multipart/form-data`, Base64 encoding, multi-selection, and file chunking"
+      ]
+    }
+  ]
+}

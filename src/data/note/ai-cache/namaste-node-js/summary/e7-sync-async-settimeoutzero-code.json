@@ -1,0 +1,32 @@
+{
+  "intro": "Episode 7 demonstrates synchronous vs. asynchronous execution with real Node.js code combining `fs`, `https`, `setTimeout`, and `fs.readFileSync`. You see how V8 runs synchronous code immediately while `libuv` handles async tasks—and why even `setTimeout(..., 0)` never jumps ahead of the main thread.",
+  "sections": [
+    {
+      "heading": "V8 & libuv Working Together in Code",
+      "definition": "In a script mixing `console.log`, arithmetic functions, `https.get`, `setTimeout`, and `fs.readFile`, V8 executes all synchronous code first while `libuv` handles async operations in the background.",
+      "points": [
+        "Synchronous statements (`console.log(\"Kitne aadmi the ??\")` and `kitneAadmiThe(2, 3)`) run immediately on V8's main thread",
+        "`https.get`, `setTimeout(..., 5000)`, and `fs.readFile` are asynchronous, so Node.js offloads them to `libuv` without blocking the main thread",
+        "Callbacks for completed async operations run only after the main thread finishes executing all synchronous code"
+      ]
+    },
+    {
+      "heading": "Blocking Behavior of `fs.readFileSync`",
+      "definition": "Adding `Sync` to a Node.js method (like `fs.readFileSync`) forces the main thread to pause and wait until the I/O operation finishes before moving to the next line.",
+      "points": [
+        "`fs.readFile` is non-blocking and lets subsequent lines run while the file loads",
+        "`fs.readFileSync` blocks the main thread until the entire file is read, changing output order so the file message prints before `kitneAadmiThe(2, 3)`",
+        "As a rule of thumb, `Sync` methods block the main thread and are not recommended in production Node.js code"
+      ]
+    },
+    {
+      "heading": "Why `setTimeout(..., 0)` Still Waits",
+      "definition": "Even with a `0` ms delay, `setTimeout` is delegated to `libuv` and cannot execute until the V8 main thread's call stack is completely clear.",
+      "points": [
+        "`setTimeout(fn, 0)` does not run immediately at the line where it appears",
+        "Because timers belong to `libuv`, the callback is queued and waits until all synchronous code on the main thread finishes",
+        "Key topics to explore further from this episode: `utf-8` encoding and `node:crypto`"
+      ]
+    }
+  ]
+}

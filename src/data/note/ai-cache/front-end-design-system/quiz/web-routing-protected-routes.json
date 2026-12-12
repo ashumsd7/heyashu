@@ -1,0 +1,72 @@
+{
+  "topic": "Web Routing & Protected Routes",
+  "description": "Test your knowledge of URL stability, SEO impact, MPA vs SPA routing, `react-router-dom`, and implementing protected routes.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why should you avoid changing routes after a web app is in production?",
+      "options": [
+        "It forces the app to switch from HTTPS to HTTP",
+        "It disrupts file structure, hurts user and developer experience, and harms SEO and search rankings",
+        "It disables CSS styling across all components"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Changing production URLs affects the entire file structure and negatively impacts users, SEO, and website ranking."
+    },
+    {
+      "id": 2,
+      "question": "If you are forced to change a URL route after launch, what is the recommended best practice?",
+      "options": [
+        "Delete the old route and show nothing",
+        "Redirect from the old route to the new route",
+        "Move all pages into a single `/about` URL"
+      ],
+      "correctAnswer": 1,
+      "explanation": "While not ideal for UX, redirecting from the old URL to the new URL is the best available solution when a route must change."
+    },
+    {
+      "id": 3,
+      "question": "What was the main UX drawback of traditional Multiple-Page Applications (MPAs)?",
+      "options": [
+        "They could only load JSON files",
+        "Switching between pages like `index.html` and `about.html` caused a full page reload",
+        "They required `react-router-dom` to work"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In MPAs, every page navigation triggered a full page reload, whereas SPAs update views across routes without reloading."
+    },
+    {
+      "id": 4,
+      "question": "Which routing library is highlighted as the widely used choice for React?",
+      "options": [
+        "`react-router-dom`",
+        "`redux-toolkit`",
+        "`lerna`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The lesson identifies `react-router-dom` as the widely used routing library in React."
+    },
+    {
+      "id": 5,
+      "question": "Which example from the notes represents a protected route rather than a public route?",
+      "options": [
+        "`/about`",
+        "`/terms`",
+        "`/billing`"
+      ],
+      "correctAnswer": 2,
+      "explanation": "`/about` and `/terms` are public for everyone, whereas `/billing` contains user-specific billing details and should be protected."
+    },
+    {
+      "id": 6,
+      "question": "How are protected routes typically implemented in React/SPA code according to the lesson?",
+      "options": [
+        "By adding an inline SVG to the header",
+        "By creating a wrapper component that restricts access and ensures only logged-in users can visit non-public routes",
+        "By disabling the browser's back button"
+      ],
+      "correctAnswer": 1,
+      "explanation": "You create a wrapper in code around non-public routes to verify that only logged-in users can access them."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "topic": "How the Web Works",
+  "description": "Test your knowledge of the client-server model, domain anatomy, service workers, handshakes, and browser rendering.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In the domain name 'download.microsoft.com', what level is 'download.microsoft.com' classified as in the notes?",
+      "options": [
+        "Third-Level Domain",
+        "Top-Level Domain",
+        "Root Level Domain"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In the domain hierarchy, '.com' is the Top-Level Domain (TLD), 'microsoft.com' is the Second-Level Domain, and 'download.microsoft.com' is an example of a Third-Level Domain."
+    },
+    {
+      "id": 2,
+      "question": "What does the browser check first when you enter a URL before sending the request to the router?",
+      "options": [
+        "It immediately triggers an SSL handshake with the global ISP",
+        "It checks its own cache and any registered service worker",
+        "It builds the CSSOM tree from cached stylesheets"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Before reaching the router, the browser first checks its local cache and lets any registered service worker intercept the request."
+    },
+    {
+      "id": 3,
+      "question": "What role does a Service Worker play in browser requests?",
+      "options": [
+        "It assigns IPv4 and IPv6 addresses to devices",
+        "It replaces DNS servers when resolving domain names",
+        "It intercepts requests to provide faster responses, caching, and offline support"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Service workers intercept browser network requests, enabling faster responses, caching, and offline support."
+    },
+    {
+      "id": 4,
+      "question": "Why do companies like Netflix deploy data at the regional ISP level or across multiple data centers?",
+      "options": [
+        "To minimize cross-region requests and reduce latency for users",
+        "To bypass the need for IP addresses",
+        "To avoid using optical fibers"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Storing data at regional ISP levels or deploying data centers in multiple countries minimizes cross-region requests and ensures faster data access with minimal latency."
+    },
+    {
+      "id": 5,
+      "question": "What happens during the SSL handshake for an HTTPS connection?",
+      "options": [
+        "HTML is converted into the DOM tree",
+        "Certificates are exchanged and an encrypted communication channel is established",
+        "The browser fires the window.load event"
+      ],
+      "correctAnswer": 1,
+      "explanation": "An SSL handshake exchanges certificates to verify security and establishes an encrypted channel between the client and server."
+    },
+    {
+      "id": 6,
+      "question": "How do CSS and JavaScript affect browser parsing and rendering by default?",
+      "options": [
+        "Both CSS and JavaScript run only after window.load fires",
+        "CSS is parser-blocking and JavaScript is render-blocking",
+        "CSS is render-blocking, while JavaScript is parser-blocking"
+      ],
+      "correctAnswer": 2,
+      "explanation": "CSS blocks rendering until parsed, while JavaScript pauses HTML parsing while executing (unless modified with defer or async)."
+    },
+    {
+      "id": 7,
+      "question": "What is the difference between defer and async on script loading?",
+      "options": [
+        "defer waits until the HTML parser finishes; async executes as soon as the script loads",
+        "async waits for DOMContentLoaded; defer blocks CSSOM creation",
+        "defer skips AST compilation; async skips bytecode conversion"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Using 'defer' makes the script wait until HTML parsing completes, whereas 'async' executes the script as soon as it finishes loading."
+    },
+    {
+      "id": 8,
+      "question": "What is the difference between DOMContentLoaded and window.load?",
+      "options": [
+        "DOMContentLoaded fires after images load; window.load fires before HTML parsing",
+        "DOMContentLoaded fires when synchronous content is loaded; window.load fires when all resources including images are loaded",
+        "Both fire at the exact same moment during CSSOM construction"
+      ],
+      "correctAnswer": 1,
+      "explanation": "DOMContentLoaded triggers once synchronous content is loaded, while window.load waits until all resources—including images—are completely loaded."
+    }
+  ]
+}

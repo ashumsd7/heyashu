@@ -1,0 +1,21 @@
+{
+  "intro": "This concise episode introduces the Shimmer Effect (Shimmer UI), explaining how animated content placeholders improve perceived user experience while real data is loading.",
+  "sections": [
+    {
+      "heading": "What Is Shimmer UI?",
+      "definition": "Shimmer UI is a user interface pattern that uses a moving animation over a content-shaped placeholder to signal that a web page or app is loading.",
+      "points": [
+        "Enhances user experience instead of showing a blank screen or abrupt jump while waiting for data",
+        "Displays a placeholder layout similar in shape to the actual content until the real data arrives"
+      ]
+    },
+    {
+      "heading": "Implementation Approach",
+      "definition": "A shimmer component can be built with plain HTML and CSS or any UI library and rendered conditionally based on loading state.",
+      "points": [
+        "No single library is required—you can implement the moving animation yourself in CSS/HTML or with a library",
+        "Render the shimmer placeholder component conditionally whenever `isLoading` is `true`, then swap in real content once loading finishes"
+      ]
+    }
+  ]
+}

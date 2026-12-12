@@ -1,0 +1,41 @@
+{
+  "topic": "Why GraphQL Over REST APIs",
+  "description": "Clear answers on GraphQL benefits, comparisons with REST, schemas, resolvers, and client/server setup.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is GraphQL and why is it named 'Graph Query Language'?",
+      "answer": "GraphQL is a query language and server middle layer where data relationships (like continents having countries, and countries having languages) are modeled as a connected graph. It lets clients request the exact data shape they need."
+    },
+    {
+      "id": 2,
+      "question": "How does GraphQL prevent overfetching and underfetching?",
+      "answer": "Overfetching happens when an endpoint returns extra fields the UI doesn't need; GraphQL returns only the exact fields requested. Underfetching happens when one endpoint lacks related data, forcing extra calls; GraphQL fetches nested relationships in a single query."
+    },
+    {
+      "id": 3,
+      "question": "What are the main differences between REST APIs and GraphQL?",
+      "answer": "REST uses multiple endpoints with fixed server-defined responses and explicit versioning, while GraphQL uses a single endpoint, strongly typed schema (SDL), client-defined response shapes, built-in introspection, and subscriptions for real-time updates."
+    },
+    {
+      "id": 4,
+      "question": "What are the three core building blocks of GraphQL?",
+      "answer": "1) Schema/Types (SDL defining scalar types like Int/String/Boolean/ID and custom types), 2) Queries and Mutations (for reading vs modifying data), and 3) Resolvers (functions containing the logic to fetch or update the data)."
+    },
+    {
+      "id": 5,
+      "question": "What does Apollo Server require to start a GraphQL server?",
+      "answer": "ApolloServer takes two main parameters: typeDefs (your SDL schema defining types and Query/Mutation shapes) and resolvers (the functions implementing each query or mutation)."
+    },
+    {
+      "id": 6,
+      "question": "Can a frontend call GraphQL with plain fetch, or are libraries needed?",
+      "answer": "You can call a GraphQL server directly using a standard HTTP POST fetch request with a JSON payload containing the query, variables, and operationName. However, libraries like Apollo Client or graphql-hooks are recommended to leverage caching and other features."
+    },
+    {
+      "id": 7,
+      "question": "How does GraphQL support real-time updates compared to REST?",
+      "answer": "While REST typically relies on polling or separate WebSocket setups, GraphQL provides built-in subscriptions alongside queries and mutations for real-time capabilities."
+    }
+  ]
+}

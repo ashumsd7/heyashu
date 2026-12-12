@@ -1,0 +1,32 @@
+{
+  "intro": "This episode covers the Low-Level Design of a Nested Comments UI (like Reddit's deep threaded comments), contrasting single-level replies (YouTube) with recursive deep nesting using tree-shaped comment data.",
+  "sections": [
+    {
+      "heading": "What Are Nested Comments?",
+      "definition": "Nested comments allow users to reply to other comments in a hierarchical structure, giving clear context on who is replying to whom in a discussion.",
+      "points": [
+        "Platforms like Reddit and Instagram support nested comment UIs",
+        "YouTube restricts replies to a single level—users can reply to a parent comment, but cannot reply to an already replied comment",
+        "Reddit allows deep multi-level nesting, forming a conversation tree"
+      ]
+    },
+    {
+      "heading": "Recursive Rendering Approach",
+      "definition": "To support arbitrary nesting depth, render a comment component and recursively call the same component for each item in its `replies` array, indenting each nested level.",
+      "points": [
+        "Each comment renders its own author/text and checks its `replies` list",
+        "Calling the same comment component recursively for `replies` handles arbitrarily deep threads automatically",
+        "Slightly indenting each nested level visually indicates hierarchy depth"
+      ]
+    },
+    {
+      "heading": "Tree-Like Data Structure",
+      "definition": "Comments are represented as an array of objects where every comment object contains `id`, `user`, `text`, and a recursive `replies` array of child comment objects.",
+      "points": [
+        "Top-level `commentsData` is an array of comment nodes (`{ id, user, text, replies: [...] }`)",
+        "A leaf comment with no child replies has `replies: []` (an empty array), serving as the recursion base case",
+        "Deeply nested discussions naturally form a tree of thoughts"
+      ]
+    }
+  ]
+}

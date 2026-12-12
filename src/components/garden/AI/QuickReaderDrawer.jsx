@@ -6,7 +6,7 @@ import {
   getAiMarkdownContent,
   parseAiJsonResponse,
 } from "@/utils/aiOpenRouter";
-import { getNamasteAiCache } from "@/data/note/ai-cache";
+import { loadAiCache } from "@/data/note/ai-cache";
 import AiErrorMarquee from "@/components/garden/AI/AiErrorMarquee";
 import AiReaderDrawerLayout from "@/components/garden/AI/AiReaderDrawerLayout";
 import AiAccordionItem from "@/components/garden/AI/AiAccordionItem";
@@ -34,7 +34,7 @@ async function generateSummary(providedText) {
   return parsed;
 }
 
-const QuickReaderDrawer = ({ isOpen, setIsOpen, cacheSlug }) => {
+const QuickReaderDrawer = ({ isOpen, setIsOpen, cacheSlug, cacheCollection }) => {
   const [summary, setSummary] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -54,7 +54,7 @@ const QuickReaderDrawer = ({ isOpen, setIsOpen, cacheSlug }) => {
       }, 1600);
 
       if (cacheSlug) {
-        const cached = getNamasteAiCache("summary", cacheSlug);
+        const cached = await loadAiCache("summary", cacheSlug, cacheCollection);
         if (cached?.sections?.length) {
           setSummary(cached);
           clearInterval(tick);
@@ -80,7 +80,7 @@ const QuickReaderDrawer = ({ isOpen, setIsOpen, cacheSlug }) => {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpen, cacheSlug]);
+  }, [isOpen, cacheSlug, cacheCollection]);
 
   return (
     <AiReaderDrawerLayout

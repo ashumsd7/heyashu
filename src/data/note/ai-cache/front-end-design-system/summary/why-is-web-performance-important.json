@@ -1,0 +1,42 @@
+{
+  "intro": "Web performance is not just an interview topic—it directly shapes user satisfaction, search rankings, and business revenue. This episode outlines the performance roadmap and explains why speed, user device constraints, and hardware awareness matter.",
+  "sections": [
+    {
+      "heading": "Why Web Performance Matters for Users and Business",
+      "definition": "Fast, responsive web applications improve user experience while directly driving core business metrics and lower operational costs.",
+      "points": [
+        "User experience & productivity: avoids blank screens and long waits, especially in high-frequency tools like admin panels",
+        "Customer satisfaction, lower bounce rate, and longer session times",
+        "Revenue, profitability, and lower operational costs (fewer support tickets and complaints)",
+        "Competitive advantage and better Google search ranking"
+      ]
+    },
+    {
+      "heading": "Understanding Users, Devices, and Analytics",
+      "definition": "Effective optimization starts with measuring real user behavior, traffic trends, and device distributions.",
+      "points": [
+        "Tools like Cloudflare Radar show real-time internet and traffic statistics",
+        "Tools like Google Analytics, Plausible, and Microsoft Clarity reveal user behavior and device breakdown",
+        "If most visitors use mobile devices, prioritize mobile-first optimization and responsive design"
+      ]
+    },
+    {
+      "heading": "Network, Server, and Client Hardware Considerations",
+      "definition": "Performance bottlenecks can happen over the network or inside the user's browser hardware.",
+      "points": [
+        "Optimize DNS response time and network latency based on users' internet quality",
+        "Consider both server capacity and the end user's CPU and GPU performance",
+        "Heavy client-side computations can slow down the browser or even crash it"
+      ]
+    },
+    {
+      "heading": "Web Performance Roadmap",
+      "definition": "Mastering front-end performance spans metrics, tooling, asset delivery, rendering patterns, and code quality.",
+      "points": [
+        "Measuring and monitoring: performance metrics, testing tools, and production monitoring",
+        "Delivery & rendering: asset optimization, network optimization, and rendering patterns (CSR, SSR, ISR, Server Components)",
+        "Code & build: React/framework optimization, build-level optimization, and semantic coding practices"
+      ]
+    }
+  ]
+}

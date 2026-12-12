@@ -1,0 +1,61 @@
+{
+  "topic": "LLD: Nested Comments UI",
+  "description": "Test your understanding of nested comments design, YouTube vs Reddit nesting depth, recursive component rendering, and hierarchical `replies` data structures.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does YouTube's comment reply depth differ from Reddit's according to the lesson?",
+      "options": [
+        "YouTube supports infinite nesting, while Reddit allows zero replies",
+        "YouTube restricts replies to one level (only parent comments can receive replies), whereas Reddit allows deep nesting",
+        "Both platforms only allow flat comments with no replies"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The lesson contrasts YouTube (one level of replies—no replying to a reply) with Reddit (deep multi-level nesting)."
+    },
+    {
+      "id": 2,
+      "question": "What programming technique is used to render deeply nested comments cleanly?",
+      "options": [
+        "Recursion—calling the same comment component recursively for its `replies`",
+        "Duplicating separate components `CommentLevel1`, `CommentLevel2`, `CommentLevel3` manually",
+        "Using `HSTS` redirects for each reply"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Rendering a comment and calling the same component recursively on its `replies` handles arbitrary nesting depth."
+    },
+    {
+      "id": 3,
+      "question": "How is hierarchy depth visually indicated in the Nested Comments UI approach?",
+      "options": [
+        "Each nested level is slightly indented",
+        "Each nested level is rendered on a separate HTML page",
+        "Replies are sorted alphabetically without indentation"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Slightly indenting each recursive level visually communicates parent-child hierarchy depth."
+    },
+    {
+      "id": 4,
+      "question": "Which fields appear on each comment object in the `commentsData` structure?",
+      "options": [
+        "`id`, `user`, `text`, and `replies`",
+        "`lat`, `lng`, and `skeleton`",
+        "`scrollY`, `innerHeight`, and `scrollHeight`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Every node in `commentsData` has `id`, `user`, `text`, and a `replies` array containing nested comment objects."
+    },
+    {
+      "id": 5,
+      "question": "What stops recursion for a comment that has no child responses in `commentsData`?",
+      "options": [
+        "`replies: []` (an empty `replies` array)",
+        "`open: null`",
+        "`isLoading: true`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Leaf comments have `replies: []`, so there are no child replies to recurse into."
+    }
+  ]
+}

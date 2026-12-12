@@ -1,0 +1,94 @@
+{
+  "topic": "Build Optimization Techniques",
+  "description": "Test your knowledge of frontend bundlers, code splitting, tree shaking, minification, obfuscation, asset hashing, incremental compilation, and HMR.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which two broad areas does build-time optimization impact according to the notes?",
+      "options": [
+        "Database indexing and DNS routing",
+        "Customer Experience (faster loads) and Developer Experience (faster builds)",
+        "SEO meta tags and server hardware"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Build optimization improves Customer Experience through faster page loads and Developer Experience through faster build times and better tools."
+    },
+    {
+      "id": 2,
+      "question": "What is the primary purpose of Tree Shaking?",
+      "options": [
+        "Recompiling only changed files",
+        "Eliminating unused/dead code from the final bundle",
+        "Adding hashes to asset filenames for caching"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Tree shaking removes unused code (branches) from libraries or modules so only needed code ships in the final bundle."
+    },
+    {
+      "id": 3,
+      "question": "How does Code Splitting improve application performance?",
+      "options": [
+        "It splits one large JS file into smaller chunks so the browser only loads code needed for the visited page",
+        "It removes comments and whitespace without changing file count",
+        "It converts SCSS variables into inline HTML"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Instead of loading the entire app upfront, code splitting lets the browser fetch only the chunk needed for the current page or feature."
+    },
+    {
+      "id": 4,
+      "question": "What is the difference between Minification and Code Obfuscation?",
+      "options": [
+        "Minification removes whitespace/line breaks/comments to reduce size, while obfuscation alters structure and naming to make reverse engineering harder",
+        "Minification encrypts CSS, while obfuscation deletes unused images",
+        "They are identical processes with different names"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Minification shrinks file size by stripping non-essential characters; obfuscation obscures code structure and naming to protect against tampering or copying."
+    },
+    {
+      "id": 5,
+      "question": "Why are source maps typically removed from production builds?",
+      "options": [
+        "To enable Hot Module Replacement in production",
+        "To reduce file size and avoid exposing source code to the public",
+        "To allow CSS pruning to run"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Removing source maps shrinks production output and keeps original source code private."
+    },
+    {
+      "id": 6,
+      "question": "How does Asset Hashing help with browser caching?",
+      "options": [
+        "It forces the browser to ignore cache on every reload",
+        "It adds unique hashes to filenames so browsers cache files safely and re-fetch only when contents change",
+        "It splits third-party vendors from app code"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Unique filename hashes let browsers cache assets aggressively and download new versions only when the hash (file content) changes."
+    },
+    {
+      "id": 7,
+      "question": "What does Hot Module Replacement (HMR) provide during development?",
+      "options": [
+        "Automatic minification of production images",
+        "Immediate updates in the app when code changes without a full page reload",
+        "Parallel compilation of monorepo packages in CI"
+      ],
+      "correctAnswer": 1,
+      "explanation": "HMR reloads only the modified parts of the application so developers see changes instantly without refreshing the entire page."
+    },
+    {
+      "id": 8,
+      "question": "Which tools are mentioned in the lesson for managing monorepos in large-scale projects?",
+      "options": [
+        "Lerna or NX",
+        "Brotli or Gzip",
+        "HSTS or QUIC"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Tools like Lerna or NX help manage dependencies and automate tasks across multiple related projects inside a monorepo."
+    }
+  ]
+}

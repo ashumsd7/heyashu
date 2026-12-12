@@ -1,0 +1,31 @@
+{
+  "topic": "LLD: Image Slider Component",
+  "description": "Q&A covering interview steps, React state and `useEffect` interval cleanup, modulo wrap-around, and Previous/Next boundary handling in the Image Slider component.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the recommended first step when asked to build an Image Slider in a frontend interview?",
+      "answer": "First query and verify the image data properly so you have the array of image URLs ready before starting component development."
+    },
+    {
+      "id": 2,
+      "question": "What state and UI elements make up the Image Slider component?",
+      "answer": "It uses `useState(0)` (`activeImageIndex`) to track the current image in the `data` array, displays a slide counter (`{activeImageIndex + 1} / {data.length}`), renders `<img src={data[activeImageIndex]} />`, and provides `Previous` and `Next` buttons."
+    },
+    {
+      "id": 3,
+      "question": "How does automatic sliding work without exceeding the bounds of the `data` array?",
+      "answer": "Inside `useEffect`, a `setInterval` runs every `3000` ms and updates state with `(prevIndex) => (prevIndex + 1) % data.length`, which cycles back to index `0` after the last image."
+    },
+    {
+      "id": 4,
+      "question": "Why is the cleanup function `return () => clearInterval(interval)` important in `useEffect`?",
+      "answer": "It clears the active `3000` ms interval when the component unmounts, preventing background timers from continuing to run and leaking memory."
+    },
+    {
+      "id": 5,
+      "question": "How do the `Previous` and `Next` buttons handle boundary cases?",
+      "answer": "`Previous` only decrements if `activeImageIndex > 0` (otherwise alerting `'You are at the first image.'`), while `Next` only increments if `activeImageIndex < data.length - 1` (otherwise alerting `'You are at the last image.'`)."
+    }
+  ]
+}

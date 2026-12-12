@@ -1,0 +1,36 @@
+{
+  "topic": "Server-Sent Events (SSE)",
+  "description": "Answers covering SSE architecture, server headers, the EventSource client API, and production limitations.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are Server-Sent Events (SSE), and how do they differ from WebSockets?",
+      "answer": "SSE is a native browser real-time communication mechanism that keeps a single, long-lived HTTP connection open so the server can push updates as an event stream. Unlike WebSockets—which are full-duplex (two-way) over a separate protocol—SSE is unidirectional (server-to-client) over standard HTTP."
+    },
+    {
+      "id": 2,
+      "question": "What HTTP response headers are required on an SSE server endpoint?",
+      "answer": "The server sets Content-Type: text/event-stream, Connection: keep-alive (to keep the connection open), and Cache-Control: no-cache (to prevent caching of live events)."
+    },
+    {
+      "id": 3,
+      "question": "How does the server format and send SSE data in Node/Express?",
+      "answer": "The server writes chunks formatted like 'data: message\\n\\n' using res.write() whenever new data is ready, and cleans up timers on req.on('close') by clearing intervals and calling res.end()."
+    },
+    {
+      "id": 4,
+      "question": "How do you consume an SSE stream on the frontend?",
+      "answer": "You instantiate const eventSource = new EventSource('/sse') using the browser's built-in EventSource API and attach an eventSource.onmessage handler to read event.data and update the DOM."
+    },
+    {
+      "id": 5,
+      "question": "What are common use cases for SSE?",
+      "answer": "Notifications (such as LinkedIn or Twitter/X showing 'New post available' without refreshing) and real-time monitoring dashboards where the server pushes updates automatically."
+    },
+    {
+      "id": 6,
+      "question": "What challenges should you consider before using SSE in production?",
+      "answer": "Key challenges include browser compatibility, the 6–8 connections-per-domain limit, reconnection logic, background tab behavior, resource utilization, sticky connections, proxies/firewalls, testing/load balancing, and efficient broadcasting."
+    }
+  ]
+}

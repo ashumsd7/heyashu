@@ -1,0 +1,31 @@
+{
+  "topic": "LLD: Infinite Scroll",
+  "description": "Q&A covering how infinite scroll works, the browser properties used to detect the bottom of the page, and React event listener setup.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the three core steps of how Infinite Scroll works?",
+      "answer": "First, fetch and render an initial block of data. Second, detect when the user has scrolled to about 80%–100% of the page. Third, call the API to fetch the next batch of data and append it dynamically."
+    },
+    {
+      "id": 2,
+      "question": "Which browser properties are needed to detect when the user reaches the bottom of the screen?",
+      "answer": "You need `window.innerHeight` (viewport height), `window.scrollY` (how much the user has scrolled vertically), and `document.body.scrollHeight` or `document.body.clientHeight` (the total height of the rendered page)."
+    },
+    {
+      "id": 3,
+      "question": "What is the formula to check if the user has reached the bottom of the page?",
+      "answer": "Check if `window.scrollY + window.innerHeight >= pageScrollableArea` (such as `document.body.clientHeight`). When this condition becomes `true`, trigger the API call to append more data."
+    },
+    {
+      "id": 4,
+      "question": "How is the scroll listener managed inside a React component?",
+      "answer": "Attach `window.addEventListener('scroll', handleScroll)` inside `useEffect` with an empty dependency array `[]`, and return a cleanup function calling `window.removeEventListener('scroll', handleScroll)`."
+    },
+    {
+      "id": 5,
+      "question": "What is a common alternative to Infinite Scroll?",
+      "answer": "Pagination is a substitute for infinite scroll when you prefer page-by-page navigation instead of continuously appending content."
+    }
+  ]
+}

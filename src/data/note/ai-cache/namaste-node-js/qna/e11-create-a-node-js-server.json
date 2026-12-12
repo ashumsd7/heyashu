@@ -1,0 +1,36 @@
+{
+  "topic": "E11: Create a Node.js HTTP Server",
+  "description": "Answers explaining server deployment, TCP/IP packets, DNS, ports, sockets vs. WebSockets, and creating a Node.js server with `http`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does 'deploying to a server' mean?",
+      "answer": "It means saving and running your application code on server hardware (with an operating system, processors, RAM, and a dedicated IP address) so it can listen for and serve requests from clients."
+    },
+    {
+      "id": 2,
+      "question": "How do domain names, DNS, IP addresses, and ports work together?",
+      "answer": "When you visit a URL like `heyashu.in`, your browser contacts a DNS server to resolve the domain name to the server's IP address. The port number (e.g., `:3000` or `:7777`) combined with that IP identifies which specific application on the server handles the request."
+    },
+    {
+      "id": 3,
+      "question": "What are packets, streams, and buffers in data transfer?",
+      "answer": "Over TCP/IP, data is transmitted in chunks called **packets** rather than all at once. A **stream** represents a continuous flow/connection, and a **buffer** holds chunks of data in transit."
+    },
+    {
+      "id": 4,
+      "question": "What is the difference between a standard socket and a WebSocket?",
+      "answer": "A standard request opens a socket connection, exchanges data, and closes it. A WebSocket connection stays open for continuous two-way communication, making it more resource-heavy."
+    },
+    {
+      "id": 5,
+      "question": "How do you create and start a basic HTTP server in Node.js?",
+      "answer": "Import the built-in module with `const http = require('http')` (or `require('node:http')`), call `http.createServer((req, res) => { res.end('...'); })`, and call `server.listen(7777)`. You can inspect `req.url` to return different responses per route."
+    },
+    {
+      "id": 6,
+      "question": "Why will we use Express.js instead of raw `http.createServer` for larger apps?",
+      "answer": "Handling routing, middleware, and complex features manually with the built-in `http` module becomes difficult at scale, so frameworks like Express.js make backend development cleaner and faster."
+    }
+  ]
+}

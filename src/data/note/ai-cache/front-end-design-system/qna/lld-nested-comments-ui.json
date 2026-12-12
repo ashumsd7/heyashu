@@ -1,0 +1,31 @@
+{
+  "topic": "LLD: Nested Comments UI",
+  "description": "Q&A covering nested comments architecture, YouTube vs Reddit reply depth, recursive components, indentation, and tree data structures.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are Nested Comments, and why are they useful?",
+      "answer": "Nested comments allow users to reply directly to other comments in a hierarchical tree structure, giving readers clear context about who is participating and which comment they are responding to."
+    },
+    {
+      "id": 2,
+      "question": "How do YouTube and Reddit differ in how they handle comment nesting?",
+      "answer": "YouTube restricts replies to a single level—users can reply to a top-level parent comment, but cannot reply to a replied comment. Reddit allows deep multi-level nesting."
+    },
+    {
+      "id": 3,
+      "question": "What is the React component approach for rendering Reddit-style deep nested comments?",
+      "answer": "Render a comment component and recursively call the same component for each item in its `replies` array, adding slight indentation at each level to indicate hierarchy depth."
+    },
+    {
+      "id": 4,
+      "question": "What does the `commentsData` data structure look like?",
+      "answer": "It is an array of comment objects where each object has `id`, `user`, `text`, and a `replies` array containing nested comment objects of the exact same shape (with `replies: []` when there are no further replies)."
+    },
+    {
+      "id": 5,
+      "question": "Why does recursive rendering work well for tree-like comment data?",
+      "answer": "Because every reply has the same structure as a top-level comment (`id`, `user`, `text`, `replies`), a single recursive component can render any depth without hardcoding separate components per nesting level."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "topic": "LLD: Offset and Cursor Pagination",
+  "description": "Q&A covering Infinite Scroll vs. Pagination, Server-Side vs. Frontend Offset Pagination, offset shifting issues, and Cursor Pagination.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How do you decide between Infinite Scroll and traditional Pagination?",
+      "answer": "Use Infinite Scroll for mobile-friendly, live, or addictive feeds where users don't need a footer or to jump to specific pages (note: you can't jump straight to 'Z' in A–Z data). Use Pagination for structured navigation like admin panels where jumping to a specific page matters."
+    },
+    {
+      "id": 2,
+      "question": "What is the difference between Server-Side and Frontend Offset Pagination?",
+      "answer": "Server-side pagination fetches one page per API request (e.g., `?limit=10&skip=10`), giving a faster initial load at the cost of an API call per page change. Frontend pagination fetches all data in one initial API call and slices locally—requiring no backend logic or extra requests, but causing high initial load time and heavier browser memory usage."
+    },
+    {
+      "id": 3,
+      "question": "Why can Offset Pagination produce duplicate or missing records?",
+      "answer": "If new items are inserted into earlier pages (for example, new users registering on page 1 after you fetched page 2 with 4 users per page), existing records shift positions, so the next offset fetch returns duplicates or skips records."
+    },
+    {
+      "id": 4,
+      "question": "How does Cursor Pagination work?",
+      "answer": "Instead of page numbers, Cursor Pagination passes a cursor (like a timestamp or ID) and a limit—for instance, `Cursor = 7, Limit = 4` fetches 4 records after ID 7—ensuring no duplicates or missing records even as new data arrives."
+    },
+    {
+      "id": 5,
+      "question": "When should you choose Offset Pagination vs. Cursor Pagination?",
+      "answer": "Use Offset Pagination for structured data where page numbers and jumping/sorting matter, and use Cursor Pagination for real-time updates and infinite scroll feeds (like social media) where page tracking isn't needed."
+    }
+  ]
+}

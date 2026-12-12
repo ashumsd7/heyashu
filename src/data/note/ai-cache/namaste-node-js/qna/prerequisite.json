@@ -1,0 +1,36 @@
+{
+  "topic": "Namaste Node.js Prerequisite",
+  "description": "Quick answers about the course recommendation, preview resources, and instructor links listed before Episode 0.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the purpose of the Prerequisite note in the Namaste Node.js series?",
+      "answer": "It introduces the official Namaste Node JS Course on NamasteDev and gathers the trailer, detailed curriculum video, and instructor links in one place before Episode 0 begins."
+    },
+    {
+      "id": 2,
+      "question": "How can a learner preview the course before enrolling?",
+      "answer": "You can watch the official course trailer on YouTube for a sneak peek and review the detailed curriculum video to inspect all topics covered in the course."
+    },
+    {
+      "id": 3,
+      "question": "Where is the recommended Namaste Node.js course hosted?",
+      "answer": "It is hosted on the NamasteDev platform at namastedev.com/learn/namaste-node."
+    },
+    {
+      "id": 4,
+      "question": "Who is the creator of the Namaste Node.js course, and where can you follow him?",
+      "answer": "The course is created by Akshay Saini, and the note links to his @akshaymarch7 profiles on YouTube, LinkedIn, Instagram, Twitter, and Facebook."
+    },
+    {
+      "id": 5,
+      "question": "Who authored these digital notes, and what tags are associated with the prerequisite page?",
+      "answer": "The digital notes are authored by Ashutosh Anand Tiwari, and the prerequisite note is tagged with Prerequisite, nodejs, and javascript."
+    },
+    {
+      "id": 6,
+      "question": "Where can you find additional courses beyond Namaste Node.js?",
+      "answer": "You can visit the main NamasteDev website (namastedev.com) to browse the full catalog of Namaste courses."
+    }
+  ]
+}

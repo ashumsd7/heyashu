@@ -1,0 +1,36 @@
+{
+  "topic": "S2 E2: Plan a Project (HLD & LLD) - Dev Tinder",
+  "description": "Q&A covering Dev Tinder's feature plan, microservices tech stack, MongoDB schema design, and RESTful CRUD APIs.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the 8 core steps planned in the Dev Tinder user flow?",
+      "answer": "1) Create an account, 2) Login, 3) Update profile (preferences and photos), 4) Explore developer profiles, 5) Send connection requests (swipe right), 6) Receive connection requests, 7) See sent requests, and 8) Update profile and logout."
+    },
+    {
+      "id": 2,
+      "question": "What is the planned architecture and technology stack for Dev Tinder?",
+      "answer": "Dev Tinder uses a **Microservices architecture** with **React** on the frontend and **Node.js + MongoDB** on the backend."
+    },
+    {
+      "id": 3,
+      "question": "What are the two main components of Backend Low-Level Design (LLD)?",
+      "answer": "1) **DB Design** (defining collections, fields, and relationships) and 2) **API Design** (defining REST endpoints, HTTP methods, and CRUD operations)."
+    },
+    {
+      "id": 4,
+      "question": "What is stored in Dev Tinder's User Collection and Connection Request Collection?",
+      "answer": "The **User Collection** stores Name, Gender, Address, Phone number, Email ID, password, and profile fields. The **Connection Request Collection** tracks who sent requests to whom, request counts, and statuses such as Accepted, Rejected, Ignored, Blocked, and Pending."
+    },
+    {
+      "id": 5,
+      "question": "What is the difference between `PUT` and `PATCH` in REST APIs?",
+      "answer": "`PUT` replaces an entire resource with a new representation, whereas `PATCH` applies a partial update to an existing resource."
+    },
+    {
+      "id": 6,
+      "question": "Which API endpoints and HTTP methods are planned for Dev Tinder?",
+      "answer": "**Signup**: `POST`, **Login**: `POST`, **Profile**: `GET` (retrieve), `POST` (create), `PATCH` (update), `DELETE` (remove), and **Connection**: `GET`, `DELETE`, `POST`, `UPDATE` for managing connection requests—all following standard CRUD operations."
+    }
+  ]
+}

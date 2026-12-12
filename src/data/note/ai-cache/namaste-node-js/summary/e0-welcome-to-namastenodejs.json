@@ -1,0 +1,35 @@
+{
+  "intro": "Episode 0 introduces Akshay Saini, the creator of Namaste Node.js, and outlines the mindset and study habits required to succeed in the course. Before writing any code, it emphasizes curiosity, note-taking, focus, and community learning.",
+  "sections": [
+    {
+      "heading": "About the Creator (Akshay Saini)",
+      "definition": "Akshay Saini shares his background and the core trait behind his engineering career: staying curious and continuously asking questions.",
+      "points": [
+        "Started building websites early in the 7th or 8th grade",
+        "Worked at Paytm, Uber, Lendingkart, and multiple startups building large-scale projects",
+        "Even launched a startup while still in college",
+        "Credits curiosity and the desire to learn new things as key drivers of career growth"
+      ]
+    },
+    {
+      "heading": "Active Learning & Note-Taking",
+      "definition": "Passive video watching is discouraged; learners are asked to document concepts and practice them hands-on as they go.",
+      "points": [
+        "Take notes digitally or in a notebook while watching the videos",
+        "Note-taker suggestion: tools like Notion, Evernote, or a personal website work well",
+        "Practice every concept on your machine as you watch",
+        "Watch one episode, take a break, explore online, and implement it before moving on"
+      ]
+    },
+    {
+      "heading": "Focus, Discipline & Community",
+      "definition": "Consistent scheduling, distraction-free study sessions, and peer support in the Discord community complete the pre-course checklist.",
+      "points": [
+        "Silence your phone and give full attention during each video",
+        "Plan a realistic course schedule and stick to it",
+        "Join the course Discord community to ask questions and help others",
+        "Make friends and refer each other across careers"
+      ]
+    }
+  ]
+}

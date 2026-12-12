@@ -1,0 +1,36 @@
+{
+  "topic": "Short Polling",
+  "description": "Practical questions and answers about short polling mechanics, code implementation, and when to avoid it.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is short polling in web development?",
+      "answer": "Short polling is a communication technique where the frontend repeatedly calls a backend API at fixed time intervals to check for updated data, without maintaining a persistent connection."
+    },
+    {
+      "id": 2,
+      "question": "How is short polling implemented in client-side JavaScript?",
+      "answer": "You define a function (such as fetchData) that calls fetch() against an endpoint like /getData and updates the DOM, invoke it once immediately, and schedule repeated calls using setInterval(fetchData, 5000)—making sure to clear the interval when done."
+    },
+    {
+      "id": 3,
+      "question": "What are common use cases for short polling?",
+      "answer": "Common use cases include notification checks, live cricket score updates (like Cricinfo), analytics dashboards, general real-time status checks (like delivery tracking), and simple chat apps (though it's not the best approach for chat)."
+    },
+    {
+      "id": 4,
+      "question": "What are the key characteristics of short polling?",
+      "answer": "Its four main characteristics are: 1) short-lived connections, 2) no persistent data held between calls, 3) low per-request resource usage (just a few bytes and milliseconds when payloads are small), and 4) scalability issues at high scale."
+    },
+    {
+      "id": 5,
+      "question": "When should you avoid short polling?",
+      "answer": "Avoid short polling for large-scale applications or when the backend API has limited resources, because constantly firing repeated requests even when nothing changed does not scale well."
+    },
+    {
+      "id": 6,
+      "question": "What does short polling look like in the browser Network tab?",
+      "answer": "You will see repeated requests to the same endpoint firing at the configured interval (e.g., every 5 seconds), each completing in just a few milliseconds (2–7 ms) and transferring only a few bytes."
+    }
+  ]
+}

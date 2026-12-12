@@ -1,0 +1,41 @@
+{
+  "intro": "This episode explains how web pages get rendered using Client-Side Rendering (CSR), Server-Side Rendering (SSR), Static Site Generation (SSG), Hydration, and React Server Components (RSC), with Next.js examples comparing their trade-offs.",
+  "sections": [
+    {
+      "heading": "Client-Side Rendering (CSR) & Hydration",
+      "definition": "In Client-Side Rendering, the browser loads HTML and then fetches CSS, JavaScript, images, and API data on the client before rendering the page, using hydration to make the DOM interactive.",
+      "points": [
+        "CSR components commonly fetch data inside `useEffect` and show a loading state until the API resolves",
+        "Hydration is the process where a framework like React attaches event listeners and application state to existing DOM elements",
+        "A key drawback of CSR is delayed LCP (Largest Contentful Paint), since assets and API data must load before the largest content element paints"
+      ]
+    },
+    {
+      "heading": "Server-Side Rendering (SSR)",
+      "definition": "In Server-Side Rendering, HTML, API calls, JS execution, and CSS are processed on the server per request so ready HTML arrives in the browser faster, though hydration still happens on the client.",
+      "points": [
+        "In Next.js Pages Router examples, `getServerSideProps` fetches data on the server on every request and passes it as props",
+        "Because API calls run on the server, the client network tab shows the page request rather than client-side API fetches",
+        "If `getServerSideProps` relies on slow APIs (e.g., 3 seconds), the initial page load and LCP are still delayed"
+      ]
+    },
+    {
+      "heading": "Static Site Generation (SSG)",
+      "definition": "Static Site Generation pre-generates and stores HTML pages at build time using `getStaticProps`, serving the built file directly without re-running API calls on each request.",
+      "points": [
+        "Best suited for mostly static content like blogs that does not change per user or per request",
+        "Unlike SSR, even if the underlying data endpoint is slow, users receive the pre-built file immediately without waiting for fresh API calls",
+        "Choose SSR when data changes dynamically per request, and SSG when content rarely changes"
+      ]
+    },
+    {
+      "heading": "React Server Components (RSC)",
+      "definition": "React Server Components blend SSR and CSR by letting developers choose component by component what renders on the server versus what renders on the client (marked with `'use client'`).",
+      "points": [
+        "Fetches data directly on the server, keeps sensitive logic secure, and enables server-side caching",
+        "Reduces client-side JavaScript bundle size for faster initial page loads",
+        "Supports streaming for progressive rendering and improves SEO with pre-rendered content"
+      ]
+    }
+  ]
+}

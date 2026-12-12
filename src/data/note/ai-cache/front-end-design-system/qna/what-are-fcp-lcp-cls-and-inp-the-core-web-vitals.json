@@ -1,0 +1,41 @@
+{
+  "topic": "FCP, LCP, CLS & INP: Core Web Vitals",
+  "description": "Answers on Core Web Vitals definitions, thresholds, INP vs FID, CLS examples, and DevTools measurement.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are Core Web Vitals and why are they named 'vitals'?",
+      "answer": "Just like vital organs (brain, heart, liver, lungs) sustain human life, Core Web Vitals are the most critical metrics for evaluating a website's user experience—covering loading (LCP), interactivity (FID/INP), and visual stability (CLS)."
+    },
+    {
+      "id": 2,
+      "question": "What is LCP and what are its performance thresholds?",
+      "answer": "LCP (Largest Contentful Paint) measures how long it takes to load the largest/maximum elements on the page. Within 2.5 seconds is good, 2.5 to 4 seconds needs improvement, and more than 4 seconds indicates bad performance."
+    },
+    {
+      "id": 3,
+      "question": "What is FID and how does it relate to FCP and TBT?",
+      "answer": "FCP (First Contentful Paint) is when the first visual content appears. FID (First Input Delay) measures the delay from when an element loads until it becomes interactive (under 100ms is great, 100–300ms needs improvement, above 300ms is poor). TBT (Total Blocking Time) measures the time between FCP and interactivity."
+    },
+    {
+      "id": 4,
+      "question": "What is INP and why did it become a Core Web Vital in March 2024?",
+      "answer": "INP (Interaction to Next Paint) measures how quickly a website responds to user interactions throughout the session—not just the first click like FID, which missed delays from scripts loaded during scrolling or later interactions. An INP within 500ms is considered okay."
+    },
+    {
+      "id": 5,
+      "question": "What is CLS and what is a typical example of it?",
+      "answer": "CLS (Cumulative Layout Shift) measures unexpected movement of page elements after rendering. For example, if main content loads first and then an ad banner appears at the top (or side) pushing the layout down, that causes a layout shift. CLS can occur both on initial load and while scrolling."
+    },
+    {
+      "id": 6,
+      "question": "What is the difference between browser-centric and user-centric metrics?",
+      "answer": "Browser-centric metrics focus on technical pipeline timings: TTFB, Network Requests, DNS Resolution, Connection Time, DOM Content Loaded Time, and Page Load Event. User-centric metrics reflect what the visitor actually perceives: FCP, LCP, FID, INP, TBT, and CLS."
+    },
+    {
+      "id": 7,
+      "question": "How can you measure Core Web Vitals on a live webpage?",
+      "answer": "You can use external tools like Google PageSpeed Insights, Microsoft Clarity, and Sentry, or inspect locally in Chrome DevTools using the Lighthouse tab or by recording a 5–6 second page reload in the Performance tab."
+    }
+  ]
+}

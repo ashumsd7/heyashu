@@ -1,0 +1,31 @@
+{
+  "topic": "LLD: YouTube Live Chat UI",
+  "description": "Q&A covering React component structure, live chat polling, bounding chat message history with `.slice(-5)`, and auto-scrolling with `useRef`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How is the YouTube Live Chat UI structured in React?",
+      "answer": "`YoutubeChat` renders a responsive flex layout containing a YouTube `<iframe>` (`md:w-2/3 w-full`, `h-[600px]`) alongside a scrollable chat panel (`md:w-1/3 w-full`, `h-[600px]`, `overflow-y-auto`) that maps `comments` to `SingleComment` components."
+    },
+    {
+      "id": 2,
+      "question": "How are incoming live chat messages simulated in this component?",
+      "answer": "A `useEffect` hook runs `setInterval` every `5000` ms to call `fetchData()`, which fetches `https://jsonplaceholder.typicode.com/comments/1` and constructs a `newComment` using `generateRandomName()` and `data.body`."
+    },
+    {
+      "id": 3,
+      "question": "How does `YoutubeChat` prevent memory and DOM bloat during long live streams?",
+      "answer": "Inside `setComments`, if `oldData?.length > 5`, it runs `oldData = oldData.slice(-5)` before returning `[...oldData, newComment]`, capping the visible chat array at 6 messages."
+    },
+    {
+      "id": 4,
+      "question": "How does the chat box keep the newest message in view?",
+      "answer": "A `useRef()` (`myRef`) is attached to the scrollable chat `<div>`, and `fetchData` sets `myRef.current.scrollTop = myRef.current.scrollHeight`."
+    },
+    {
+      "id": 5,
+      "question": "What does the `SingleComment` component render?",
+      "answer": "It displays each comment's circular avatar (`h-10 w-10 rounded-full`), bold sender `name`, and `comment` text."
+    }
+  ]
+}

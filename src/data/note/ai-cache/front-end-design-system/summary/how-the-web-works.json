@@ -1,0 +1,46 @@
+{
+  "intro": "Every web request travels across networks from your browser to a server and back. This episode explains the client-server model, IP addresses, domain hierarchy, ISPs, handshakes, and how the browser turns HTML, CSS, and JavaScript into pixels on your screen.",
+  "sections": [
+    {
+      "heading": "Client-Server Model, IPs, and Domain Names",
+      "definition": "The web follows a client-server architecture where the client requests information and the server provides it, using IP addresses and human-readable domain names to locate machines.",
+      "points": [
+        "IP addresses uniquely identify devices on the internet (IPv4 like 192.168.1.1 and IPv6 like 2001:0db8:85a3...)",
+        "A domain name maps a human-readable address to a unique IP address",
+        "Domain structure includes Root Level Domain (trailing dot), Top-Level Domain (.com, .org, .gov, .edu, .au), Second-Level Domain (microsoft.com), and Third-Level Domain (www.example.com, download.microsoft.com)",
+        "Data centers are physical facilities housing servers and computing hardware interconnected globally via optical fibers"
+      ]
+    },
+    {
+      "heading": "Browser Checks, Service Workers, and ISPs",
+      "definition": "Before a request even reaches a remote server, the browser checks its own cache and service workers, then routes traffic through local, regional, and global Internet Service Providers (ISPs).",
+      "points": [
+        "Browser first checks its local cache for the requested resource",
+        "If registered, a service worker intercepts the request to provide faster responses, caching, and offline support",
+        "Requests then travel via the router (which may also cache resources) to ISPs like Jio, VI, or Airtel",
+        "Traffic passes through local, regional, and global ISP layers, though companies like Netflix store data at regional ISP levels or deploy global data centers to cut latency"
+      ]
+    },
+    {
+      "heading": "DNS Lookup, TCP, SSL, and HTTP Request",
+      "definition": "To reach the server securely from the ISP, the browser resolves the domain via DNS, establishes a TCP connection, sets up encryption via SSL, and sends an HTTP GET request.",
+      "points": [
+        "DNS lookup resolves the domain name to the server's IP address",
+        "TCP handshake checks server availability using SYN (Synchronize) and ACK (Acknowledge) messages",
+        "For HTTPS, an SSL (Secure Sockets Layer) handshake exchanges certificates and establishes an encrypted channel",
+        "After handshakes complete, the browser sends an HTTP GET request and receives HTML, CSS, JS, and media assets"
+      ]
+    },
+    {
+      "heading": "Browser Parsing, Render Tree, and Page Events",
+      "definition": "Once HTML, CSS, and JavaScript arrive, the browser builds the DOM and CSSOM trees, executes scripts, and merges them into a Render Tree for layout and painting.",
+      "points": [
+        "HTML builds the DOM (Document Object Model); CSS builds the CSSOM (CSS Object Model)",
+        "CSS is render-blocking (page waits to render until CSS is parsed); JS is parser-blocking unless using defer (waits for HTML parser) or async (runs as soon as loaded)",
+        "JS execution involves loading, AST internalization, compilation, bytecode conversion, and execution",
+        "Layouting merges DOM and CSSOM into the Render Tree before painting pixels on screen",
+        "DOMContentLoaded fires when synchronous content is loaded; window.load fires when all resources including images are loaded"
+      ]
+    }
+  ]
+}

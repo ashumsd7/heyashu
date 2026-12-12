@@ -1,0 +1,83 @@
+{
+  "topic": "E8: Deep Dive into V8 JS Engine",
+  "description": "Test your knowledge of lexing/tokenizing, Ignition, Turbofan, JIT compilation, and V8's garbage collection mechanisms.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What happens during the Tokenizing/Lexing step in V8?",
+      "options": [
+        "Your code is broken down into smaller tokens",
+        "Unused objects are deleted from the heap",
+        "Files are read asynchronously from disk"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Tokenizing/Lexing is the step where V8 breaks JavaScript source code down into smaller tokens (which can be visualized with AST Explorer)."
+    },
+    {
+      "id": 2,
+      "question": "How is JavaScript executed in V8 regarding interpretation vs. compilation?",
+      "options": [
+        "It uses only an interpreter and never compiles anything",
+        "It uses both an interpreter and a compiler with JIT (Just-In-Time) compilation",
+        "It compiles only to C++ source files manually"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 8 states that JavaScript is both an interpreted and compiled language, using Ignition, Turbofan, and JIT optimizations."
+    },
+    {
+      "id": 3,
+      "question": "What is the name of V8's optimizing compiler mentioned in Episode 8?",
+      "options": [
+        "Turbofan",
+        "Libuv",
+        "Mongoose"
+      ],
+      "correctAnswer": 0,
+      "explanation": "V8 uses the **Turbofan** compiler to optimize code—especially hot code executed multiple times—so it runs faster."
+    },
+    {
+      "id": 4,
+      "question": "What is V8's interpreter (listed in the episode's key terms alongside bytecode)?",
+      "options": [
+        "Ignition",
+        "Orinoco",
+        "Epoll"
+      ],
+      "correctAnswer": 0,
+      "explanation": "V8 pairs the **Ignition** interpreter (which generates bytecode) with the **Turbofan** optimizing compiler."
+    },
+    {
+      "id": 5,
+      "question": "Which of the following is a garbage collection algorithm highlighted in Episode 8?",
+      "options": [
+        "Min-Heap Scheduling",
+        "Mark-and-Sweep Algorithm",
+        "Round-Robin Polling"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 8 highlights the **Mark-and-Sweep** algorithm along with V8 garbage collectors like Orinoco, Oilpan, MCompact, and Scavenger."
+    },
+    {
+      "id": 6,
+      "question": "When does V8's Garbage Collection happen according to Episode 8?",
+      "options": [
+        "Only after the Node.js process exits",
+        "In parallel to free up memory",
+        "Only when `npm install` runs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 8 notes that Garbage Collection happens in parallel to free up memory while V8 runs code."
+    },
+    {
+      "id": 7,
+      "question": "Which older V8 compiler is linked in Episode 8 for historical reference?",
+      "options": [
+        "Crankshaft",
+        "Babel",
+        "Webpack"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The episode links to documentation on the **V8 Crankshaft Compiler** alongside Ignition and Turbofan."
+    }
+  ]
+}

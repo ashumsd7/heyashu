@@ -1,0 +1,32 @@
+{
+  "intro": "This episode introduces High-Level Design (HLD) for frontend applications—explaining its role in the SDLC as an architectural blueprint, its seven core planning areas, and key tips for cracking frontend system design interviews.",
+  "sections": [
+    {
+      "heading": "What Is Frontend High-Level Design (HLD)?",
+      "definition": "Frontend HLD is an overview of an application's architecture and structure that focuses on the big picture without detailing the low-level implementation of individual components.",
+      "points": [
+        "Occurs in the Software Development Life Cycle (SDLC) to plan and document overall system structure",
+        "Bridges the gap between requirement specifications and actual implementation by providing a roadmap of how components interact",
+        "Accounts for users, stakeholders, deployment, and third-party services to ensure smooth development and delivery"
+      ]
+    },
+    {
+      "heading": "Seven Key Aspects of HLD",
+      "definition": "A thorough frontend HLD covers seven foundational areas spanning requirements, architecture, contracts, and quality attributes.",
+      "points": [
+        "1. Requirement Analysis & 2. System Architecture (server, client, components, database, etc.)",
+        "3. Component/Module Design, 4. Data Design / Interfaces / API Schema, and 5. Technology Selection",
+        "6. Functional Requirements (interaction flow) and 7. Non-Functional Requirements (performance, responsiveness, accessibility, SEO, offline support, caching, etc.)"
+      ]
+    },
+    {
+      "heading": "Interview Best Practices",
+      "definition": "Frontend system design interviews test structured communication and architectural judgment rather than just sketching diagrams.",
+      "points": [
+        "Ask questions and never assume—always seek clarifications on scope and constraints",
+        "Drive the interview based on the interviewer's intent",
+        "Remember that system design is more than just drawing boxes, and clearly separate functional from non-functional requirements"
+      ]
+    }
+  ]
+}

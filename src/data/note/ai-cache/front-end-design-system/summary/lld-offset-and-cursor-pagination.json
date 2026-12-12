@@ -1,0 +1,39 @@
+{
+  "intro": "This episode covers why large datasets require pagination or infinite scroll, compares Infinite Scroll against structured Pagination, and breaks down Server-Side vs. Frontend Offset Pagination and Cursor Pagination.",
+  "sections": [
+    {
+      "heading": "Pagination vs. Infinite Scroll",
+      "definition": "Loading an entire large backend dataset at once is impractical, so apps choose between structured Pagination and continuous Infinite Scroll depending on navigation needs.",
+      "points": [
+        "Infinite Scroll has no footer, hides when data ends, cannot jump directly to a specific section (like 'Z' in A–Z data), is mobile-friendly, and suits live or addictive feeds",
+        "Pagination lets users jump to a specific page, making it better for structured navigation and admin panels"
+      ]
+    },
+    {
+      "heading": "Offset Pagination (Server-Side vs. Frontend)",
+      "definition": "Offset pagination splits data into fixed-size pages using page/limit/skip parameters, implemented either on the server per request or on the frontend after one full fetch.",
+      "points": [
+        "Server-side pagination fetches page-by-page (e.g., `?page=2&count=20` skips 40 records and fetches 41–60; `dummyjson.com/products?limit=10&skip=10&select=title,price` skips 10 and returns 10)",
+        "Server-side offers faster initial load than frontend pagination, though every page change triggers an API call",
+        "Frontend pagination calls the API once and stores all data locally—fast switching with zero extra API calls and no backend logic, at the cost of high initial load time and browser memory pressure"
+      ]
+    },
+    {
+      "heading": "The Offset Pagination Problem",
+      "definition": "When new items are inserted while a user pages through offset results, record positions shift and cause duplicate or skipped entries.",
+      "points": [
+        "Example: With 12 users and 4 users per page, fetching page 2 and then having new users register on page 1 shifts the list",
+        "Because subsequent requests still skip a fixed offset, users end up seeing duplicate records or missing items"
+      ]
+    },
+    {
+      "heading": "Cursor Pagination",
+      "definition": "Introduced by Google to solve offset shifting, cursor pagination uses a pointer (such as a timestamp or record ID) and a limit instead of page numbers.",
+      "points": [
+        "Example: `Cursor = 7, Limit = 4` fetches 4 records after ID 7; `Cursor = 9, Limit = 6` fetches 6 records after ID 9",
+        "Eliminates duplicate or missing records and is faster and better suited for real-time updates",
+        "Does not track page numbers, making it ideal for infinite scroll and social media feeds where arbitrary page jumping or sorting isn't needed"
+      ]
+    }
+  ]
+}

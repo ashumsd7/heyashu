@@ -19,7 +19,7 @@ import {
   getAiMarkdownContent,
   parseAiJsonResponse,
 } from "@/utils/aiOpenRouter";
-import { getNamasteAiCache } from "@/data/note/ai-cache";
+import { loadAiCache } from "@/data/note/ai-cache";
 import AiErrorMarquee from "@/components/garden/AI/AiErrorMarquee";
 import AiReaderDrawerLayout from "@/components/garden/AI/AiReaderDrawerLayout";
 import {
@@ -58,7 +58,7 @@ async function generateQuestions(providedText) {
   return parsed;
 }
 
-const AIQuestionDrawer = ({ isOpen, setIsOpen, cacheSlug }) => {
+const AIQuestionDrawer = ({ isOpen, setIsOpen, cacheSlug, cacheCollection }) => {
   const [currentAnswers, setCurrentAnswers] = useState({});
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -91,7 +91,7 @@ const AIQuestionDrawer = ({ isOpen, setIsOpen, cacheSlug }) => {
       }, 1600);
 
       if (cacheSlug) {
-        const cached = getNamasteAiCache("quiz", cacheSlug);
+        const cached = await loadAiCache("quiz", cacheSlug, cacheCollection);
         if (cached?.questions?.length) {
           setQuestions(cached);
           clearInterval(tick);
@@ -124,7 +124,7 @@ const AIQuestionDrawer = ({ isOpen, setIsOpen, cacheSlug }) => {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpen, cacheSlug]);
+  }, [isOpen, cacheSlug, cacheCollection]);
 
   const handleOptionSelect = (questionId, optionIndex) => {
     if (currentAnswers[questionId] !== undefined) return;

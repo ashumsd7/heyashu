@@ -1,0 +1,31 @@
+{
+  "topic": "HLD: High-Level Design Overview",
+  "description": "Q&A covering the definition of frontend High-Level Design, its SDLC role, seven key design aspects, and interview guidelines.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is High-Level Design (HLD) in frontend engineering?",
+      "answer": "HLD is an architectural overview and blueprint of a frontend application that defines how the system and its components interact—covering the big picture without going into low-level implementation details of every component."
+    },
+    {
+      "id": 2,
+      "question": "What role does HLD play in the Software Development Life Cycle (SDLC)?",
+      "answer": "HLD bridges requirement specifications and actual implementation. From requirement gathering and understanding users to architecture, development, deployment, stakeholders, and third-party services, it maps out the system to prevent issues during delivery."
+    },
+    {
+      "id": 3,
+      "question": "What are the seven key aspects of HLD listed in the episode?",
+      "answer": "1. Requirement Analysis, 2. System Architecture (server, client, components, database), 3. Component/Module Design, 4. Data Design / Interfaces / API Schema, 5. Technology Selection, 6. Functional Requirements (interaction flow), and 7. Non-Functional Requirements."
+    },
+    {
+      "id": 4,
+      "question": "What is the difference between Functional and Non-Functional Requirements in HLD?",
+      "answer": "Functional Requirements define the interaction flow and what the application does, while Non-Functional Requirements cover quality attributes like performance, responsiveness, accessibility, SEO, offline support, and caching."
+    },
+    {
+      "id": 5,
+      "question": "What five habits should you remember in a frontend system design interview?",
+      "answer": "Ask questions, never assume (always clarify), drive the interview based on the interviewer's intent, remember system design is more than drawing boxes, and understand functional vs. non-functional requirements."
+    }
+  ]
+}

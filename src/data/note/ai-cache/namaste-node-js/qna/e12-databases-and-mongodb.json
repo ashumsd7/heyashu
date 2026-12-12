@@ -1,0 +1,36 @@
+{
+  "topic": "E12: Databases and MongoDB",
+  "description": "Answers covering database categories, RDBMS history (Codd, MySQL, PostgreSQL), NoSQL types, and MongoDB's document model.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a database and what does a DBMS do?",
+      "answer": "A database is an organized collection of data, and a DBMS (Database Management System) is the software that manages storage and allows creating, reading, editing, and deleting that data."
+    },
+    {
+      "id": 2,
+      "question": "What are some major types of databases listed in Episode 12?",
+      "answer": "Relational (MySQL, PostgreSQL), NoSQL (MongoDB), In-Memory (Redis), Distributed (CockroachDB), Time-Series (InfluxDB), Object-Oriented (db40), Graph (Neo4J), Hierarchical (IBM IMS), Network (IDMS), Cloud (Amazon RDS), and Multi-Model databases."
+    },
+    {
+      "id": 3,
+      "question": "What is the history behind MySQL and PostgreSQL?",
+      "answer": "MySQL was created by Michael Widenius (named after his daughter My; later acquired by Sun Microsystems and Oracle). PostgreSQL grew out of Michael Stonebraker's Ingres project at UC and his 1985 Post Ingres project focused on SQL."
+    },
+    {
+      "id": 4,
+      "question": "What are the five types of NoSQL databases mentioned, and where does MongoDB fit?",
+      "answer": "The five types are Document DB, Key-Value DB, Graph DB, Wide-Column DB, and Multi-Model DB. MongoDB is a **Document DB**."
+    },
+    {
+      "id": 5,
+      "question": "Who created MongoDB and why did it pair so well with Node.js?",
+      "answer": "MongoDB was created in 2009 by 10gen (later MongoDB Inc.), around the same time as Node.js. Because MongoDB stores JSON-like documents and is built in C++ with some JS, it felt natural for JavaScript/Node.js developers and boosted productivity."
+    },
+    {
+      "id": 6,
+      "question": "How does data organization differ between RDBMS and MongoDB?",
+      "answer": "RDBMS stores data in tables with rows and columns linked by foreign keys (e.g., `student_id` linking `student` and `hobbies` tables) and uses normalization/joins. MongoDB groups JSON-like **documents** (with **fields**) inside **collections** without needing joins or normalization."
+    }
+  ]
+}

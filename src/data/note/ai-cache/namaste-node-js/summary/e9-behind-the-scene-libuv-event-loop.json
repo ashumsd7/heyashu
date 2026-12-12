@@ -1,0 +1,42 @@
+{
+  "intro": "Episode 9 opens up `libuv` to reveal how the Event Loop coordinates callbacks between `libuv`'s queues and V8's Call Stack. You learn the four outer Event Loop phases, the two inner microtask queues (`process.nextTick` and Promises), and why Node.js waits at the Poll phase.",
+  "sections": [
+    {
+      "heading": "Callback Queue & the Event Loop",
+      "definition": "Completed async callbacks wait in `libuv` queues until the Event Loop sees V8's Call Stack is empty and pushes them in order.",
+      "points": [
+        "V8 cannot talk to the OS for files, DNS, network sockets, or timers—`libuv` handles them and places finished callbacks in queues",
+        "The Event Loop continuously monitors both V8's Call Stack and `libuv`'s queues",
+        "Callbacks only enter V8's Call Stack when the main thread's Call Stack is completely empty"
+      ]
+    },
+    {
+      "heading": "Outer Cycle Phases of the Event Loop",
+      "definition": "The Event Loop cycles through four main outer phases in order, each responsible for specific callback types.",
+      "points": [
+        "1. Timer Phase: executes callbacks for expired `setTimeout` and `setInterval` timers",
+        "2. Poll Phase: handles I/O callbacks such as file system reads/writes, network calls, and crypto operations",
+        "3. Check Phase: executes `setImmediate` callbacks immediately after the Poll phase",
+        "4. Close Phase: handles cleanup tasks such as socket closures"
+      ]
+    },
+    {
+      "heading": "Inner Cycle: `process.nextTick()` & Promises",
+      "definition": "Before entering every outer phase, the Event Loop checks two separate high-priority queues: `process.nextTick()` first, then Promise callbacks.",
+      "points": [
+        "Before Timer, Poll, Check, and Close phases, the Event Loop drains `process.nextTick()` and Promise callbacks",
+        "`process.nextTick()` and Promises sit in separate queues distinct from the regular callback queue",
+        "Nested `process.nextTick()` calls inside a `nextTick` callback keep running until the entire `nextTick` queue is empty before moving to the next phase"
+      ]
+    },
+    {
+      "heading": "Waiting at Poll & Resuming at Check",
+      "definition": "Unlike browsers, Node.js's Event Loop pauses at the Poll phase when idle with pending I/O, and resumes from the Check phase once I/O completes.",
+      "points": [
+        "When the Call Stack, `nextTick`, and other queues are empty while a file read is pending, the Event Loop waits at the Poll phase instead of spinning continuously",
+        "Once the file read finishes, the Event Loop continues forward to the **Check Phase** rather than restarting at the Timer Phase",
+        "Because Check comes right after Poll, `setImmediate` runs before `setTimeout(..., 0)` when both are scheduled while waiting at Poll"
+      ]
+    }
+  ]
+}

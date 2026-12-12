@@ -1,0 +1,25 @@
+{
+  "intro": "This concise overview introduces the layers of frontend caching and the four primary browser database/storage options used to store and cache data efficiently on the client.",
+  "sections": [
+    {
+      "heading": "Frontend Caching Levels",
+      "definition": "Once data reaches the frontend, caching can be applied across four distinct layers to optimize performance.",
+      "points": [
+        "1. HTTP Cache",
+        "2. Service Worker",
+        "3. API Caching",
+        "4. Application-Level Caching (such as State Management with Redux)"
+      ]
+    },
+    {
+      "heading": "Browser Databases for Caching",
+      "definition": "Browsers provide four built-in client storage mechanisms that can also serve as caching layers depending on data needs.",
+      "points": [
+        "1. Local Storage",
+        "2. Session Storage",
+        "3. Cookies",
+        "4. IndexedDB"
+      ]
+    }
+  ]
+}

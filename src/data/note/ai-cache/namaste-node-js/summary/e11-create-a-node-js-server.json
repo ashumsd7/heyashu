@@ -1,0 +1,33 @@
+{
+  "intro": "Episode 11 bridges networking fundamentals with hands-on Node.js code by teaching you what a server is, how TCP/IP, DNS, IP addresses, ports, and sockets work, and how to build a working HTTP server using Node's built-in `http` module.",
+  "sections": [
+    {
+      "heading": "Servers, IP Addresses & Protocols",
+      "definition": "Deploying an app means running your code on dedicated server hardware (like AWS) with reliable RAM, CPU, 24/7 uptime, and a dedicated IP address.",
+      "points": [
+        "Your personal laptop has limited RAM/memory and isn't 24/7, making cloud servers (e.g., AWS, Firebase regions like Singapore) practical for production",
+        "Communication uses protocols (rules): **TCP/IP** transfers data in chunks called **packets** alongside concepts of **streams** (continuous connection) and **buffers** (data chunks)",
+        "Different request types use different protocols such as **HTTP** (web requests), **FTP**, and **SMTP**"
+      ]
+    },
+    {
+      "heading": "DNS, Ports & Sockets vs. WebSockets",
+      "definition": "DNS maps human-readable domain names to server IP addresses, while port numbers route incoming socket connections to the exact application listening on that server.",
+      "points": [
+        "Browsers ask a **DNS server** to map domains like `heyashu.in` or `google.com` to IP addresses like `142.250.217.78`",
+        "A **port** (e.g., `:3000` or `:7777`) identifies which specific server application on a machine should handle the incoming request",
+        "Standard sockets open, exchange data, and close; **WebSockets** remain open for two-way communication and are more resource-heavy"
+      ]
+    },
+    {
+      "heading": "Building an HTTP Server in Node.js",
+      "definition": "Node.js provides the built-in `http` (`node:http`) module with `createServer()` to handle incoming requests (`req`) and send responses (`res`) on a chosen port.",
+      "points": [
+        "Import with `const http = require('http')` (or `require('node:http')`)",
+        "Create the server with `http.createServer((req, res) => { ... })`, check routes like `if (req.url === '/seed-a-plant')`, and send output with `res.end(...)`",
+        "Start listening on a port such as `server.listen(7777)` and visit `localhost:7777` in the browser",
+        "Because managing large apps with raw `http` gets complex, **Express.js** is introduced next as a Node.js web framework"
+      ]
+    }
+  ]
+}

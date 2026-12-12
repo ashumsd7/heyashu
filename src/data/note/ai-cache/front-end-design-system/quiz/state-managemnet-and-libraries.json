@@ -1,0 +1,72 @@
+{
+  "topic": "State Management and Libraries",
+  "description": "Test your knowledge of UI vs Data layers, local state, props drilling, state lifting, reactive centralized stores, and React Context API.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In a web application, how do the UI Layer and Data Layer relate?",
+      "options": [
+        "The UI Layer controls and mutates the server database directly",
+        "The UI Layer displays visual elements and is controlled by the Data Layer",
+        "They are completely independent and never interact"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Data Layer serves as the data source and controls everything rendered in the UI Layer."
+    },
+    {
+      "id": 2,
+      "question": "What is Props Drilling in React?",
+      "options": [
+        "Moving state from a child component up to a parent component",
+        "Passing data down from a parent component to child and nested child components following unidirectional data flow",
+        "Installing a third-party state library via npm"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Props drilling is passing data down the component tree from parent to child to child, following React's unidirectional data flow."
+    },
+    {
+      "id": 3,
+      "question": "Why is State Lifting used in React?",
+      "options": [
+        "Because child components cannot communicate directly with each other, so moving state to their parent lets siblings share and update it",
+        "To eliminate the parent component completely",
+        "To prevent components from re-rendering when data changes"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Since sibling child components can't communicate directly, lifting state to a shared parent lets both children read and modify the same state."
+    },
+    {
+      "id": 4,
+      "question": "What does 'reactive' mean in the context of state management libraries?",
+      "options": [
+        "The developer must manually refresh the browser tab",
+        "When data in the store changes, components automatically re-render to reflect the updated state",
+        "State can only be stored on the server"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Reactive state means UI components automatically re-render whenever the underlying state data changes."
+    },
+    {
+      "id": 5,
+      "question": "When are third-party state management libraries actually recommended according to the lesson?",
+      "options": [
+        "For every single project, even a one-page static card",
+        "For medium and large-scale projects with complex multi-page hierarchies",
+        "Only when building traditional MPAs without React"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes emphasize that state management libraries are for medium and large-scale projects; small projects can use local state, props drilling, or Context API."
+    },
+    {
+      "id": 6,
+      "question": "What built-in React feature lets you share data across components without installing a third-party library?",
+      "options": [
+        "Context API",
+        "HSTS Preload",
+        "Tree Shaking"
+      ],
+      "correctAnswer": 0,
+      "explanation": "React's built-in Context API lets you provide data at the root or page level so nested components can access it without third-party libraries."
+    }
+  ]
+}

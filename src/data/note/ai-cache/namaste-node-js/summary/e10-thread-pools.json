@@ -1,0 +1,36 @@
+{
+  "intro": "Episode 10 completes the Season 1 deep dive into `libuv` by covering the remaining Event Loop phases, the `UV_THREADPOOL_SIZE` thread pool for heavy tasks like `fs`, DNS, and `crypto`, and how Node.js scales network I/O without threads using `epoll` and `kqueue`.",
+  "sections": [
+    {
+      "heading": "Additional Event Loop Phases & Ticks",
+      "definition": "Beyond Timer, Poll, Check, and Close, `libuv`'s Event Loop includes Pending Callbacks and internal Idle/Prepare phases, with one full cycle called a tick.",
+      "points": [
+        "**Pending Callback Phase**: executes I/O callbacks that were deferred to the next iteration (for example due to errors, recursive calls, or heavy load)",
+        "**Idle / Prepare Phases**: internal Event Loop checks executed right before the crucial Poll Phase",
+        "One complete cycle of the Event Loop is called a **tick**",
+        "Before entering the Poll Phase, the Event Loop calculates how long to wait there; timers use a **min-heap** data structure"
+      ]
+    },
+    {
+      "heading": "The libuv Thread Pool (`UV_THREADPOOL_SIZE`)",
+      "definition": "For blocking C++ tasks such as file system calls, DNS lookups, and cryptography, `libuv` uses a pool of worker threads—defaulting to 4 threads.",
+      "points": [
+        "By default, `libuv` has **4 threads** in its UV thread pool (separate from V8's single main thread)",
+        "If 5 `crypto.pbkdf2` calls run together, 4 execute in parallel across the 4 threads while the 5th waits until a thread becomes free",
+        "Completion order among pooled tasks is not guaranteed because tasks finish whenever their thread completes",
+        "You can customize the pool size via `process.env.UV_THREADPOOL_SIZE = 2` at the top of your file",
+        "Because Node.js runs JS on one main thread while offloading heavy tasks to `libuv` threads, calling Node.js purely single-threaded is oversimplified"
+      ]
+    },
+    {
+      "heading": "Networking Scalability: Sockets, `epoll` & `kqueue`",
+      "definition": "Incoming API/network requests do NOT use the `libuv` thread pool; instead, Node.js uses OS-level scalable I/O event notification.",
+      "points": [
+        "Network/API connections use **sockets**, not a thread-per-connection model",
+        "Node.js relies on **epoll** (Linux) and **kqueue** (macOS) to monitor many socket file descriptors efficiently",
+        "When data arrives on a socket, `epoll`/`kqueue` notifies `libuv`, which triggers the callback for V8 to execute",
+        "Best practices: never block V8's main thread with sync methods, complex regex, or heavy JSON operations"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "topic": "E10: LibUV Thread Pool & Networking",
+  "description": "In-depth answers on `UV_THREADPOOL_SIZE`, Event Loop ticks and phases, `epoll`/`kqueue`, and main-thread best practices.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Is Node.js strictly single-threaded?",
+      "answer": "Not completely. While Node.js executes your JavaScript on V8's single main thread, `libuv` maintains a multi-threaded pool (4 threads by default) for heavy tasks like file I/O, DNS lookups, and cryptography—so calling Node.js purely single-threaded overlooks `libuv`'s thread pool."
+    },
+    {
+      "id": 2,
+      "question": "What happens when 5 `crypto.pbkdf2` operations are triggered at once?",
+      "answer": "The default UV thread pool has 4 threads, so the first 4 `crypto.pbkdf2` calls run in parallel on the 4 threads while the 5th waits until a thread becomes free. Output order is not guaranteed because threads finish depending on task complexity."
+    },
+    {
+      "id": 3,
+      "question": "How do you modify the `libuv` thread pool size?",
+      "answer": "Set `process.env.UV_THREADPOOL_SIZE = 2` (or your desired number) at the very top of your file before operations use the thread pool."
+    },
+    {
+      "id": 4,
+      "question": "How does Node.js handle thousands of incoming API requests without creating a thread per connection?",
+      "answer": "Incoming API requests use **sockets** rather than the UV thread pool. Node.js uses OS-level scalable I/O event notification—**epoll** on Linux and **kqueue** on macOS—to monitor many socket file descriptors and notify `libuv` whenever data is ready to read or write."
+    },
+    {
+      "id": 5,
+      "question": "What are the Pending Callback and Idle/Prepare phases, and what is a tick?",
+      "answer": "The **Pending Callback** phase executes I/O callbacks deferred to the next Event Loop iteration (e.g., due to errors or backlog). **Idle/Prepare** are internal checks performed right before the Poll phase. One complete cycle of the Event Loop is called a **tick**."
+    },
+    {
+      "id": 6,
+      "question": "What main-thread pitfalls does Episode 10 warn developers to avoid?",
+      "answer": "Never block V8's main thread: avoid synchronous (`Sync`) methods, heavy/complex regex calculations, and large JSON operations on the main thread."
+    }
+  ]
+}

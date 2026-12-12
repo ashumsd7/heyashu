@@ -1,0 +1,36 @@
+{
+  "topic": "WebSockets & Socket.io",
+  "description": "Answers on full-duplex connections, the 101 upgrade handshake, Socket.io broadcasting, and WebSocket challenges.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How is a WebSocket connection established and how long does it stay open?",
+      "answer": "It begins with an HTTP handshake, which is upgraded to WebSocket using the 101 Switching Protocols response. Once upgraded, it maintains a single long-lived TCP connection that remains open until either the client or the server explicitly closes it."
+    },
+    {
+      "id": 2,
+      "question": "What does full-duplex mean, and how does WebSocket differ from polling?",
+      "answer": "Full-duplex means both client and server can transmit data simultaneously in both directions. Unlike short or long polling—which repeatedly rely on HTTP request-response cycles—WebSocket uses a persistent TCP connection for continuous two-way data flow."
+    },
+    {
+      "id": 3,
+      "question": "How does Socket.io implement a live chat room in the episode's example?",
+      "answer": "On the server, io.on('connection', socket) listens for 'chat-message' events with socket.on() and broadcasts them to everyone with io.emit('chat-message', message), while handling leaves via socket.on('disconnect'). On the client, socket.emit() sends messages and socket.on('chat-message') appends them to the DOM."
+    },
+    {
+      "id": 4,
+      "question": "Can WebSockets send messages privately instead of broadcasting to everyone?",
+      "answer": "Yes. Beyond broadcasting to all users, WebSockets and libraries like Socket.io support rooms, group connections, and targeted one-to-one connections."
+    },
+    {
+      "id": 5,
+      "question": "What are the main real-world use cases for WebSockets?",
+      "answer": "Chat applications, real-time analytics dashboards, financial trading platforms, online multiplayer gaming, and collaborative editing tools."
+    },
+    {
+      "id": 6,
+      "question": "What challenges arise when using WebSockets in production?",
+      "answer": "Key challenges include high resource consumption from many long-lived connections, connection limits, sticky session requirements with load balancers, authentication, caching layer integration, scaling difficulties, testing/debugging complexity, connection drops/backward compatibility, and proper resource cleanup."
+    }
+  ]
+}

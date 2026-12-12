@@ -1,0 +1,36 @@
+{
+  "topic": "Webhooks",
+  "description": "Concise answers explaining webhooks, why they beat polling for events like payments, and their key design traits.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a webhook?",
+      "answer": "A webhook is an event-driven way for applications to communicate in real time over HTTP. You register a callback URL with a third-party service, and when a specific event occurs (such as a payment completing), that service calls your endpoint."
+    },
+    {
+      "id": 2,
+      "question": "How do webhooks improve upon polling in payment processing?",
+      "answer": "With polling, your app repeatedly sends API requests to check whether a payment succeeded or failed, wasting resources when nothing has changed. Webhooks eliminate unnecessary polling by pushing the status update to your server as soon as the event happens."
+    },
+    {
+      "id": 3,
+      "question": "What are the core technical traits to remember about webhooks?",
+      "answer": "Key traits include: real-time communication, event-driven triggers, POST REST API endpoints, payloads with authorization and a secret key, and retry, verification, and acknowledgment mechanisms."
+    },
+    {
+      "id": 4,
+      "question": "Why are secret keys, verification, and retries important for webhooks?",
+      "answer": "Because a webhook exposes an HTTP endpoint to external requests, authorization and a secret key let you verify the sender is authentic, while acknowledgments and retry mechanisms ensure events aren't lost if a temporary failure occurs."
+    },
+    {
+      "id": 5,
+      "question": "What are common real-world uses for webhooks?",
+      "answer": "Notification systems (like payment alerts), data synchronization (running follow-up tasks after a primary action completes), and automation (such as GitHub notifying an external server or sending a deployment email when you push to the main branch)."
+    },
+    {
+      "id": 6,
+      "question": "How does GitHub define and use webhooks?",
+      "answer": "GitHub webhooks deliver notifications to an external web server whenever specific repository events occur—for example, automatically triggering deployment emails or workflows after a push to the main branch."
+    }
+  ]
+}

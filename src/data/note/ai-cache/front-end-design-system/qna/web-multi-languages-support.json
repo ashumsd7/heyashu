@@ -1,0 +1,31 @@
+{
+  "topic": "Web Multi-Languages Support",
+  "description": "Q&A covering how Config-Driven UI enables multi-language localization with JSON configs, APIs, and state stores.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How is multi-language support connected to Config-Driven UI?",
+      "answer": "Config-Driven UI means the UI is controlled by configuration files rather than hardcoded values. By driving page copy from language configs, the app can load text in whatever local language the user selects."
+    },
+    {
+      "id": 2,
+      "question": "What are the two ways mentioned to load translated content?",
+      "answer": "You can load translations from a JSON file (keyed by language) or call an API when the user selects a language from a dropdown."
+    },
+    {
+      "id": 3,
+      "question": "How is the example `jsonData` structured for English and Hindi?",
+      "answer": "`jsonData` has top-level language keys (`en`, `hi`, etc.), and each language key holds an array of objects containing `id`, `title`, and `description`."
+    },
+    {
+      "id": 4,
+      "question": "How does a store help with multi-language support?",
+      "answer": "You can manage the active language and translated data in a store so components reactively update their displayed content whenever the selected language changes."
+    },
+    {
+      "id": 5,
+      "question": "Why should UI text not be hardcoded in multi-language apps?",
+      "answer": "Hardcoding strings ties components to one language; moving copy into config files or API responses lets the same UI components render any supported language."
+    }
+  ]
+}

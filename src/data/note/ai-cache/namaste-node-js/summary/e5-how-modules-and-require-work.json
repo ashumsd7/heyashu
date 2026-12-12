@@ -1,0 +1,35 @@
+{
+  "intro": "Episode 5 looks inside the Node.js GitHub repository to uncover how `require` and module privacy actually work under the hood. You learn the Principle of Least Privilege (PoLP), how Node.js wraps every module in an IIFE, and the 5-step lifecycle of loading and caching a module.",
+  "sections": [
+    {
+      "heading": "Principle of Least Privilege (PoLP) & IIFE",
+      "definition": "Node.js enforces module privacy using the Principle of Least Privilege by wrapping every module's code inside an Immediately Invoked Function Expression (IIFE).",
+      "points": [
+        "PoLP means exposing only what is necessary to the outside scope while keeping internal variables and functions private",
+        "Wrapping code in an IIFE `(function() { ... })()` hides variables from outside access",
+        "Node.js passes objects like `module`, `require`, `exports`, `__filename`, and `__dirname` as arguments to the wrapper function",
+        "That is why `module` and `require` feel globally available inside a module even though they are function parameters"
+      ]
+    },
+    {
+      "heading": "5 Steps to Load and Execute a Module",
+      "definition": "Whenever you call `require('./sum.js')`, Node.js follows five sequential steps before returning the module's exports.",
+      "points": [
+        "1. Require a Module: Resolves whether the target is a local file, built-in module, or JSON file",
+        "2. Load the Module: Reads/accesses the module's file contents without executing them yet",
+        "3. Wrap in IIFE: Wraps the script string using `Module.wrapper` into `(function (exports, require, module, __filename, __dirname) { ... });`",
+        "4. Evaluate the Code: V8 executes the wrapped function so `module.exports` returns the exposed values",
+        "5. Caching: Stores the evaluated module so future `require` calls reuse the cached result without re-running the file"
+      ]
+    },
+    {
+      "heading": "Exploring the Node.js Source Repository",
+      "definition": "The episode inspects the actual CJS loader code in `nodejs/node` and shares productivity shortcuts for browsing GitHub repositories.",
+      "points": [
+        "Module wrapping logic lives in `lib/internal/modules/cjs/loader.js` (`Module.wrapper`) and helpers in `lib/internal/modules/helpers.js`",
+        "V8 source sits in `deps/v8` and libuv source sits in `deps/uv` inside the Node.js repository",
+        "Press `.` on any GitHub repository page—or change `github.com` to `github1s.com`—to browse source files in a VS Code-like web editor"
+      ]
+    }
+  ]
+}

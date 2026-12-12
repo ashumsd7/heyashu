@@ -1,0 +1,83 @@
+{
+  "topic": "E5: How Modules and Require Work",
+  "description": "Test your grasp of PoLP, Node.js's IIFE module wrapper, the 5-step `require()` pipeline, and module caching.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does Node.js implement the Principle of Least Privilege (PoLP) for modules?",
+      "options": [
+        "By storing all variables on `globalThis`",
+        "By wrapping module code inside a function (IIFE) so variables stay private unless exported",
+        "By converting every JS file into a JSON file"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Node.js wraps each module's code in an Immediately Invoked Function Expression (IIFE), keeping all local variables private unless assigned to `module.exports`."
+    },
+    {
+      "id": 2,
+      "question": "Which parameters are passed into Node.js's actual `Module.wrapper` function?",
+      "options": [
+        "`(window, document, global)`",
+        "`(exports, require, module, __filename, __dirname)`",
+        "`(v8, libuv, eventLoop)`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In `lib/internal/modules/cjs/loader.js`, Node.js wraps module code with `(function (exports, require, module, __filename, __dirname) { ... });`."
+    },
+    {
+      "id": 3,
+      "question": "What is the correct order of the 5 steps Node.js uses to load and execute a module?",
+      "options": [
+        "Require -> Load -> Wrap in IIFE -> Evaluate -> Caching",
+        "Caching -> Evaluate -> Wrap -> Load -> Require",
+        "Wrap in IIFE -> Caching -> Require -> Load -> Evaluate"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Node.js resolves/requires the source, loads its content, wraps it in an IIFE, evaluates the code via V8, and caches the result."
+    },
+    {
+      "id": 4,
+      "question": "Why does Node.js cache modules in step 5 of `require()`?",
+      "options": [
+        "To delete the module file after one execution",
+        "To avoid re-executing the module and improve performance on subsequent `require()` calls",
+        "To bypass V8 compilation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Caching ensures that if a module is required multiple times across your app, Node.js reuses the cached result instead of loading and executing it again."
+    },
+    {
+      "id": 5,
+      "question": "What happens in Step 2 (Load the Module) of the 5-step process?",
+      "options": [
+        "The code is immediately executed by V8",
+        "Node.js accesses the module's content without executing it yet",
+        "The module is uploaded to NPM"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Step 2 loads/reads the module's content, while actual code execution happens later in Step 4 (Evaluate the Code) after IIFE wrapping."
+    },
+    {
+      "id": 6,
+      "question": "Which shortcut lets you open any GitHub repository in a VS Code-like browser editor?",
+      "options": [
+        "Pressing `.` on the repository page or using `github1s.com`",
+        "Running `node --github` in terminal",
+        "Replacing `https` with `ftp`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 5 shares the tip of pressing `.` (full stop) on any GitHub repo or prefixing the URL with `github1s.com`."
+    },
+    {
+      "id": 7,
+      "question": "Where is the libuv source located inside the official Node.js GitHub repository?",
+      "options": [
+        "`deps/uv`",
+        "`lib/window`",
+        "`src/npm`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In the Node.js repository, V8 resides under `deps/v8` and libuv resides under `deps/uv`."
+    }
+  ]
+}

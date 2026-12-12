@@ -1,0 +1,31 @@
+{
+  "topic": "Browser Cookie Storage",
+  "description": "Q&A covering how Browser Cookies travel over HTTP, session vs. persistent cookies, size limits, `document.cookie` operations, and recommended use cases.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How do cookies differ from Local Storage and Session Storage regarding network requests?",
+      "answer": "Cookies automatically travel with HTTP requests from the client to the server. Anything saved on the client can be read by the server, though data set by the server is not necessarily accessible by the client."
+    },
+    {
+      "id": 2,
+      "question": "What are the two types of cookies and when do they expire?",
+      "answer": "A Session Cookie expires when the browser is closed. A Persistent Cookie stays stored until its configured expiry time is reached (and if no expiry time is set, it persists until the browser closes)."
+    },
+    {
+      "id": 3,
+      "question": "What is the size limit for cookies, and what happens if you overuse them?",
+      "answer": "Cookies are limited to 4KB per domain and store stringified data. Because cookies travel with every HTTP request, excessive use slows down performance."
+    },
+    {
+      "id": 4,
+      "question": "How do you set, read, update, and delete a cookie via `document.cookie`?",
+      "answer": "Set or update by assigning `\"name=value; path=/; expires=...\"` to `document.cookie`. Read by splitting `document.cookie` on `\";\"`, finding the matching `name=`, and decoding with `decodeURIComponent`. Delete by setting `expires` to a past date like `Thu, 01 Jan 1970 00:00:00 UTC`."
+    },
+    {
+      "id": 5,
+      "question": "When should you use cookies and when should you avoid them?",
+      "answer": "Use cookies for authorization (lightweight data the server needs) and storing user preferences to customize the user experience. Never use cookies for large datasets."
+    }
+  ]
+}

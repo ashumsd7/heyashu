@@ -1,0 +1,34 @@
+{
+  "intro": "Episode 1 defines what Node.js actually is and traces its complete history from 2009 to 2019. You learn who created Node.js, how NPM and Windows support emerged, why IO.js forked, and how the OpenJS Foundation came to govern Node.js.",
+  "sections": [
+    {
+      "heading": "What is Node.js?",
+      "definition": "Node.js is an open-source, cross-platform JavaScript runtime built on top of Chrome's V8 JS Engine that executes JavaScript outside web browsers.",
+      "points": [
+        "Built on top of Chrome's V8 JavaScript engine",
+        "Cross-platform and open source, managed by the OpenJS Foundation",
+        "Features an event-driven architecture",
+        "Capable of asynchronous, non-blocking I/O operations"
+      ]
+    },
+    {
+      "heading": "Early Years: 2009 to 2012",
+      "definition": "Node.js began as Ryan Dahl's project for macOS and Linux before gaining a package manager, Windows support, and new leadership under NPM's creator.",
+      "points": [
+        "2009: First version of Node.js created by Ryan Dahl",
+        "2010: NPM (Node Package Manager) born, enabling public sharing of packages",
+        "2011: Joyent and Microsoft collaborated to bring Windows support to Node.js",
+        "2012: Joyent stepped back from management and Isaac Z. Schlueter (creator of NPM) took over"
+      ]
+    },
+    {
+      "heading": "Fork, Reunion & Governance: 2014 to 2019",
+      "definition": "Slow development led to the IO.js fork before legal foundations reunited the ecosystem and eventually merged into the OpenJS Foundation.",
+      "points": [
+        "2014: Fedor Indutny forked Node.js to create IO.js due to slow development, creating two competing versions",
+        "2015 (September): The Node.js Foundation was formed to resolve conflicts and reunite io.js and Node.js",
+        "2019: Two foundations merged, placing Node.js under the OpenJS Foundation"
+      ]
+    }
+  ]
+}

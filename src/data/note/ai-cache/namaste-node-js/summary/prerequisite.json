@@ -1,0 +1,32 @@
+{
+  "intro": "This prerequisite page prepares you before starting Season 1 of Namaste Node.js. It points you to the official course, trailer, detailed curriculum, and Akshay Saini's channels so you know what to expect before diving in.",
+  "sections": [
+    {
+      "heading": "Course Recommendation",
+      "definition": "To master Node.js from the ground up, the notes recommend enrolling in or following the official Namaste Node.js course on NamasteDev.",
+      "points": [
+        "Available on NamasteDev at namastedev.com/learn/namaste-node",
+        "Designed for developers who want deep, practical insights into Node.js",
+        "Serves as the primary foundation for all digital notes in this series"
+      ]
+    },
+    {
+      "heading": "Trailer & Detailed Curriculum",
+      "definition": "Before committing to the course, you can preview the teaching style and inspect the full syllabus through two official YouTube videos.",
+      "points": [
+        "Watch the course trailer for a quick sneak peek of what is covered",
+        "Review the detailed curriculum video to see every topic planned in the syllabus",
+        "Helps you align your learning goals before starting Episode 0"
+      ]
+    },
+    {
+      "heading": "Instructor & Community Links",
+      "definition": "The notes list Akshay Saini's social channels and the wider NamasteDev platform so learners can stay updated and explore related courses.",
+      "points": [
+        "Follow Akshay Saini (@akshaymarch7) on YouTube, LinkedIn, Instagram, Twitter, and Facebook",
+        "Explore additional courses offered on namastedev.com",
+        "Notes authored by Ashutosh Anand Tiwari with tags covering Prerequisite, Node.js, and JavaScript"
+      ]
+    }
+  ]
+}

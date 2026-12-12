@@ -1,0 +1,72 @@
+{
+  "topic": "HLD: High-Level Design Overview",
+  "description": "Test your understanding of frontend High-Level Design (HLD), its role in the SDLC, its seven key aspects, and frontend system design interview strategies.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the primary focus of High-Level Design (HLD) for a frontend application?",
+      "options": [
+        "Writing line-by-line CSS styles and unit tests for every button",
+        "Providing an overview of the application's overall architecture and structure without detailing each component's implementation",
+        "Replacing the backend database with browser cookies"
+      ],
+      "correctAnswer": 1,
+      "explanation": "HLD focuses on the architectural big picture and component interactions rather than low-level component implementation details."
+    },
+    {
+      "id": 2,
+      "question": "In the Software Development Life Cycle (SDLC), what gap does HLD bridge?",
+      "options": [
+        "Between requirement specifications and actual implementation",
+        "Between CSS Flexbox and CSS Grid",
+        "Between DNS lookup and TCP handshake"
+      ],
+      "correctAnswer": 0,
+      "explanation": "HLD bridges requirement specifications and actual implementation by giving a blueprint/roadmap of how the system and its components will work together."
+    },
+    {
+      "id": 3,
+      "question": "Besides technical modules, what else does HLD consider to ensure smooth delivery?",
+      "options": [
+        "Only keyboard shortcuts",
+        "Stakeholders, deployment, and third-party services",
+        "Only SQL table normalization"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The episode notes that in HLD you also consider stakeholders, deployment, and third-party services."
+    },
+    {
+      "id": 4,
+      "question": "Which of the following belongs to Non-Functional Requirements in HLD?",
+      "options": [
+        "User login button click flow",
+        "Performance, responsiveness, accessibility, SEO, offline support, and caching",
+        "Naming the React JSX file"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Non-functional requirements cover system qualities such as performance, responsiveness, accessibility, SEO, offline support, and caching."
+    },
+    {
+      "id": 5,
+      "question": "Which list correctly includes core aspects of HLD mentioned in the episode?",
+      "options": [
+        "Requirement Analysis, System Architecture, Component/Module Design, Data Design/API Schema, and Technology Selection",
+        "Minification, Obfuscation, and Font Kerning only",
+        "Short Polling and Image Cropping only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The 7 key aspects are Requirement Analysis, System Architecture, Component/Module Design, Data Design/Interfaces/API Schema, Technology Selection, Functional Requirements, and Non-Functional Requirements."
+    },
+    {
+      "id": 6,
+      "question": "What should you always do instead of making assumptions during a frontend system design interview?",
+      "options": [
+        "Immediately write React boilerplate without speaking",
+        "Ask questions and clarify requirements, driving the interview based on the interviewer's intent",
+        "Draw as many boxes as possible without explaining functional vs. non-functional requirements"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The episode emphasizes: ask questions, don't assume, drive the interview based on the interviewer's intent, go beyond drawing boxes, and distinguish functional vs. non-functional requirements."
+    }
+  ]
+}

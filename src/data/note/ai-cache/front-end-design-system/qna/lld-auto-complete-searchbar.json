@@ -1,0 +1,31 @@
+{
+  "topic": "LLD: Auto-Complete Searchbar",
+  "description": "Q&A covering React state, `400` ms debouncing with `clearTimeout`, suggestion API parsing, focus/blur dropdown control, and empty-state UI.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What React states are used in the `AutoComplete` component?",
+      "answer": "It uses `search` (string for the controlled input), `list` (array of autocomplete suggestions), and `isVisible` (boolean controlling whether the dropdown `<ul>` is rendered)."
+    },
+    {
+      "id": 2,
+      "question": "How does the `debounce` function work in this implementation?",
+      "answer": "It checks `if (timeoutId) clearTimeout(timeoutId)` to cancel any previous scheduled timer, then sets `timeoutId = setTimeout(() => { func(search); }, delay)`. `useEffect` invokes `debounce(fetchData, 400)` whenever `search` changes."
+    },
+    {
+      "id": 3,
+      "question": "How does `fetchData` retrieve and store autocomplete suggestions?",
+      "answer": "If `query` is non-empty, it fetches `https://www.google.com/complete/search?client=firefox&q=${query}`, parses the JSON, sets `isVisible(true)`, and stores `data[1]` via `setList(data[1])`."
+    },
+    {
+      "id": 4,
+      "question": "How is dropdown visibility toggled as the user interacts with the input?",
+      "answer": "The `<input>` uses `onFocus={() => setIsVisible(true)}` to show the dropdown when focused and `onBlur={() => setIsVisible(false)}` to hide it when focus leaves."
+    },
+    {
+      "id": 5,
+      "question": "What does the dropdown show when there are no suggestions in `list`?",
+      "answer": "When `isVisible` is `true` and `list?.length == 0`, it displays `<li className='mt-4 opacity-30'>No Results</li>`."
+    }
+  ]
+}

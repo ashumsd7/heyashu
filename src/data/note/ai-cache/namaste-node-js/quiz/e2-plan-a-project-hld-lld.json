@@ -1,0 +1,83 @@
+{
+  "topic": "S2 E2: Plan a Project (HLD & LLD) - Dev Tinder",
+  "description": "Test your understanding of Dev Tinder's user requirements, tech stack, MongoDB collection design, and REST API methods (`PUT` vs `PATCH`).",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is **Dev Tinder**, the project planned in Season 2 Episode 2?",
+      "options": [
+        "An e-commerce checkout clone",
+        "A developer matchmaking app where coders swipe profiles to connect, chat, and collaborate",
+        "A static blog generator"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dev Tinder is like Tinder for coders—developers sign up, update profiles, swipe through developer profiles, and send/receive connection requests."
+    },
+    {
+      "id": 2,
+      "question": "Which architecture and tech stack are planned for Dev Tinder?",
+      "options": [
+        "Microservices architecture with React (frontend) and Node.js + MongoDB (backend)",
+        "Monolith architecture with Angular and MySQL",
+        "Serverless-only with PostgreSQL and Vue"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Under Tech Plan, Episode 2 specifies **Microservices architecture**, **React** for frontend, and **Node.js and MongoDB** for backend."
+    },
+    {
+      "id": 3,
+      "question": "From a backend perspective, what are the two major parts of Low-Level Design (LLD)?",
+      "options": [
+        "CSS Styling and Logo Design",
+        "DB Design and API Design",
+        "DNS Registration and Git Commits"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 2 emphasizes two core backend LLD pillars: **DB Design** and **API Design**."
+    },
+    {
+      "id": 4,
+      "question": "Which two MongoDB collections are designed in Dev Tinder's DB Design?",
+      "options": [
+        "User Collection and Connection Request Collection",
+        "Session Collection and Billing Collection",
+        "Logs Collection and Email Collection"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The DB Design defines a **User Collection** (Name, Gender, Address, Phone, Email, password, etc.) and a **Connection Request Collection**."
+    },
+    {
+      "id": 5,
+      "question": "Which statuses can a connection request have in the Connection Request Collection?",
+      "options": [
+        "Only Active and Deleted",
+        "Accepted, Rejected, Ignored, Blocked, Pending",
+        "Compiled, Parsed, Cached"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 2 lists connection request statuses including **Accepted, Rejected, Ignored, Blocked, and Pending**."
+    },
+    {
+      "id": 6,
+      "question": "What is the main difference between `PUT` and `PATCH` in REST APIs?",
+      "options": [
+        "`PUT` replaces an entire resource with a new one, while `PATCH` updates a resource partially",
+        "`PUT` deletes a resource, while `PATCH` creates a new user",
+        "There is no difference—they are identical aliases"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 2 explicitly contrasts them: **PUT** replaces an entire resource, whereas **PATCH** only updates a resource partially."
+    },
+    {
+      "id": 7,
+      "question": "Which HTTP method is planned for updating a user's profile in Dev Tinder's Profile APIs?",
+      "options": [
+        "`GET`",
+        "`PATCH`",
+        "`DELETE`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Under the Profile APIs, `GET` retrieves, `POST` creates, `PATCH` updates the user profile, and `DELETE` removes it."
+    }
+  ]
+}

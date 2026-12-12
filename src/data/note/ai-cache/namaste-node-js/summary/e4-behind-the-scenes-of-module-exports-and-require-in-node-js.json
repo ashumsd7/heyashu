@@ -1,0 +1,35 @@
+{
+  "intro": "Episode 4 explains how to split Node.js applications across multiple files using modules, `require`, and `module.exports`. It also compares CommonJS (CJS) with modern ES Modules (ESM) so you understand default Node.js module behavior.",
+  "sections": [
+    {
+      "heading": "Why Modules & `require` Exist",
+      "definition": "A module is an isolated collection of code whose variables and functions stay private by default unless explicitly exported.",
+      "points": [
+        "Putting all code in `app.js` becomes cluttered; splitting into modules keeps one entry file connected to others via `require`",
+        "When you `require` a module, its code runs first before the rest of your entry file continues",
+        "Modules are encapsulated (protected by default) to prevent naming conflicts across files",
+        "You cannot access another module's functions or variables merely by calling `require`—they must be exported"
+      ]
+    },
+    {
+      "heading": "Exporting & Importing with `module.exports`",
+      "definition": "CommonJS uses `module.exports` to expose either a single item or an object bundling multiple values, which can be destructured on import.",
+      "points": [
+        "Export a single function with `module.exports = calculateSum` (remember `exports`, plural)",
+        "Export multiple items using an object: `module.exports = { sayHello, name }`",
+        "Import and destructure in the entry file: `const { sayHello, name } = require('./multipleExport.js')`",
+        "By default in CommonJS, `module.exports` starts as an empty object `{}`"
+      ]
+    },
+    {
+      "heading": "CommonJS (CJS) vs. ES Modules (ESM)",
+      "definition": "Node.js defaults to CommonJS (`require`/`module.exports`), while modern JavaScript and frontend frameworks favor standard ES Modules (`import`/`export`).",
+      "points": [
+        "CJS is synchronous (loads required files before executing the next line) and runs in non-strict mode",
+        "ESM (`mjs` / ES6 modules) can be asynchronous for better performance and runs in strict mode",
+        "To enable ESM in a Node.js project, set `\"type\": \"module\"` inside `package.json`",
+        "Node.js also includes pre-installed built-in modules for file handling, HTTP requests, and more"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "topic": "Network Optimization in Web",
+  "description": "Test your knowledge of the Critical Rendering Path, script loading (`async`/`defer`), HSTS, resource hints, HTTP/1.1 vs HTTP/2 vs HTTP/3, compression, and caching headers.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In the Critical Rendering Path, what is the size of the first packet received from the server?",
+      "options": [
+        "4KB",
+        "14KB",
+        "64KB"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes highlight that the first packet received from the server is 14KB in size, making inline critical resources very effective."
+    },
+    {
+      "id": 2,
+      "question": "How do CSS and JavaScript behave by default during the Critical Rendering Path?",
+      "options": [
+        "CSS is render-blocking, and JavaScript is parsing-blocking",
+        "CSS is parsing-blocking, and JavaScript is non-blocking",
+        "Both CSS and JavaScript never affect rendering or parsing"
+      ],
+      "correctAnswer": 0,
+      "explanation": "CSS delays page display until loaded (render-blocking), while JavaScript pauses HTML parsing while executing (parsing-blocking)."
+    },
+    {
+      "id": 3,
+      "question": "Which `<script>` loading mode downloads in parallel with HTML parsing, executes only after HTML parsing is complete, and preserves script order?",
+      "options": [
+        "Default `<script>`",
+        "`async`",
+        "`defer`"
+      ],
+      "correctAnswer": 2,
+      "explanation": "`defer` downloads scripts in parallel without blocking HTML parsing, waits until parsing finishes to execute, and runs scripts in order."
+    },
+    {
+      "id": 4,
+      "question": "What does HSTS (HTTP Strict Transport Security) preloading prevent?",
+      "options": [
+        "CSSOM creation",
+        "HTTP-to-HTTPS redirection delays",
+        "Brotli decompression"
+      ],
+      "correctAnswer": 1,
+      "explanation": "HSTS forces browsers to connect directly over HTTPS instead of HTTP, avoiding redirect delays."
+    },
+    {
+      "id": 5,
+      "question": "Which resource hint sets up the full connection (DNS lookup and SSL/TLS handshake) to an external domain in advance?",
+      "options": [
+        "`dns-prefetch`",
+        "`preconnect`",
+        "`prefetch`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`preconnect` opens the connection—including DNS lookup and SSL/TLS handshake—in advance, whereas `dns-prefetch` only does the DNS lookup."
+    },
+    {
+      "id": 6,
+      "question": "What does the `103 Early Hints` HTTP status code allow a server to do?",
+      "options": [
+        "Compress JavaScript bundles using Gzip",
+        "Send hints about critical subresources while still generating the main response",
+        "Switch a connection from HTTP/3 back to HTTP/1.1"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Early Hints (`103 Early Hints`) lets the server inform the browser about critical CSS/JS subresources before the final main response arrives."
+    },
+    {
+      "id": 7,
+      "question": "How does HTTP/3 differ from HTTP/1.1 and HTTP/2 at the transport layer?",
+      "options": [
+        "It uses UDP and QUIC instead of TCP and traditional TLS",
+        "It disables encryption so it can run over plain HTTP",
+        "It removes multiplexing to simplify requests"
+      ],
+      "correctAnswer": 0,
+      "explanation": "HTTP/3 uses UDP instead of TCP and uses QUIC for encryption and transport, skipping the traditional 3-way handshake."
+    },
+    {
+      "id": 8,
+      "question": "Which two compression techniques are mentioned for shrinking server responses, and which one is described as more powerful?",
+      "options": [
+        "ZIP and TAR; TAR is more powerful",
+        "Brotli and Gzip; Brotli is more powerful",
+        "ETag and Expires; ETag is more powerful"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Both Brotli and Gzip compress data sent by the server, with Brotli noted as more powerful."
+    }
+  ]
+}

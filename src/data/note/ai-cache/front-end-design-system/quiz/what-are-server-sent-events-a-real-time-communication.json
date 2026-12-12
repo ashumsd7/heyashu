@@ -1,0 +1,83 @@
+{
+  "topic": "Server-Sent Events (SSE)",
+  "description": "Test your understanding of unidirectional HTTP event streams, required headers, EventSource, and SSE challenges.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which three terms best describe a Server-Sent Events (SSE) connection?",
+      "options": [
+        "Short-lived, bidirectional, UDP-based",
+        "Long-lived, unidirectional, single HTTP connection",
+        "Stateless, full-duplex, binary Protobuf"
+      ],
+      "correctAnswer": 1,
+      "explanation": "SSE maintains a single, long-lived, unidirectional HTTP connection from server to client."
+    },
+    {
+      "id": 2,
+      "question": "Which Content-Type response header must the server set for SSE?",
+      "options": [
+        "application/json",
+        "multipart/form-data",
+        "text/event-stream"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The server sends SSE updates as a stream using Content-Type: text/event-stream (along with Connection: keep-alive and Cache-Control: no-cache)."
+    },
+    {
+      "id": 3,
+      "question": "Which native browser API is used on the frontend to subscribe to Server-Sent Events without third-party libraries?",
+      "options": [
+        "EventSource",
+        "SocketIOClient",
+        "XMLHttpPolling"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Modern browsers natively support the EventSource API (new EventSource('/sse')) to listen for server-pushed events."
+    },
+    {
+      "id": 4,
+      "question": "In the server code example, why does the server listen to req.on('close')?",
+      "options": [
+        "To upgrade the connection to WebSocket 101",
+        "To clear the interval timer and call res.end() when the client disconnects",
+        "To cache the event stream in the browser"
+      ],
+      "correctAnswer": 1,
+      "explanation": "When the client closes the connection, req.on('close') fires so the server can run clearInterval(intervalId) and res.end() to avoid leaks."
+    },
+    {
+      "id": 5,
+      "question": "In the browser DevTools Network tab, where do incoming SSE updates appear?",
+      "options": [
+        "In the 'ProtoBuf' tab",
+        "In the 'Cookies' tab",
+        "In the 'Event Stream' tab"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Just as WebSockets show frames in a Messages tab, SSE requests display incoming chunks in the Event Stream tab."
+    },
+    {
+      "id": 6,
+      "question": "How many concurrent SSE connections per domain are typically allowed by browsers (listed under Challenges)?",
+      "options": [
+        "6–8 per domain",
+        "100–200 per domain",
+        "Unlimited per domain"
+      ],
+      "correctAnswer": 0,
+      "explanation": "One of the listed challenges of SSE is the browser limit on the number of connections (6–8 per domain)."
+    },
+    {
+      "id": 7,
+      "question": "Which of the following is an ideal real-world use case for SSE?",
+      "options": [
+        "Two-way multiplayer game movement",
+        "Unidirectional live notifications like 'New post available' on LinkedIn or Twitter (X)",
+        "Uploading large binary files from client to server"
+      ],
+      "correctAnswer": 1,
+      "explanation": "SSE excels when the server needs to push unidirectional updates automatically, such as social feed notifications or monitoring dashboards."
+    }
+  ]
+}

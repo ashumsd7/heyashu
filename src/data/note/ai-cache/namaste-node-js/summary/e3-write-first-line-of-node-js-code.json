@@ -1,0 +1,34 @@
+{
+  "intro": "Episode 3 walks you through installing Node.js, running your first JavaScript snippet in the Node REPL and in `app.js`, and understanding how global objects (`global`, `window`, `this`, and `globalThis`) behave differently on the server versus in browsers.",
+  "sections": [
+    {
+      "heading": "Installation & Node.js REPL",
+      "definition": "Installing Node.js via its prebuilt installer also installs NPM and gives you access to the interactive Node REPL in your terminal.",
+      "points": [
+        "Download the latest prebuilt installer from nodejs.org/en; NPM is installed automatically with Node.js",
+        "Verify installation in your terminal with `node -v` (e.g., `v18.12.0`)",
+        "Typing `node` opens the REPL (Read-Eval-Print-Loop), powered by V8 + Node.js APIs (similar to a browser console, which has JS engine + browser APIs)",
+        "For project files, create `app.js` in VS Code (or Neovim), open the terminal (`Ctrl + backtick`), and run `node app.js`"
+      ]
+    },
+    {
+      "heading": "Global Object: Server vs. Browser",
+      "definition": "Browser globals like `window` do not exist on a Node.js server; instead, Node.js provides its own `global` object.",
+      "points": [
+        "In browsers, `window` is provided by the browser—not by V8",
+        "In Node.js, `global` is provided by Node.js—not by V8",
+        "Accessing `window` in Node.js throws an error, just as accessing `global` in Chrome's console throws an error",
+        "APIs like `setTimeout` are not part of ECMAScript or V8; they come from `window` (browser) or `global` (Node.js)"
+      ]
+    },
+    {
+      "heading": "`this` Keyword & `globalThis`",
+      "definition": "Unlike browsers where top-level `this` points to `window`, Node.js sets top-level `this` to an empty object `{}`—while `globalThis` provides a universal standard.",
+      "points": [
+        "In browsers, `window`, `self`, `frames`, and `this` all point to the `window` object",
+        "In Node.js, `this` by default points to an empty object `{}` rather than `global`",
+        "`globalThis` (introduced in ES20) works across all JS environments: it points to `window` in browsers and `global` in Node.js"
+      ]
+    }
+  ]
+}

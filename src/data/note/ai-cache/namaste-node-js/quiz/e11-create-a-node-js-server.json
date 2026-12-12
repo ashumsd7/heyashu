@@ -1,0 +1,83 @@
+{
+  "topic": "E11: Create a Node.js HTTP Server",
+  "description": "Test your knowledge of server hardware, TCP/IP packets, DNS, ports, sockets vs. WebSockets, and creating a server with Node's `http` module.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why is hosting a production server on your personal computer impractical compared to cloud servers like AWS?",
+      "options": [
+        "Personal computers cannot run JavaScript",
+        "Personal computers lack 24/7 uptime, dedicated static IPs, and large-scale RAM/memory/bandwidth",
+        "Node.js blocks `http.createServer` on laptops"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Cloud providers like AWS run 24/7 with powerful processors, large RAM/memory, reliable internet, and dedicated IP addresses."
+    },
+    {
+      "id": 2,
+      "question": "What does a **port** number (such as `:3000` or `:7777`) determine when a request hits an IP address?",
+      "options": [
+        "Which physical country the server sits in",
+        "Which specific application or server instance on that machine handles the request",
+        "Which JavaScript engine version compiles the HTML"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Multiple servers/apps can run on one machine; the **port** identifies the exact application listening for that request."
+    },
+    {
+      "id": 3,
+      "question": "In computer networking, what are the chunks of data sent over TCP/IP called?",
+      "options": [
+        "Packets",
+        "Modules",
+        "Tokens"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 11 explains that data is sent in chunks called **packets**, connected to the concepts of streams and buffers."
+    },
+    {
+      "id": 4,
+      "question": "How do WebSockets differ from regular HTTP socket connections?",
+      "options": [
+        "WebSockets stay open for two-way communication and are more resource-heavy, whereas normal sockets open and close per request",
+        "WebSockets only work with FTP",
+        "WebSockets cannot run on Node.js"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Regular sockets open, transfer data, and close; WebSockets remain open for persistent two-way communication and consume more resources."
+    },
+    {
+      "id": 5,
+      "question": "Which built-in Node.js module and method are used in Episode 11 to create a server?",
+      "options": [
+        "`fs.createServer`",
+        "`http.createServer`",
+        "`dns.listen`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 11 imports `require('http')` (or `'node:http'`) and calls `http.createServer(function(req, res) { ... })`."
+    },
+    {
+      "id": 6,
+      "question": "In the Episode 11 code example, how does the server handle the `/seed-a-plant` path?",
+      "options": [
+        "By checking `if (req.url === '/seed-a-plant')`, calling `res.end(...)`, and returning",
+        "By editing `package.json`",
+        "By starting a second port on 8080"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Inside the `createServer` callback, the code inspects `req.url === '/seed-a-plant'`, ends the response with `'🌱 Plant Seeded, Wohoo 👏'`, and returns."
+    },
+    {
+      "id": 7,
+      "question": "Why does Episode 11 recommend learning **Express.js** after building a raw `http` server?",
+      "options": [
+        "Because `http` cannot listen on ports like 7777",
+        "Because building large-scale applications directly with raw `http` gets complex and tedious",
+        "Because Express.js replaces TCP/IP"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Just as React/Vue/Angular simplify large frontend apps, Express.js simplifies building large-scale backend applications in Node.js."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "topic": "LLD: Offset and Cursor Pagination",
+  "description": "Test your knowledge of Pagination vs. Infinite Scroll, Server-Side vs. Frontend Offset Pagination, offset shifting bugs, and how Cursor Pagination solves them.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "When is structured Pagination preferred over Infinite Scroll?",
+      "options": [
+        "When users need to jump to a specific page, such as in admin panels",
+        "When building an addictive mobile social feed with no footer",
+        "When you want to load the entire database in one request"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Pagination lets users jump to specific pages and supports structured navigation like admin panels, whereas infinite scroll suits live or mobile-first feeds."
+    },
+    {
+      "id": 2,
+      "question": "What is a major limitation of Infinite Scroll highlighted in the episode?",
+      "options": [
+        "It cannot work on mobile devices",
+        "Users don't know when data ends, there is no footer, and you can't jump directly to 'Z' in A–Z sorted data",
+        "It forces every API call to use GraphQL"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Infinite scroll has no footer, hides the end of data, and prevents jumping directly to arbitrary sections like 'Z'."
+    },
+    {
+      "id": 3,
+      "question": "In server-side offset pagination, what does `?page=2&count=20` (following 0-indexed page sizing) do in the episode's example?",
+      "options": [
+        "Fetches the first 20 records only",
+        "Skips 40 records and fetches records 41–60",
+        "Stores all records locally in the browser"
+      ],
+      "correctAnswer": 1,
+      "explanation": "As described in the episode, `?page=2&count=20` skips 40 records and fetches records 41–60."
+    },
+    {
+      "id": 4,
+      "question": "What is the main tradeoff of Frontend Pagination?",
+      "options": [
+        "High initial load time and heavy browser load, even though subsequent page switches need no extra API calls",
+        "It requires complex cursor logic on the backend",
+        "It always causes duplicate records on every click"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Frontend pagination fetches all data once (heavy initial load and browser footprint), then gives fast local access with no extra API calls."
+    },
+    {
+      "id": 5,
+      "question": "What problem occurs with Offset Pagination when new records are added on page 1 while a user is browsing page 2?",
+      "options": [
+        "The browser deletes localStorage",
+        "Records shift, causing missing records or duplicates",
+        "The API switches automatically to WebSockets"
+      ],
+      "correctAnswer": 1,
+      "explanation": "New inserts shift the positions of existing records, so offset-based queries either repeat already-seen records or skip items."
+    },
+    {
+      "id": 6,
+      "question": "How does Cursor Pagination avoid missing or duplicate records?",
+      "options": [
+        "By caching all pages in CSS variables",
+        "By fetching a limit of records relative to a cursor (like a timestamp or ID) instead of a fixed page offset",
+        "By disabling real-time updates on the server"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Cursor pagination anchors each fetch to a cursor (ID or timestamp)—e.g., fetching 4 records after cursor 7—so new inserts before the cursor don't shift results."
+    },
+    {
+      "id": 7,
+      "question": "Why does Cursor Pagination pair well with infinite scroll on social media feeds?",
+      "options": [
+        "Because it tracks exact page numbers for footers",
+        "Because it doesn't track pages and works great for real-time feeds where arbitrary sorting or page jumping isn't needed",
+        "Because it downloads the entire feed upfront"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Cursor pagination does not track pages and handles real-time updates cleanly, making it a natural fit for infinite-scroll feeds."
+    }
+  ]
+}

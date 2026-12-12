@@ -1,0 +1,36 @@
+{
+  "topic": "E8: Deep Dive into V8 JS Engine",
+  "description": "Answers explaining V8's lexing stage, Ignition interpreter, Turbofan JIT compiler, optimization/deoptimization, and garbage collectors.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the difference between an interpreter and a compiler, and which does JavaScript use?",
+      "answer": "An interpreter reads and executes code line by line, while a compiler reads the entire code, compiles it, and passes it for execution. JavaScript in V8 uses both an interpreter (Ignition) and a compiler (Turbofan) with Just-In-Time (JIT) compilation."
+    },
+    {
+      "id": 2,
+      "question": "What happens during Tokenizing/Lexing in V8?",
+      "answer": "V8 breaks your JavaScript code into smaller tokens so it can parse syntax and expressions (which you can explore visually using tools like AST Explorer)."
+    },
+    {
+      "id": 3,
+      "question": "What role does Turbofan play in V8?",
+      "answer": "Turbofan is V8's optimizing compiler. When sections of code execute repeatedly, Turbofan optimizes them into faster machine code (using concepts like inline caching and copy elision), though it can deoptimize if type/code assumptions fail."
+    },
+    {
+      "id": 4,
+      "question": "What is Ignition in the V8 engine?",
+      "answer": "Ignition is V8's interpreter, which generates and executes bytecode before hot code paths are handed off to Turbofan for optimization."
+    },
+    {
+      "id": 5,
+      "question": "How does V8 manage memory cleanup, and which garbage collectors are mentioned?",
+      "answer": "V8 runs Garbage Collection in parallel to free unused memory. Episode 8 highlights the Mark-and-Sweep algorithm and V8 garbage collectors including Orinoco, Oilpan, MCompact, and Scavenger."
+    },
+    {
+      "id": 6,
+      "question": "Which book and resources does Episode 8 recommend for going deeper into JS engine concepts?",
+      "answer": "It recommends *Scope and Closures* by Kyle Simpson (You Don't Know JS), AST Explorer, V8's official blog on launching Ignition and Turbofan, and V8's Turbofan docs."
+    }
+  ]
+}

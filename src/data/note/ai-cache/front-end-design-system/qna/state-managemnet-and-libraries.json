@@ -1,0 +1,36 @@
+{
+  "topic": "State Management and Libraries",
+  "description": "Q&A covering UI vs Data layers, local state, props drilling, state lifting, centralized stores, and Context API.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the two main layers of a web application, and why do we need state?",
+      "answer": "A web app has a UI Layer (visible UI elements) and a Data Layer (the data source controlling the UI). State is needed to store and update dynamic data as users interact with UI elements."
+    },
+    {
+      "id": 2,
+      "question": "What is Local State, and when is it used?",
+      "answer": "Local state stores dynamic data directly inside the component where a UI element (such as a card's image, heading, and tags) is defined."
+    },
+    {
+      "id": 3,
+      "question": "What is Props Drilling?",
+      "answer": "Props drilling is storing shared data in a parent component and passing it down through props to child and nested child components, following React's unidirectional data flow."
+    },
+    {
+      "id": 4,
+      "question": "What is State Lifting, and what problem does it solve?",
+      "answer": "In React, sibling child components cannot communicate directly with each other. State lifting moves the shared state from a child component up to their common parent so both children can access and update it through the parent."
+    },
+    {
+      "id": 5,
+      "question": "Why do large applications use State Management Libraries, and what makes them reactive?",
+      "answer": "In large multi-page apps with deep hierarchies, manually passing data between distant components (e.g., Page 1 to Page 2) becomes too complex. State management libraries provide a centralized store that any component can read/update, and they are reactive—meaning components automatically re-render when data changes."
+    },
+    {
+      "id": 6,
+      "question": "When should you use Context API instead of a third-party state library?",
+      "answer": "Third-party state libraries are meant for medium and large-scale apps. For small-scale projects, you can use local state, props drilling, or React's built-in Context API (defined at the root or page level) without extra dependencies."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "topic": "LLD: Infinite Scroll",
+  "description": "Test your understanding of infinite scroll mechanics, browser scroll height properties, the bottom-detection formula, and React `useEffect` cleanup.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Infinite Scroll?",
+      "options": [
+        "A pattern where new content is dynamically fetched and appended as the user scrolls down instead of ending at a fixed page",
+        "A CSS rule that hides all scrollbars forever",
+        "A build optimization that splits vendor chunks"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Infinite scroll continuously loads and appends new blocks of data as the user scrolls toward the bottom of the page."
+    },
+    {
+      "id": 2,
+      "question": "What does `window.innerHeight` represent in the infinite scroll calculation?",
+      "options": [
+        "How many pixels the user has scrolled down",
+        "The visible viewport height of the browser window",
+        "The total height of the entire rendered document"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`window.innerHeight` measures the visible viewport height, whereas `window.scrollY` measures scroll offset and `scrollHeight` measures full page height."
+    },
+    {
+      "id": 3,
+      "question": "Which formula checks whether the user has reached the bottom of the page?",
+      "options": [
+        "`window.scrollY - window.innerHeight <= 0`",
+        "`window.scrollY + window.innerHeight >= pageScrollableArea`",
+        "`document.body.scrollHeight / window.scrollY === 1`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "When the scrolled distance (`window.scrollY`) plus the viewport height (`window.innerHeight`) is greater than or equal to the page's scrollable height, the user has reached the bottom."
+    },
+    {
+      "id": 4,
+      "question": "Why does the `useEffect` hook in the example return `() => window.removeEventListener('scroll', handleScroll)`?",
+      "options": [
+        "To clean up the scroll event listener when the component unmounts",
+        "To disable scrolling permanently",
+        "To reset `window.innerHeight` to zero"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Returning a cleanup function removes the `'scroll'` listener on unmount so no stale listener remains active."
+    },
+    {
+      "id": 5,
+      "question": "What substitute for infinite scroll is mentioned at the end of the lesson?",
+      "options": [
+        "Pagination",
+        "Tree Shaking",
+        "Code Obfuscation"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The lesson explicitly mentions pagination as an alternative/substitute for infinite scroll."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "topic": "Browser IndexedDB",
+  "description": "Test your understanding of IndexedDB as an asynchronous NoSQL browser store, its transaction/index features, when to use or avoid it, and using Dexie.js.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does IndexedDB differ from Local Storage and Session Storage in execution and architecture?",
+      "options": [
+        "IndexedDB is a synchronous 4KB cookie string",
+        "IndexedDB is an asynchronous, large-scale NoSQL storage system supporting search, get, put, indexes, and transactions",
+        "IndexedDB clears automatically on every page reload"
+      ],
+      "correctAnswer": 1,
+      "explanation": "IndexedDB is a non-blocking, asynchronous NoSQL browser database that supports transactions, indexes, and large structured datasets."
+    },
+    {
+      "id": 2,
+      "question": "Which real-world examples are mentioned in the episode for IndexedDB's large structured data use cases?",
+      "options": [
+        "Google Docs and Teams messages",
+        "Only dark-mode CSS toggles",
+        "Server-side Nginx logs"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The episode cites storing large structured data like Google Docs and Teams messages."
+    },
+    {
+      "id": 3,
+      "question": "How does IndexedDB store data to achieve faster lookups?",
+      "options": [
+        "As semicolon-separated HTTP header strings",
+        "As key-value pairs while maintaining indexes for faster lookups",
+        "Inside `window.name`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "IndexedDB stores data as key-value pairs and maintains indexes for faster lookups."
+    },
+    {
+      "id": 4,
+      "question": "When should you NOT use IndexedDB according to the episode?",
+      "options": [
+        "For large data caching or history storage",
+        "For sensitive/secure data, small database operations, or complex data structures beyond caching",
+        "For handling a large dataset offline"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The episode lists Sensitive and secure data, Small database operations, and Complex data structures (use only for caching) under 'When Not to Use'."
+    },
+    {
+      "id": 5,
+      "question": "What benefits does the third-party wrapper Dexie.js provide over raw IndexedDB?",
+      "options": [
+        "It converts IndexedDB into synchronous cookies",
+        "A Promise-based API, better error handling, and easy queries",
+        "It bypasses browser storage limits by writing directly to the local OS filesystem"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dexie.js simplifies IndexedDB with a Promise-based API, better error handling, and easy queries."
+    },
+    {
+      "id": 6,
+      "question": "In the Dexie.js to-do code example, what do `db.todos.add(...)` and `db.todos.toArray()` do?",
+      "options": [
+        "Synchronously delete the database on page load",
+        "Asynchronously insert a new todo item and fetch all stored todos as a Promise array",
+        "Send todos to `jsonplaceholder.typicode.com`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`db.todos.add({ task: ... }).then(displayTodos)` adds an item, and `db.todos.toArray().then(...)` retrieves all stored items."
+    }
+  ]
+}

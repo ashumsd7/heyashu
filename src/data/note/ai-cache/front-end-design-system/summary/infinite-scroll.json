@@ -1,0 +1,33 @@
+{
+  "intro": "This episode explains how to design and implement Infinite Scroll—the pattern used by platforms like Swiggy, Zomato, and social media feeds to dynamically append new content as the user scrolls near the bottom of the page.",
+  "sections": [
+    {
+      "heading": "How Infinite Scroll Works",
+      "definition": "Infinite scroll loads an initial block of data, watches the user's scroll position, and fetches and appends additional data once the user reaches around 80%–100% of the page.",
+      "points": [
+        "Step 1: Fetch and render an initial block of data",
+        "Step 2: Detect when the user has scrolled near (80% or 100%) the bottom of the page",
+        "Step 3: Call the API to load more items and append them dynamically",
+        "Pagination is noted as an alternative/substitute to infinite scroll"
+      ]
+    },
+    {
+      "heading": "Detecting Bottom-of-Page Scroll in JavaScript",
+      "definition": "To determine whether the user has reached the bottom, compare `window.scrollY + window.innerHeight` against the total height of the rendered page (`document.body.scrollHeight` / `document.body.clientHeight`).",
+      "points": [
+        "`window.innerHeight` gives the viewport height (e.g., `919`)",
+        "`document.body.scrollHeight` (or `document.body.clientHeight` in the handler) gives the total rendered page height",
+        "`window.scrollY` tracks how far the user has scrolled along the Y-axis",
+        "When `window.scrollY + window.innerHeight >= pageScrollableArea`, trigger the API call to fetch and append more data"
+      ]
+    },
+    {
+      "heading": "React Event Listener Lifecycle",
+      "definition": "Attach the `scroll` event listener inside `useEffect` on mount and clean it up on unmount to prevent memory leaks.",
+      "points": [
+        "Register `window.addEventListener('scroll', handleScroll)` inside `useEffect(..., [])`",
+        "Return a cleanup function `() => window.removeEventListener('scroll', handleScroll)` when the component unmounts"
+      ]
+    }
+  ]
+}

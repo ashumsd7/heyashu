@@ -1,0 +1,22 @@
+{
+  "intro": "This episode serves as an index pointing to five previously covered real-time frontend-backend communication patterns in the Front-End Design System series.",
+  "sections": [
+    {
+      "heading": "Polling-Based Communication Patterns",
+      "definition": "The episode links to two polling guides previously covered in the series for fetching updates from a server.",
+      "points": [
+        "Short Polling (`what-is-short-polling-learn-with-example`)",
+        "Long Polling (`practical-guide-long-polling`)"
+      ]
+    },
+    {
+      "heading": "Push & Event-Driven Real-Time Patterns",
+      "definition": "For persistent or event-triggered real-time updates, the episode references three dedicated communication guides.",
+      "points": [
+        "WebSockets (`web-socket-lets-chat`)",
+        "Server-Sent Events (`what-are-server-sent-events-a-real-time-communication`)",
+        "Webhooks (`what-are-web-hooks`)"
+      ]
+    }
+  ]
+}

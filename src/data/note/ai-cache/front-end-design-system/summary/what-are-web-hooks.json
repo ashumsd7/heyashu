@@ -1,0 +1,31 @@
+{
+  "intro": "Instead of constantly asking a third-party service whether a payment or deployment finished, webhooks let that service call your server back the moment an event happens. This episode contrasts polling with webhooks and outlines key webhook mechanics and use cases.",
+  "sections": [
+    {
+      "heading": "Polling vs Webhooks in Payment Processing",
+      "definition": "Polling repeatedly asks an external service for status updates, whereas webhooks notify your application in real time only when an event actually occurs.",
+      "points": [
+        "Polling sends repetitive API requests to check if a payment is processed, completed, or failed—wasting resources and causing blocking/waiting even when nothing changed",
+        "Webhooks eliminate wasted checks by pushing notifications in real time whenever the status changes"
+      ]
+    },
+    {
+      "heading": "How Webhooks Work",
+      "definition": "Webhooks are an event-driven mechanism for applications to communicate with each other over HTTP via a registered callback.",
+      "points": [
+        "You provide a callback endpoint to a third-party service, and it calls you back once the job is done",
+        "Typically implemented as a POST REST API call triggered by specific events (like a payment transaction)",
+        "Key elements to remember: real-time communication, event-driven, POST REST API, payload, authorization and secret key, plus retry, verification, and acknowledgment"
+      ]
+    },
+    {
+      "heading": "Common Webhook Use Cases",
+      "definition": "Webhooks power automated server-to-server workflows whenever external events happen.",
+      "points": [
+        "Notification systems (e.g., payment confirmations)",
+        "Data synchronization (triggering follow-up tasks after a primary job completes)",
+        "Automation (e.g., GitHub webhooks triggering deployment emails or external server actions when code is pushed to the main branch)"
+      ]
+    }
+  ]
+}

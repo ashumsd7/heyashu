@@ -1,0 +1,46 @@
+{
+  "topic": "HTTP Headers, Methods, Status Codes & REST APIs",
+  "description": "In-depth answers on REST design, URL structure, HTTP methods, headers, and status codes.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does REST stand for, and what problem does an API solve?",
+      "answer": "REST stands for Representational State Transfer—transferring the state of a resource in a representational format like JSON or XML. Like a waiter communicating between the dining area and kitchen, an API acts as the intermediary between the frontend client and backend server."
+    },
+    {
+      "id": 2,
+      "question": "What are the main parts of a URL?",
+      "answer": "A URL consists of the Scheme (http/https), Host (subdomain + domain + TLD), Path (targeting server endpoints), Query String (after ?, key-value pairs joined by &), and Fragment (after #, used only on the client side and never sent to the server)."
+    },
+    {
+      "id": 3,
+      "question": "Why does data need to be serialized when using REST APIs?",
+      "answer": "Data sent over the network between client and server must be stringified (serialized) for transmission and then parsed back into usable objects on the receiving end."
+    },
+    {
+      "id": 4,
+      "question": "How do HTTP methods map to CRUD operations?",
+      "answer": "POST maps to Create (adding new data), GET maps to Read (retrieving data), PUT or PATCH maps to Update (PUT replaces the entire resource; PATCH modifies part of it), and DELETE maps to Delete."
+    },
+    {
+      "id": 5,
+      "question": "What is the difference between the Origin, Host, and Referer request headers?",
+      "answer": "Host specifies the target endpoint host receiving the request, Origin indicates the origin host where the request is coming from, and Referer shows the specific page from which the request originated."
+    },
+    {
+      "id": 6,
+      "question": "Which response headers help with caching and resource validation?",
+      "answer": "Cache-Control, Last-Modified, ETag, and Expires work together to control how long responses are cached, determine when a resource becomes stale, and validate whether cached data has changed."
+    },
+    {
+      "id": 7,
+      "question": "What is the difference between 401 Unauthorized and 403 Forbidden?",
+      "answer": "401 Unauthorized means the client has not authenticated yet and must provide valid credentials. 403 Forbidden means the server understands the request, but the client does not have permission to access the resource."
+    },
+    {
+      "id": 8,
+      "question": "What do 201 Created and 204 No Content indicate?",
+      "answer": "201 Created confirms a new resource was successfully created (often after a POST request), while 204 No Content indicates success with no response body to return (typically after a DELETE operation)."
+    }
+  ]
+}

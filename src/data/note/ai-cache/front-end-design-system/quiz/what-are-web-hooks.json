@@ -1,0 +1,72 @@
+{
+  "topic": "Webhooks",
+  "description": "Test your knowledge of event-driven webhooks, polling vs webhooks, HTTP POST callbacks, and security/retry concepts.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why are webhooks more efficient than polling for payment status updates?",
+      "options": [
+        "Polling sends repetitive API requests even when nothing changed, whereas webhooks notify in real time only when status changes",
+        "Webhooks avoid using HTTP entirely",
+        "Polling can only handle GET requests on localhost"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Polling wastes resources by repeatedly asking for status updates, while webhooks send a real-time notification only when the event occurs."
+    },
+    {
+      "id": 2,
+      "question": "How are webhooks best described?",
+      "options": [
+        "A client-side DOM rendering engine",
+        "An event-driven mechanism where a third-party service calls your callback endpoint over HTTP when an event occurs",
+        "A browser caching layer inside service workers"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Webhooks are event-driven: you give a third-party service a callback URL, and it calls you back over HTTP when a specific event finishes."
+    },
+    {
+      "id": 3,
+      "question": "Which HTTP method and API style do webhooks typically use according to the notes?",
+      "options": [
+        "GET REST API",
+        "DELETE REST API",
+        "POST REST API"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Under 'Things to Remember', webhooks use a POST REST API along with payload, authorization, and a secret key."
+    },
+    {
+      "id": 4,
+      "question": "What security and reliability mechanisms are listed as key things to remember for webhooks?",
+      "options": [
+        "Authorization, secret key, retry, verification, and acknowledgment",
+        "HTML parsing, CSSOM, and Render Tree",
+        "DNS lookup, three-way handshake, and 101 Switching Protocols"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Webhooks involve payload, authorization, secret key, and a retry mechanism for verification and acknowledgment."
+    },
+    {
+      "id": 5,
+      "question": "In the GitHub example from the episode, what triggers a webhook?",
+      "options": [
+        "Opening Chrome DevTools in incognito mode",
+        "Pushing code to the main branch, which can trigger notifications or deployment emails",
+        "Running setInterval every 5 seconds"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GitHub webhooks deliver notifications to an external web server whenever events like pushing to the main branch occur."
+    },
+    {
+      "id": 6,
+      "question": "Which set accurately lists the three main webhook usage categories covered in the notes?",
+      "options": [
+        "CSS styling, DOM layouting, and bytecode compilation",
+        "Notification systems, data synchronization, and automation",
+        "DNS resolution, IPv6 assignment, and ISP routing"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes highlight notification systems, data synchronization, and automation (such as GitHub deployment triggers) as key webhook usages."
+    }
+  ]
+}

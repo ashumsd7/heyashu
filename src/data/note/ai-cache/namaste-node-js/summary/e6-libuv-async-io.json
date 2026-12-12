@@ -1,0 +1,34 @@
+{
+  "intro": "Episode 6 clarifies one of the most important mental models in Node.js: JavaScript and the V8 engine are synchronous and single-threaded, whereas Node.js achieves asynchronous, non-blocking I/O through `libuv` acting as middleware to the operating system.",
+  "sections": [
+    {
+      "heading": "Synchronous vs. Asynchronous Execution",
+      "definition": "Synchronous code executes one task after another on a single lane, while asynchronous execution offloads slow tasks so fast operations are never blocked.",
+      "points": [
+        "JavaScript executes line by line in a single-threaded, synchronous manner",
+        "Restaurant analogy: if Person B orders noodles (5 min) and C orders pizza (10 min), synchronous serving forces Person D (who only wants a 0-min Coke) to wait behind them",
+        "Asynchronous serving moves slow orders (pizza, noodles) to a separate waiting queue so quick orders (Coke for A and D) are served immediately"
+      ]
+    },
+    {
+      "heading": "How the JS Engine Runs Synchronous Code",
+      "definition": "Inside V8, components like the Call Stack, Memory Heap, and Garbage Collector (all written in C++) execute synchronous JavaScript rapidly using Execution Contexts.",
+      "points": [
+        "JS engine components—Call Stack, Garbage Collector, and Memory Heap—are C++ programs, not hardware",
+        "Execution starts with parsing/tokenization and creates the Global Execution Context inside the Call Stack",
+        "Each function call (such as `multiply(a, b)`) creates a new Execution Context on the Call Stack, runs, and pops off when finished",
+        "JS engines execute pure synchronous code in milliseconds"
+      ]
+    },
+    {
+      "heading": "libuv: Node.js's Async Superhero",
+      "definition": "Because V8 cannot talk to the OS, wait on timers, or read files, Node.js relies on `libuv` (a C library) to handle asynchronous I/O and hand completed callbacks back to V8.",
+      "points": [
+        "V8 is strictly for running JavaScript—it has no built-in way to wait for `setTimeout`, read files, query databases, or make network calls",
+        "`libuv` is a C library acting as middleware between V8 and the Operating System",
+        "Async tasks (timers, file I/O, networking) are delegated to `libuv`, which communicates with the OS using its event loop and thread pool",
+        "Once `libuv` finishes an async task, V8 executes the resulting callback on the Call Stack—making Node.js overall asynchronous even though V8 is synchronous"
+      ]
+    }
+  ]
+}

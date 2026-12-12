@@ -1,0 +1,31 @@
+{
+  "topic": "Browser Database and Caching Overview",
+  "description": "Concise Q&A covering the four frontend caching levels and four browser storage options.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why does frontend caching matter?",
+      "answer": "When data is received in the frontend, caching across appropriate layers helps optimize application performance."
+    },
+    {
+      "id": 2,
+      "question": "What are the four levels where frontend caching occurs?",
+      "answer": "1. HTTP Cache, 2. Service Worker, 3. API Caching, and 4. Application-Level Caching (such as state management using Redux)."
+    },
+    {
+      "id": 3,
+      "question": "What is Application-Level Caching in this context?",
+      "answer": "Application-Level Caching refers to holding and reusing fetched data inside frontend state management tools such as Redux."
+    },
+    {
+      "id": 4,
+      "question": "Which four browser databases/storage options are covered in this section?",
+      "answer": "1. Local Storage, 2. Session Storage, 3. Cookies, and 4. IndexedDB."
+    },
+    {
+      "id": 5,
+      "question": "Can browser databases be used for caching?",
+      "answer": "Yes. Local Storage, Session Storage, Cookies, and IndexedDB can all be used to cache data efficiently depending on size, persistence, and workflow requirements."
+    }
+  ]
+}

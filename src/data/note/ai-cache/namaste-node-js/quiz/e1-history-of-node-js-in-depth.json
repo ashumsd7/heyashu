@@ -1,0 +1,94 @@
+{
+  "topic": "E1: History of Node.js in Depth",
+  "description": "Test your knowledge of Node.js's core definition and its historical timeline from Ryan Dahl in 2009 to the OpenJS Foundation in 2019.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What engine is Node.js built on top of?",
+      "options": [
+        "SpiderMonkey Engine",
+        "Chrome V8 JS Engine",
+        "JavaScriptCore Engine"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Node.js is a JavaScript runtime built on top of Chrome's V8 JS Engine that executes JavaScript outside web browsers."
+    },
+    {
+      "id": 2,
+      "question": "Who created Node.js and in what year was the first version released?",
+      "options": [
+        "Ryan Dahl in 2009",
+        "Fedor Indutny in 2014",
+        "Isaac Z. Schlueter in 2010"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The first version of Node.js came out in 2009 and was developed by Ryan Dahl."
+    },
+    {
+      "id": 3,
+      "question": "What major milestone happened in 2010 in the Node.js ecosystem?",
+      "options": [
+        "Windows support was added",
+        "The OpenJS Foundation was formed",
+        "NPM (Node Package Manager) was born"
+      ],
+      "correctAnswer": 2,
+      "explanation": "In 2010, NPM was introduced as a package manager so anyone could publish and share packages publicly."
+    },
+    {
+      "id": 4,
+      "question": "Which two companies collaborated in 2011 to bring Node.js support to Windows?",
+      "options": [
+        "Google and Mozilla",
+        "Joyent and Microsoft",
+        "Oracle and IBM"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Originally Node.js only supported macOS and Linux; in 2011, Joyent and Microsoft brought Windows support."
+    },
+    {
+      "id": 5,
+      "question": "Who took over managing Node.js in 2012 after Joyent stepped back?",
+      "options": [
+        "Isaac Z. Schlueter (creator of NPM)",
+        "Akshay Saini",
+        "Michael Widenius"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In 2012, Joyent announced it would no longer manage Node.js, and Isaac Z. Schlueter (the creator of NPM) took over."
+    },
+    {
+      "id": 6,
+      "question": "Why did Fedor Indutny fork Node.js to create IO.js in 2014?",
+      "options": [
+        "To remove JavaScript support from Node.js",
+        "Because development had become slow and contributors wanted faster progress",
+        "Because Microsoft shut down Windows support"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Because development had slowed down after Joyent stepped back, Fedor Indutny and other contributors forked Node.js into IO.js in 2014."
+    },
+    {
+      "id": 7,
+      "question": "How were the conflicts between IO.js and Node.js resolved in September 2015?",
+      "options": [
+        "IO.js was deleted completely without merging",
+        "The Node.js Foundation was created to legally manage and reunite them",
+        "Ryan Dahl rewrote Node.js in Java"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In September 2015, the Node.js Foundation was formed as a legal foundation to resolve conflicts between io.js and Node.js."
+    },
+    {
+      "id": 8,
+      "question": "Which organization currently manages Node.js following the 2019 foundation merger?",
+      "options": [
+        "OpenJS Foundation",
+        "ECMA International",
+        "Apache Foundation"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In 2019, two foundations merged ('git merge two-foundations'), and the OpenJS Foundation now manages Node.js."
+    }
+  ]
+}

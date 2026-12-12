@@ -1,0 +1,31 @@
+{
+  "topic": "Browser Session Storage",
+  "description": "Q&A covering Session Storage lifetime, API methods, tab isolation/duplication rules, and recommended usage boundaries.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does Session Storage differ from Local Storage?",
+      "answer": "Session Storage shares Local Storage's 5MB limit, synchronous nature, serialized string storage, and `setItem`/`getItem`/`removeItem`/`clear` API, but it clears when the tab or window closes."
+    },
+    {
+      "id": 2,
+      "question": "Does Session Storage survive a page reload?",
+      "answer": "Yes. Reloading the same tab preserves the data stored in Session Storage."
+    },
+    {
+      "id": 3,
+      "question": "How does Session Storage behave across different tabs or duplicated tabs on the same domain?",
+      "answer": "Switching to another tab on the same domain does not expose the first tab's data. Duplicating a tab initializes a fresh Session Storage state for the new tab and does not sync with the original."
+    },
+    {
+      "id": 4,
+      "question": "What are the best use cases for Session Storage?",
+      "answer": "It is best suited for temporary data related to the current browser tab session."
+    },
+    {
+      "id": 5,
+      "question": "What should you avoid putting in Session Storage?",
+      "answer": "Avoid storing sensitive data, large datasets, asynchronous operation workloads (because it is synchronous), or data that needs long-term persistence."
+    }
+  ]
+}

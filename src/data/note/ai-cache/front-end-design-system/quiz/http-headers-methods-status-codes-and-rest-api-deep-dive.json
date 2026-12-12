@@ -1,0 +1,105 @@
+{
+  "topic": "HTTP Headers, Methods, Status Codes & REST APIs",
+  "description": "Test your knowledge of REST architecture, URL parts, HTTP methods, headers, and status codes.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In a 3-tier architecture using the restaurant analogy, what are the three separate layers?",
+      "options": [
+        "Dining area (frontend), kitchen (backend), and storage (database)",
+        "URL, headers, and body",
+        "Scheme, host, and fragment"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A 3-tier architecture separates the frontend (dining area), backend (kitchen), and database (storage)."
+    },
+    {
+      "id": 2,
+      "question": "Which part of a URL is used only on the client side and is never sent to the server?",
+      "options": [
+        "Query string (?key=value)",
+        "Path (/api/todos)",
+        "Fragment (#section)"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The URL fragment (#) scrolls to or references an HTML element id on the client side and is never sent to the server."
+    },
+    {
+      "id": 3,
+      "question": "What is the difference between PUT and PATCH?",
+      "options": [
+        "PUT deletes a resource; PATCH creates a new resource",
+        "PUT replaces the entire set of data; PATCH updates only part of the data",
+        "PUT only fetches headers; PATCH fetches the full body"
+      ],
+      "correctAnswer": 1,
+      "explanation": "PUT replaces an entire resource, whereas PATCH modifies or replaces a specific part of the resource."
+    },
+    {
+      "id": 4,
+      "question": "Which HTTP method retrieves only the response headers without the response body?",
+      "options": [
+        "HEAD",
+        "TRACE",
+        "OPTIONS"
+      ],
+      "correctAnswer": 0,
+      "explanation": "HEAD works like GET but returns only the headers, not the actual body data."
+    },
+    {
+      "id": 5,
+      "question": "What does the 'Stateless' benefit of REST APIs mean?",
+      "options": [
+        "The server cannot use JSON or XML",
+        "The server does not retain previous request information and processes each request independently",
+        "The server stores all frontend HTML in memory"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Statelessness means the server does not retain previous client state between requests; each request carries what the server needs to process it."
+    },
+    {
+      "id": 6,
+      "question": "Which response header tells the browser to store a cookie for future requests?",
+      "options": [
+        "Accept-Encoding",
+        "Referer",
+        "Set-Cookie"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Set-Cookie is sent in the server's HTTP response headers to instruct the client to store cookies for maintaining session state."
+    },
+    {
+      "id": 7,
+      "question": "What is the difference between 302 Found and 307 Temporary Redirect?",
+      "options": [
+        "307 ensures the client does not change the HTTP method used",
+        "302 is a server error and 307 is a client error",
+        "307 is permanent while 302 is informational"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Both indicate a temporary redirect, but 307 guarantees the client must not change the HTTP method when redirecting."
+    },
+    {
+      "id": 8,
+      "question": "Which status code is typically returned when a client sends too many requests in a short period?",
+      "options": [
+        "403 Forbidden",
+        "429 Too Many Requests",
+        "502 Bad Gateway"
+      ],
+      "correctAnswer": 1,
+      "explanation": "429 Too Many Requests indicates rate limiting when a client makes too many requests in a short timeframe."
+    },
+    {
+      "id": 9,
+      "question": "What does a 504 Gateway Timeout status code mean?",
+      "options": [
+        "The client sent malformed JSON syntax",
+        "The resource was deleted with no content to return",
+        "The server did not receive a timely response from an upstream server"
+      ],
+      "correctAnswer": 2,
+      "explanation": "504 Gateway Timeout is a 5XX server error indicating an upstream server failed to respond in time."
+    }
+  ]
+}

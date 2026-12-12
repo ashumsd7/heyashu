@@ -1,0 +1,31 @@
+{
+  "intro": "Different web tasks need different rules for moving data across networks. This episode provides a concise reference to eight core communication protocols—from HTTP and TCP to UDP, QUIC, WebSocket, SMTP, and FTP.",
+  "sections": [
+    {
+      "heading": "Web Browsing Protocols: HTTP, HTTPS, and HTTP/3 QUIC",
+      "definition": "HTTP and its secure and modern variants power web browsing by structuring client-server requests, encryption, and fast transport.",
+      "points": [
+        "HTTP (Hypertext Transfer Protocol): transfers hypertext documents over a TCP connection via Request and Response messages",
+        "HTTPS (Hypertext Transfer Protocol Secure): extends HTTP with TLS (Transport Layer Security), exchanging a public key and session key for encrypted communication",
+        "HTTP/3 QUIC (Quick UDP Internet Connections): modern protocol built on UDP with header compression and improved connection handling, suited for IoT and Virtual Reality"
+      ]
+    },
+    {
+      "heading": "Transport Layer: TCP vs UDP",
+      "definition": "TCP prioritizes guaranteed, ordered delivery through handshakes, whereas UDP prioritizes raw speed without handshakes.",
+      "points": [
+        "TCP (Transmission Control Protocol): uses a three-way handshake and guarantees no data packets are lost; used for web browsing and email",
+        "UDP (User Datagram Protocol): skips handshakes to send and receive data immediately; ideal for video conferencing where speed outweighs guaranteed delivery"
+      ]
+    },
+    {
+      "heading": "Real-Time, Email, and File Transfer Protocols",
+      "definition": "Specialized protocols handle continuous bidirectional messaging, email routing, and large file transfers.",
+      "points": [
+        "WebSocket: starts as an HTTP connection and upgrades to a full-duplex connection for continuous two-way data in chat apps and real-time systems",
+        "SMTP (Simple Mail Transfer Protocol): routes and delivers email messages across networks through intermediate SMTP servers",
+        "FTP (File Transfer Protocol): dedicated protocol designed for transferring large files between computers over a network"
+      ]
+    }
+  ]
+}

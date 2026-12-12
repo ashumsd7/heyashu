@@ -1,0 +1,44 @@
+{
+  "intro": "GraphQL lets the frontend request the exact fields it needs in one request instead of calling multiple REST endpoints. This episode explains graph-based data fetching, GraphQL vs REST tradeoffs, SDL schemas, resolvers, and running an Apollo Server.",
+  "sections": [
+    {
+      "heading": "Why GraphQL: Solving Overfetching and Underfetching",
+      "definition": "GraphQL (Graph Query Language) treats interconnected data as a graph and gives the client declarative control over the exact shape of the response.",
+      "points": [
+        "Avoids overfetching: requesting only firstName and lastName omits extra server fields like userVillage or pincode",
+        "Avoids underfetching: related data (such as continents, countries, and languages) can be fetched in a single request",
+        "Improves mobile performance by minimizing unnecessary payload transfer",
+        "Uses a single endpoint, strong typing, built-in introspection, and supports real-time subscriptions"
+      ]
+    },
+    {
+      "heading": "REST API vs GraphQL Comparison",
+      "definition": "REST relies on multiple fixed-response endpoints and explicit versioning, whereas GraphQL uses one endpoint with a strongly typed, client-driven schema.",
+      "points": [
+        "Endpoints: REST uses multiple endpoints; GraphQL uses a single endpoint",
+        "Control: REST servers define fixed responses; GraphQL clients declare exact fields via queries and mutations",
+        "Versioning: REST requires explicit versioning; GraphQL evolves through a flexible schema without versioning",
+        "Caching & Real-time: REST uses HTTP caching and polling/WebSockets; GraphQL supports fine-grained caching and built-in subscriptions"
+      ]
+    },
+    {
+      "heading": "Core Building Blocks of GraphQL",
+      "definition": "GraphQL applications are built from a Creator (server) and Consumer (client) connected through schemas, operations, and resolvers.",
+      "points": [
+        "Schema / SDL (Schema Definition Language): defines Scalar types (Int, String, Boolean, ID) and Custom types (Book, Author)",
+        "Operations: Queries fetch data, while Mutations update or modify data",
+        "Resolvers: server functions matching schema query/mutation names that fetch or update data in a database or data source"
+      ]
+    },
+    {
+      "heading": "Server and Client Implementation Flow",
+      "definition": "Tools like Apollo Server connect typeDefs and resolvers, while clients interact via standard HTTP POST requests or client libraries.",
+      "points": [
+        "Server setup uses @apollo/server and graphql, passing typeDefs and resolvers into ApolloServer and startStandaloneServer",
+        "GraphQL Playground / Apollo Sandbox lets developers test queries interactively via introspection",
+        "Under the hood, clients send an HTTP POST request with JSON containing query, variables, and operationName",
+        "Client libraries like Apollo Client and graphql-hooks simplify caching and state management on the frontend"
+      ]
+    }
+  ]
+}

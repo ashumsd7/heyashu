@@ -1,0 +1,31 @@
+{
+  "topic": "Web Routing & Protected Routes",
+  "description": "Q&A covering URL planning, redirects, MPA vs SPA routing, routing libraries, and protected route wrappers.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why is choosing routes carefully before production so important?",
+      "answer": "Changing URLs after production affects the codebase's file structure, degrades user and developer experience, and hurts SEO and website rankings. If a route must change, redirect from the old route to the new one."
+    },
+    {
+      "id": 2,
+      "question": "How do Single-Page Applications (SPAs) differ from traditional Multiple-Page Applications (MPAs)?",
+      "answer": "Traditional MPAs served separate HTML files (`index.html`, `about.html`, `contact.html`) and required a full page reload on every navigation. SPAs run on a single page and render different routes smoothly without full reloads."
+    },
+    {
+      "id": 3,
+      "question": "How do modern frontend frameworks handle routing?",
+      "answer": "Frameworks either provide built-in routers or use third-party routing libraries—such as `react-router-dom` in React, and dedicated routers in Angular and Vue.js."
+    },
+    {
+      "id": 4,
+      "question": "What is the difference between public routes and protected routes?",
+      "answer": "Public routes like `/about` and `/terms` are open to all visitors, while protected routes like `/billing` hold user-specific or sensitive information and must be restricted to authorized users."
+    },
+    {
+      "id": 5,
+      "question": "How do you implement protected routes in code?",
+      "answer": "Create a wrapper component around restricted routes that checks whether the user is logged in and prevents unauthorized users from accessing non-public routes."
+    }
+  ]
+}

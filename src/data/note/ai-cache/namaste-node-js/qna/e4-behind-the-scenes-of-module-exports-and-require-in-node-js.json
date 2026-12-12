@@ -1,0 +1,36 @@
+{
+  "topic": "E4: Module.exports & Require in Node.js",
+  "description": "Clear Q&A on module scope, `require`, `module.exports`, built-in modules, and CommonJS vs. ES Modules.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a module in Node.js?",
+      "answer": "A module is a collection of code that remains private and isolated in its own scope by default, sharing only what is explicitly exposed using `exports` or `module.exports`."
+    },
+    {
+      "id": 2,
+      "question": "Why can't you call a function from `sum.js` in `app.js` just by writing `require('./sum.js')`?",
+      "answer": "Calling `require('./sum.js')` runs the code inside `sum.js`, but Node.js modules are encapsulated to prevent naming conflicts. You must explicitly export the function using `module.exports` in `sum.js` and capture it in `app.js`."
+    },
+    {
+      "id": 3,
+      "question": "How do you export and import multiple functions or variables in CommonJS?",
+      "answer": "Assign an object containing the items to `module.exports` (e.g., `module.exports = { sayHello, name }`), then use object destructuring when importing: `const { sayHello, name } = require('./multipleExport.js')`."
+    },
+    {
+      "id": 4,
+      "question": "What is the default value of `module.exports`, and what happens if you forget the `s`?",
+      "answer": "By default, `module.exports` is an empty object `{}`. You must write `module.exports` (plural), not `module.export`."
+    },
+    {
+      "id": 5,
+      "question": "What are the key differences between CommonJS (CJS) and ES Modules (ESM)?",
+      "answer": "CommonJS (`require` / `module.exports`) is Node.js's default module system, loads modules synchronously, and runs in non-strict mode. ES Modules (`import` / `export`) are the modern standard (used in React and newer libraries), can load asynchronously for better performance, and run in strict mode."
+    },
+    {
+      "id": 6,
+      "question": "How do you use ES Modules in a Node.js project?",
+      "answer": "Create a `package.json` file with `\"type\": \"module\"`, after which you can use `export` and `import` syntax instead of `module.exports` and `require`."
+    }
+  ]
+}

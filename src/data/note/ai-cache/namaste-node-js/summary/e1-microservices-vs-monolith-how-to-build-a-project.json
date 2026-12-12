@@ -1,0 +1,35 @@
+{
+  "intro": "Season 2 Episode 1 introduces the Software Development Lifecycle (SDLC) Waterfall phases and compares Monolith and Microservices architectures so you know how real-world projects are structured before building one.",
+  "sections": [
+    {
+      "heading": "SDLC (Waterfall Model) Phases",
+      "definition": "SDLC (Software Development Lifecycle) defines the step-by-step lifecycle a software project follows from initial idea to ongoing maintenance.",
+      "points": [
+        "1. Requirement: Project Managers, CTO/CEO, and designers define project requirements",
+        "2. Design: Engineers or tech leads create High-Level Design (HLD) and Low-Level Design (LLD)",
+        "3. Development: Developers write the application code",
+        "4. Testing: QA (plus developer-written test cases) validates behavior",
+        "5. Deployment & Maintenance: DevOps/senior devs deploy the app, and the team maintains and iterates on new requirements"
+      ]
+    },
+    {
+      "heading": "Monolith Architecture",
+      "definition": "A Monolith keeps everything—frontend, backend, database logic, and extra features like email sending—inside one large codebase and repository.",
+      "points": [
+        "All developers work inside the same large codebase (often a single monorepo)",
+        "Simple to start with, as everything lives in one project",
+        "As the codebase grows, code reviews, maintenance, and running everything locally (backend + frontend + Docker) become heavy and resource-intensive"
+      ]
+    },
+    {
+      "heading": "Microservices Architecture",
+      "definition": "Microservices split an application into small, standalone services—each owning a dedicated responsibility like email notifications—that run and scale independently.",
+      "points": [
+        "Each service is an independent project focused on one job (e.g., an email notification microservice)",
+        "Easier to debug, maintain, scale, and assign independently to different developers or teams",
+        "Allows choosing different tech stacks for different services when needed",
+        "Lighter local development compared to running an entire monolith stack at once"
+      ]
+    }
+  ]
+}

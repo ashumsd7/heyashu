@@ -1,0 +1,83 @@
+{
+  "topic": "E4: Module.exports & Require in Node.js",
+  "description": "Assess your understanding of module encapsulation, `require`, `module.exports`, and the differences between CommonJS and ES Modules.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What happens if you `require('./sum.js')` without exporting anything from `sum.js`?",
+      "options": [
+        "Its code runs, but its variables and functions remain private and inaccessible",
+        "Its functions are automatically attached to `global`",
+        "Node.js throws a syntax error before running `sum.js`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Requiring a module executes its code, but modules are encapsulated by default so you cannot access its variables or functions unless they are exported."
+    },
+    {
+      "id": 2,
+      "question": "Why are Node.js modules protected (encapsulated) by default?",
+      "options": [
+        "To force every project to use ES Modules",
+        "To avoid variable and function conflicts between different modules",
+        "To prevent `console.log` from running in imported files"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Modules keep their variables and functions isolated in their own scope to avoid conflicts with other modules."
+    },
+    {
+      "id": 3,
+      "question": "What is the default value of `module.exports` in a CommonJS module?",
+      "options": [
+        "undefined",
+        "null",
+        "An empty object `{}`"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Episode 4 shows that printing `module.exports` by default in CommonJS returns an empty object `{}`."
+    },
+    {
+      "id": 4,
+      "question": "How do you export multiple items (like `sayHello` and `name`) from a CommonJS module?",
+      "options": [
+        "Bundle them into an object assigned to `module.exports`, e.g., `module.exports = { sayHello, name }`",
+        "Call `require()` twice in the exporting file",
+        "Assign them to `window`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "To export multiple items in CommonJS, assign an object containing them to `module.exports` and destructure them when calling `require()`."
+    },
+    {
+      "id": 5,
+      "question": "How do you enable ES Modules (ESM) in a Node.js project using `package.json`?",
+      "options": [
+        "Add `\"module\": \"commonjs\"`",
+        "Add `\"type\": \"module\"`",
+        "Add `\"strict\": true`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Adding `\"type\": \"module\"` in `package.json` tells Node.js to use ES Modules (`import`/`export`) for the project."
+    },
+    {
+      "id": 6,
+      "question": "Which statement accurately compares CommonJS (CJS) and ES Modules (ESM)?",
+      "options": [
+        "CJS is synchronous and non-strict; ESM can be asynchronous and runs in strict mode",
+        "CJS runs only in React; ESM runs only in Node.js",
+        "CJS uses `import`; ESM uses `require`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "CJS (`require`/`module.exports`) is synchronous and runs in non-strict mode, whereas ESM (`import`/`export`) can be asynchronous and runs in strict mode."
+    },
+    {
+      "id": 7,
+      "question": "What execution order occurs when `app.js` calls `require('./sum.js')`?",
+      "options": [
+        "`app.js` finishes completely before `sum.js` runs",
+        "The code in `sum.js` runs first, then the rest of `app.js` executes",
+        "Both files are skipped unless `type: module` is set"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Because CommonJS `require` is synchronous, the required module's code executes first before the remaining lines of the entry file run."
+    }
+  ]
+}

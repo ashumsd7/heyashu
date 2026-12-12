@@ -1,0 +1,72 @@
+{
+  "topic": "LLD: YouTube Live Chat UI",
+  "description": "Test your understanding of building a YouTube Live Chat UI in React, including interval polling, capping chat state with `slice(-5)`, and auto-scrolling via `useRef`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How often does `YoutubeChat` poll `fetchData()` for new comments?",
+      "options": [
+        "Every 500 ms",
+        "Every 5000 ms (5 seconds)",
+        "Every 60000 ms (1 minute)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The `useEffect` hook calls `setInterval(() => { fetchData() }, 5000)` and cleans it up with `clearInterval(s)`."
+    },
+    {
+      "id": 2,
+      "question": "Why does `setComments` run `oldData = oldData.slice(-5)` when `oldData?.length > 5`?",
+      "options": [
+        "To sort comments alphabetically by user name",
+        "To keep only the most recent messages and prevent the chat DOM/state from growing endlessly",
+        "To delete the newest comment every 5 seconds"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Trimming `oldData` with `.slice(-5)` before appending `newComment` caps the chat list so the browser doesn't slow down with unbounded DOM nodes."
+    },
+    {
+      "id": 3,
+      "question": "After trimming with `oldData.slice(-5)` and returning `[...oldData, newComment]`, how many comments remain in state once `oldData.length > 5`?",
+      "options": [
+        "5 comments",
+        "6 comments",
+        "10 comments"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`oldData.slice(-5)` keeps 5 previous comments and `[...oldData, newComment]` appends 1 new comment, resulting in 6 comments."
+    },
+    {
+      "id": 4,
+      "question": "How does the chat container automatically scroll to show newly arrived messages?",
+      "options": [
+        "By calling `window.scrollTo(0, 0)`",
+        "By attaching `myRef` (`useRef()`) to the chat container and setting `myRef.current.scrollTop = myRef.current.scrollHeight`",
+        "By using `overflow-hidden` on the chat `<div>`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`myRef` references the `overflow-y-auto` chat container, and setting `scrollTop = scrollHeight` scrolls it to the bottom."
+    },
+    {
+      "id": 5,
+      "question": "Where do the sender name and message body for each polled comment come from in `YoutubeChat`?",
+      "options": [
+        "`generateRandomName()` picks a random name from a list, and `data.body` comes from the JSONPlaceholder API response",
+        "Both come from `localStorage`",
+        "Users type them into an `<input>` box on every tick"
+      ],
+      "correctAnswer": 0,
+      "explanation": "`fetchData` fetches `https://jsonplaceholder.typicode.com/comments/1` for `data.body` and calls `generateRandomName()` for the author name."
+    },
+    {
+      "id": 6,
+      "question": "What happens if you omit `return () => clearInterval(s)` in `useEffect`?",
+      "options": [
+        "The YouTube `<iframe>` stops rendering",
+        "The 5-second polling interval continues running after the component unmounts",
+        "`SingleComment` stops accepting props"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Without clearing the interval on unmount, the timer keeps firing `fetchData()` in the background."
+    }
+  ]
+}

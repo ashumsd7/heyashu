@@ -1,0 +1,83 @@
+{
+  "topic": "HLD: Photo-Sharing App (Instagram)",
+  "description": "Test your understanding of designing an Instagram-like photo-sharing app: requirements, framework-agnostic architecture, data models, APIs, feed/asset optimization, and media uploads.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In the Architecture Design section of an Instagram HLD interview, what should you avoid and what should you focus on instead?",
+      "options": [
+        "Avoid framework/language-specific details and folder structure; focus on client-server design, MVC, and data flow",
+        "Focus exclusively on React folder naming conventions",
+        "Skip client-server interactions and only design CSS animations"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Architecture is not about folder structure or specific frameworks; focus on high-level server/client design, MVC, client-server interactions, and data flow."
+    },
+    {
+      "id": 2,
+      "question": "Which of the following are Non-Functional Requirements listed for the Instagram photo-sharing app?",
+      "options": [
+        "Create Post, Stories, and Reels",
+        "Security & Privacy, Accessibility, SEO, Offline Support, and i18n/l10n",
+        "Like, Comments, and Profile & Followers"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Stories, Reels, Posts, Likes, and Profiles are functional requirements; Security & Privacy, Accessibility, SEO, Offline Support, and i18n/l10n are non-functional requirements."
+    },
+    {
+      "id": 3,
+      "question": "Which fields belong to the Post Data model in the episode?",
+      "options": [
+        "`id`, `caption`, `createdAt`, `updatedAt`, `userId`, `mediaIds[]`",
+        "`postIds[]`, `totalPosts`",
+        "`id`, `name`, `profilePhotoUrl`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Post Data stores `id`, `caption`, `createdAt`, `updatedAt`, `userId`, and `mediaIds[]` (`postIds[]`/`totalPosts` belong to Feed List; `name`/`profilePhotoUrl` belong to User Data)."
+    },
+    {
+      "id": 4,
+      "question": "Which two API endpoints and parameters are highlighted for feed retrieval and posting?",
+      "options": [
+        "`/login` and `/logout`",
+        "`/feedList` (GET with `pageNo`, `size`) and `/create-post` (create post, upload media)",
+        "`/delete-story` and `/export-csv`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The episode defines `GET /feedList` with `pageNo` and `size`, plus `/create-post` for creating posts and uploading media."
+    },
+    {
+      "id": 5,
+      "question": "Which techniques are recommended under Asset Optimization for images?",
+      "options": [
+        "Serving only uncompressed BMP files",
+        "Using WebP/SVGs, `srcset`, `userAgent`, DPR (Device Pixel Ratio), connectivity checks, and image prefetching",
+        "Storing every video inside `document.cookie`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Asset optimization uses modern formats (WebP/SVGs), `srcset`, `userAgent`, DPR, device connectivity awareness, and prefetching."
+    },
+    {
+      "id": 6,
+      "question": "Which combination of techniques supports Feed Optimization in the Instagram HLD?",
+      "options": [
+        "SSR (above-the-fold), Lazy Loading, Infinite Scroll (Virtualization & Intersection Observer), Code Splitting, Loading Shimmers, Web Workers, and Optimistic Updates",
+        "Blocking the main thread with synchronous `localStorage` loops",
+        "Disabling virtualization and rendering 10,000 videos on initial mount"
+      ],
+      "correctAnswer": 0,
+      "explanation": "All of those—SSR, lazy loading, virtualized infinite scroll with Intersection Observer, code splitting, shimmers, preserving feed state, Web Workers, and optimistic updates—are listed under Feed Optimization."
+    },
+    {
+      "id": 7,
+      "question": "How can image editing (crop, resize, filters) and file uploads be implemented on the frontend?",
+      "options": [
+        "Canvas API or CSS Filters for editing; HTTPS POST with `multipart/form-data`, Base64 encoding, multi-selection, and file chunking for uploads",
+        "XMLHttpRequest GET requests with query-string pixels",
+        "Session Storage strings only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Image editing uses Canvas API or CSS Filters, while file upload uses HTTPS POST with `multipart/form-data`, Base64 encoding, multi-selection, and file chunking."
+    }
+  ]
+}

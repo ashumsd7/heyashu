@@ -1,0 +1,34 @@
+{
+  "intro": "Instead of hammering the server with empty checks like short polling, long polling holds a request open until data actually changes or a timeout hits. This episode breaks down how long polling works on both client and Express server.",
+  "sections": [
+    {
+      "heading": "Long Polling vs Short Polling",
+      "definition": "In long polling, the server does not reply immediately if nothing has changed; it keeps the connection open until new data arrives or a timeout occurs.",
+      "points": [
+        "Single long-lived connection instead of frequent empty requests",
+        "If data hasn't changed within a timeout window, the server responds with the current available data",
+        "Reduces total API calls and lowers update latency compared to short polling",
+        "Puts load on the server from holding open connections, causing scaling issues at high concurrency"
+      ]
+    },
+    {
+      "heading": "How Client-Server Synchronization Works",
+      "definition": "The client sends its last known data identifier so the server can compare state and decide whether to respond immediately or hold the connection.",
+      "points": [
+        "Initial call sends an empty lastData string to /getData; since server data differs, it responds immediately (e.g., '2013 Congress Government')",
+        "Client updates the UI, saves the value in lastData, and immediately invokes fetchData(data) again",
+        "When data === req.query.lastData, the server pushes the response object res into a waitingClientList array",
+        "Best suited for real-time collaboration or data that changes every few minutes or hours rather than every second"
+      ]
+    },
+    {
+      "heading": "Triggering Updates to Waiting Clients",
+      "definition": "When new data arrives on the server, every suspended client request in the waiting list is resolved simultaneously.",
+      "points": [
+        "Hitting /updateData?newData=BJP_GOVT_2014 updates the server's data variable",
+        "The server loops over waitingClientList and calls client.send(data) for every waiting client",
+        "waitingClientList.length = 0 clears the queue, and clients automatically re-poll with the new lastData"
+      ]
+    }
+  ]
+}

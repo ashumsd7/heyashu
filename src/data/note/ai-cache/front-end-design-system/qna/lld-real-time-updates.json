@@ -1,0 +1,31 @@
+{
+  "topic": "LLD: Real-Time Updates",
+  "description": "Concise Q&A summarizing the five real-time update communication guides referenced in Episode 28.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does Episode 28 (LLD Real time updates) cover?",
+      "answer": "It acts as a reference hub pointing to five earlier Front-End Design System episodes that already cover real-time communication mechanisms in detail."
+    },
+    {
+      "id": 2,
+      "question": "Which five real-time communication topics are linked in this episode?",
+      "answer": "1. Short Polling, 2. Long Polling, 3. WebSockets, 4. Server-Sent Events (SSE), and 5. Webhooks."
+    },
+    {
+      "id": 3,
+      "question": "Which two polling approaches are included in the references?",
+      "answer": "Short Polling ('What is short polling! Learn with example') and Long Polling ('Practical Guide Long Polling')."
+    },
+    {
+      "id": 4,
+      "question": "Which non-polling real-time patterns are listed for study?",
+      "answer": "WebSockets ('Web Socket Lets Chat'), Server-Sent Events ('Server Sent Events: A Real time communication'), and Webhooks ('Introduction to Web hooks')."
+    },
+    {
+      "id": 5,
+      "question": "Where are the full examples for these real-time update techniques located?",
+      "answer": "Each technique has its own dedicated note in the Front-End Design System section of heyashu.in, linked directly in this episode."
+    }
+  ]
+}

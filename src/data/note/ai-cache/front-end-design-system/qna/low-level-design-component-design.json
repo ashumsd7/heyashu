@@ -1,0 +1,31 @@
+{
+  "topic": "Low-Level Design: Component Design",
+  "description": "Q&A covering front-end LLD principles, component hierarchy planning, Single Responsibility Principle (SRP), and Higher-Order Components (HOC).",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Front-end Low-Level Design (LLD)?",
+      "answer": "Front-end LLD is the detailed component-level design process in a web app's UI. It covers how individual features (like buttons, forms, modals, navbars, or sidebars) are structured, how components interact, rendering patterns, and performance."
+    },
+    {
+      "id": 2,
+      "question": "What qualities should your component code have in a frontend LLD interview?",
+      "answer": "Your code should be modular, reusable, readable, testable, and scalable—and you should clearly explain component placement, state management, scrollbars, and supporting libraries."
+    },
+    {
+      "id": 3,
+      "question": "Why is defining Component Hierarchy before coding considered mandatory?",
+      "answer": "Planning component hierarchy upfront (on paper or digital notes) gives the project better structure, makes maintenance easier, and reduces future refactoring."
+    },
+    {
+      "id": 4,
+      "question": "How do you apply the Single Responsibility Principle (SRP) in React component design?",
+      "answer": "Ensure each component focuses on a single responsibility. Instead of putting 500–600 lines of code in one component, break large components down into smaller, reusable pieces."
+    },
+    {
+      "id": 5,
+      "question": "What is a Higher-Order Component (HOC)? Give the example from the notes.",
+      "answer": "An HOC takes a component as input, wraps it to add extra behavior or UI, and returns a new enhanced component. For instance, wrapping a `Card` component inside a `PromotedCard` component adds a 'Pro' tag for premium users without modifying the original `Card`."
+    }
+  ]
+}

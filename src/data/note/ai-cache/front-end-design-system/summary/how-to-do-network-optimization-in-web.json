@@ -1,0 +1,43 @@
+{
+  "intro": "This episode covers end-to-end web network optimization—from understanding the Critical Rendering Path (CRP) and minimizing HTTP requests to script loading (`sync`, `async`, `defer`), HSTS preloading, resource hinting, `fetchpriority`, `103 Early Hints`, HTTP/2 and HTTP/3 upgrades, compression, and HTTP caching.",
+  "sections": [
+    {
+      "heading": "Critical Rendering Path & Minimizing Requests",
+      "definition": "The Critical Rendering Path (CRP) refers to the steps a browser takes before rendering a page: DOM creation, CSSOM creation, JavaScript execution, and rendering/painting—where CSS is render-blocking, JavaScript is parsing-blocking, and the first packet from the server is 14KB.",
+      "points": [
+        "Browsers limit parallel requests per origin (typically 6 to 10), so reducing HTTP requests speeds up initial load",
+        "Keep critical CSS and JS inline in the first request to improve LCP, and use SVGs or Base64 images to avoid extra image requests",
+        "Inlining critical styles and converting PNGs to SVGs can allow FCP and LCP to occur at the same time in a single load"
+      ]
+    },
+    {
+      "heading": "Loading JavaScript: Default, `async`, and `defer`",
+      "definition": "Because JavaScript is parsing-blocking, choosing between default `<script>`, `async`, and `defer` determines whether downloading and executing scripts blocks HTML parsing and delays FCP/LCP.",
+      "points": [
+        "Default `<script>`: stops HTML parsing, downloads and executes the script, then resumes parsing—delaying FCP and LCP",
+        "`async`: downloads simultaneously while HTML parses, then immediately executes and pauses HTML parsing once downloaded",
+        "`defer`: downloads in parallel without blocking HTML parsing, executes only after HTML parsing completes, and preserves script execution order"
+      ]
+    },
+    {
+      "heading": "Avoiding Redirections & Resource Hinting",
+      "definition": "Avoiding HTTP-to-HTTPS redirect delays with HSTS preloading and hinting upcoming resources (`preconnect`, `dns-prefetch`, `preload`, `prefetch`, `prerender`, `fetchpriority`, `103 Early Hints`) reduces connection and fetch latency.",
+      "points": [
+        "HSTS (HTTP Strict Transport Security) preloading forces browsers to use HTTPS directly without waiting for an HTTP-to-HTTPS redirect",
+        "`preconnect` opens a connection (DNS, TCP, SSL/TLS) in advance; `dns-prefetch` performs DNS lookup early; `preload` fetches critical current-page resources early",
+        "`prefetch` loads near-future navigation resources at low priority; `prerender` loads and caches the next page in a hidden frame; `fetchpriority` controls hint/resource priority",
+        "`103 Early Hints` lets the server hint critical subresources before the final main response is ready"
+      ]
+    },
+    {
+      "heading": "HTTP Upgrades, Compression & Caching",
+      "definition": "Modernizing transport protocols (HTTP/2 and HTTP/3), compressing payloads (Brotli and Gzip), and configuring cache headers reduce network overhead and repeat requests.",
+      "points": [
+        "HTTP/1.1 lacked multiplexing; HTTP/2 adds multiplexing, data prioritization, and stream control over a single HTTPS connection",
+        "HTTP/3 runs over UDP using QUIC instead of TCP and TLS, skipping the traditional 3-way handshake",
+        "Server compression with Brotli (more powerful) or Gzip shrinks response payloads before browser decoding",
+        "HTTP caching headers—`Cache-Control`, `Expires`, `ETag`, and `Last-Modified`—plus Service Workers help reuse cached data and cut server load"
+      ]
+    }
+  ]
+}

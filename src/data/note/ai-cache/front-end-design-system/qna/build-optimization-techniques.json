@@ -1,0 +1,36 @@
+{
+  "topic": "Build Optimization Techniques",
+  "description": "Q&A covering bundlers, code splitting, tree shaking, minification, obfuscation, vendor chunks, asset hashing, incremental compilation, HMR, and monorepos.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does a frontend bundler do, and what are its core responsibilities?",
+      "answer": "A bundler takes source files like TypeScript, SCSS, React, Angular, or Vue and outputs optimized files browsers can understand. Its responsibilities include module management, optimization, development enhancements (HMR), cross-browser compatibility, and asset management."
+    },
+    {
+      "id": 2,
+      "question": "How do Code Splitting and Vendor Chunk Splitting work together?",
+      "answer": "Code splitting breaks a monolithic JS bundle into smaller chunks loaded per page or feature. Vendor chunk splitting isolates third-party libraries into separate bundles so they are only loaded when needed."
+    },
+    {
+      "id": 3,
+      "question": "What is the difference between Tree Shaking and Pruning & Optimizing CSS?",
+      "answer": "Tree shaking eliminates unused dead JavaScript code (e.g., unused library functions) from the bundle, while pruning and optimizing CSS removes unused CSS rules and selectors from the final stylesheet."
+    },
+    {
+      "id": 4,
+      "question": "Why should production builds remove source maps and optionally use code obfuscation?",
+      "answer": "Removing source maps reduces file size and prevents exposing source code publicly. Code obfuscation alters code structure and naming conventions to make reverse engineering, tampering, or copying harder."
+    },
+    {
+      "id": 5,
+      "question": "How do Asset Hashing and Bundle Profiling improve production apps?",
+      "answer": "Asset hashing appends unique hashes to filenames so browsers cache unchanged files efficiently and re-fetch only updated ones. Bundle profiling analyzes output sizes to uncover unnecessary dependencies and oversized files."
+    },
+    {
+      "id": 6,
+      "question": "What techniques make developer builds faster?",
+      "answer": "Parallelization (running build tasks simultaneously), cache management (reusing previously built modules), incremental compilation (recompiling only changed code), and Hot Module Replacement (updating modified modules without a full reload)."
+    }
+  ]
+}

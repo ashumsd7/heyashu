@@ -1,0 +1,32 @@
+{
+  "intro": "This episode explains frontend state management from first principles—separating the UI Layer and Data Layer, managing local state, understanding props drilling and state lifting, and choosing between Context API and centralized state management libraries.",
+  "sections": [
+    {
+      "heading": "UI Layer, Data Layer & Local State",
+      "definition": "Every web app consists of a UI Layer (what the user sees) controlled by a Data Layer (the source of truth for dynamic data), where local state stores and updates dynamic data inside a component.",
+      "points": [
+        "The Data Layer drives the UI Layer and is responsible for data changes and state-related bugs",
+        "State tracks dynamically changing UI data (such as a card's image source, heading, and tags)",
+        "Local state holds dynamic data directly inside the component where those UI elements are defined"
+      ]
+    },
+    {
+      "heading": "Props Drilling & State Lifting",
+      "definition": "React uses unidirectional data flow—passing data top-down via props drilling—and solves sibling communication via state lifting to a shared parent.",
+      "points": [
+        "Props drilling passes shared data from a parent component down through child and grandchild components",
+        "Child components in React cannot communicate directly with each other",
+        "State lifting moves shared state from a child component up to the common parent so siblings (like Child 1 and Child 2) can both read and update it"
+      ]
+    },
+    {
+      "heading": "State Management Libraries & Context API",
+      "definition": "For medium-to-large apps with complex hierarchies, centralized reactive stores prevent deep prop drilling, while small projects can rely on local state, props, or React's built-in Context API.",
+      "points": [
+        "State management libraries provide a centralized store shared across pages so Component A on Page 1 can share data with Component B on Page 2",
+        "Stores are reactive: when data changes, subscribed components automatically re-render",
+        "Use external state libraries only for medium/large apps; for small apps, local state, props drilling, or React's built-in Context API (defined at root or page level) is sufficient"
+      ]
+    }
+  ]
+}

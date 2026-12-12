@@ -1,0 +1,36 @@
+{
+  "topic": "E2: JS on Server",
+  "description": "Questions and answers explaining servers, DNS resolution, the relationship between V8 and Node.js, and why C++ powers JS engines.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the difference between a local server and a remote/cloud server?",
+      "answer": "A server is a machine that serves a page or service. When your own computer serves a project locally (like a React app), it acts as a local server; when the machine serving requests is located remotely (e.g., in another country), it is called a remote or cloud server."
+    },
+    {
+      "id": 2,
+      "question": "How does a browser reach a server when you type a domain name like heyashu.in?",
+      "answer": "The browser sends a request to a DNS (Domain Name System) server, which maps the human-friendly domain name (bought from registrars like GoDaddy or Hostinger) to the server's numerical IP address so the request can reach the server."
+    },
+    {
+      "id": 3,
+      "question": "What does the V8 engine do, and what standards does it follow?",
+      "answer": "V8 is Chrome's JavaScript engine, written primarily in C++ (over 70%). It follows ECMA (ECMAScript) standards, executes JavaScript and WebAssembly, and converts high-level JavaScript code into machine code."
+    },
+    {
+      "id": 4,
+      "question": "How do V8 and Node.js work together to form the Node.js runtime?",
+      "answer": "Because V8 can be embedded into any C++ application, Node.js (written in C++ plus ~25% JavaScript) embeds V8 as a dependency and wraps it with superpowers like HTTP handling and database access. Together, V8 + Node.js create the Node.js runtime."
+    },
+    {
+      "id": 5,
+      "question": "What are low-level, middle-level, and high-level programming languages?",
+      "answer": "Low-level (machine) language is binary (`010101010`) that talks directly to hardware. Middle-level language is assembly language (such as `ADD A, B`). High-level languages are human-friendly languages like C, C++, Java, and JavaScript."
+    },
+    {
+      "id": 6,
+      "question": "Why is JavaScript on the server a big advantage for developers?",
+      "answer": "It allows a single developer who knows JavaScript to work on both the frontend and the backend, enabling them to become a full-stack engineer."
+    }
+  ]
+}

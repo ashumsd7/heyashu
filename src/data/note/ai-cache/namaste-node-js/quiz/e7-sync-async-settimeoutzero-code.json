@@ -1,0 +1,72 @@
+{
+  "topic": "E7: Sync, Async & setTimeoutZero in Node.js",
+  "description": "Test your ability to trace Node.js execution order across synchronous functions, `fs.readFile`, `fs.readFileSync`, `https.get`, and `setTimeout(..., 0)`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In Episode 7's first code example (using `https.get`, `setTimeout`, and `fs.readFile`), which outputs appear first?",
+      "options": [
+        "The `setTimeout` callback after 5 seconds",
+        "The synchronous `console.log` statements and `kitneAadmiThe(2, 3)` result",
+        "The `https.get` API response"
+      ],
+      "correctAnswer": 1,
+      "explanation": "V8 runs all synchronous code on the main thread first (`Kitne aadmi the ??` and `Sarkar kul aadmi the ...? 6`), while `libuv` handles async tasks in the background."
+    },
+    {
+      "id": 2,
+      "question": "What happens when you replace `fs.readFile` with `fs.readFileSync`?",
+      "options": [
+        "It blocks the main thread and waits for the file to finish reading before moving to the next line",
+        "It delegates file reading to a browser Web Worker",
+        "It skips reading the file if it takes more than 0ms"
+      ],
+      "correctAnswer": 0,
+      "explanation": "`fs.readFileSync` is synchronous and blocks the main thread until the file read completes, delaying subsequent synchronous lines."
+    },
+    {
+      "id": 3,
+      "question": "Why are `Sync` methods like `fs.readFileSync` generally discouraged in Node.js?",
+      "options": [
+        "They cannot read UTF-8 text files",
+        "They block the main thread and halt further execution until the task completes",
+        "They require ES Modules to work"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Whenever a Node.js method ends with `Sync`, it blocks the main thread until finished, which hurts concurrency and responsiveness."
+    },
+    {
+      "id": 4,
+      "question": "If you write `setTimeout(cb, 0)` before a synchronous `console.log('Done')`, which runs first?",
+      "options": [
+        "`cb` runs first because the delay is 0ms",
+        "`console.log('Done')` runs first because `setTimeout` goes to `libuv` and waits for the main thread to finish",
+        "Both run at the exact same instant on two V8 threads"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Even with 0ms, `setTimeout` is managed by `libuv` and its callback only executes after the main thread has finished all synchronous code."
+    },
+    {
+      "id": 5,
+      "question": "Which two Node.js built-in modules are imported in Episode 7's main code demo?",
+      "options": [
+        "`http` and `crypto`",
+        "`fs` and `https`",
+        "`dns` and `child_process`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The code demo begins with `const fs = require(\"fs\");` and `const https = require(\"https\");`."
+    },
+    {
+      "id": 6,
+      "question": "In the Episode 7 analogy, who handles `https.get`, `setTimeout`, and `fs.readFile`?",
+      "options": [
+        "Veeru (`libuv`), without blocking the main thread",
+        "Jai (V8) directly on the Call Stack",
+        "NPM's package registry"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The episode pairs V8 (Jai) for synchronous JS and `libuv` (Veeru) for asynchronous operations like network calls, timers, and file reads."
+    }
+  ]
+}

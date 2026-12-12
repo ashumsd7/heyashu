@@ -1,0 +1,34 @@
+{
+  "intro": "For instant two-way features like chat, gaming, or live trading, polling falls short. This episode explains WebSockets—full-duplex communication over a single long-lived TCP connection—and walks through building a live chat app with Socket.io.",
+  "sections": [
+    {
+      "heading": "What Are WebSockets and Full-Duplex Communication?",
+      "definition": "WebSocket is a protocol enabling continuous, full-duplex (simultaneous two-way) communication between client and server over a single live TCP connection.",
+      "points": [
+        "Full-duplex means client and server can send data to each other simultaneously without waiting or interrupting",
+        "Starts with an HTTP handshake and upgrades to WebSocket via status 101 Switching Protocols",
+        "Connection stays open until explicitly closed by either client or server",
+        "Uses ws:// and wss:// schemes (analogous to http:// and https://) and supports framing to send data in chunks"
+      ]
+    },
+    {
+      "heading": "Building a Chat App with Socket.io",
+      "definition": "Socket.io provides low-latency, event-driven bidirectional messaging on top of WebSockets for both Node.js servers and browser clients.",
+      "points": [
+        "Server wraps Express/HTTP with new Server(server), listens on io.on('connection', socket => ...)",
+        "Server listens for custom events like socket.on('chat-message', message) and broadcasts to all connected clients via io.emit('chat-message', message)",
+        "Handles cleanup when a user leaves via socket.on('disconnect')",
+        "Client connects with const socket = io(), emits via socket.emit('chat-message', message), and updates the DOM inside socket.on('chat-message')"
+      ]
+    },
+    {
+      "heading": "DevTools Inspection, Use Cases, and Challenges",
+      "definition": "While WebSockets power real-time apps and support rooms or one-to-one messaging, long-lived connections introduce infrastructure challenges.",
+      "points": [
+        "In Browser DevTools Network tab, you see the initial 101 Switching Protocols upgrade and can inspect live frames in the Messages tab",
+        "Use cases: chat apps, analytics, financial trading, online gaming, and real-time collaboration",
+        "Challenges: high server resource usage per user, connection limits, sticky sessions with load balancers, authentication, caching layers, scaling, testing/debugging, backward compatibility/reconnection, and resource cleanup"
+      ]
+    }
+  ]
+}

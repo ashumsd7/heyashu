@@ -1,0 +1,36 @@
+{
+  "topic": "A Quick Overview of gRPC",
+  "description": "Answers covering how gRPC works, Protocol Buffers, differences from REST, and when to use it.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How is gRPC conceptually different from calling a REST API?",
+      "answer": "Instead of making a traditional REST HTTP request and passing JSON, gRPC (Google Remote Procedure Call) lets a client directly invoke a function on a remote server over a long-lived HTTP/2 connection with bidirectional streaming."
+    },
+    {
+      "id": 2,
+      "question": "What are Protocol Buffers (Protobuf) and .proto files?",
+      "answer": "Protocol Buffers is an Interface Definition Language (IDL) developed by Google that also handles binary serialization and deserialization. A .proto (proto3) file defines the strict request and response contract and enables automatic code generation across multiple languages."
+    },
+    {
+      "id": 3,
+      "question": "Why is gRPC faster and lighter on CPU than REST?",
+      "answer": "gRPC runs over HTTP/2 on a single long-lived connection and serializes data into compact binary payloads with Protobuf instead of text-based JSON, requiring less CPU and performing faster on mobile devices."
+    },
+    {
+      "id": 4,
+      "question": "How does gRPC compare to REST APIs in contracts and tooling?",
+      "answer": "REST is flexible with JSON/XML and relies on third-party code generation tools without a mandatory IDL. gRPC enforces a strict Protobuf IDL contract and provides automatic code generation out of the box."
+    },
+    {
+      "id": 5,
+      "question": "What are the main advantages of gRPC?",
+      "answer": "gRPC is up to 10x faster than REST, uses HTTP/2 for better security, supports bidirectional streaming, offers automatic code generation, is language-agnostic via .proto files, and supports service discovery."
+    },
+    {
+      "id": 6,
+      "question": "What are the key disadvantages of gRPC?",
+      "answer": "Its binary format is not human-readable like JSON, it has limited browser support, it lacks edge caching because it uses POST requests, and it has a steeper learning curve than REST."
+    }
+  ]
+}

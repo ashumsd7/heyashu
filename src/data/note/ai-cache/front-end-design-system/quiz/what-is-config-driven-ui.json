@@ -1,0 +1,61 @@
+{
+  "topic": "Config-Driven UI",
+  "description": "Test your understanding of Config-Driven UI (Server-Driven / Dynamic UI), how JSON configs drive layout, and the Swiggy example.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What controls the HTML structure, element order, and content in a Config-Driven UI?",
+      "options": [
+        "Hardcoded JSX inside every page component",
+        "A JSON configuration file fetched from an API",
+        "Browser CSS media queries alone"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In Config-Driven UI, an API call fetches a JSON config file that defines how the webpage layout and elements are rendered."
+    },
+    {
+      "id": 2,
+      "question": "Which other names are used in the notes for Config-Driven UI?",
+      "options": [
+        "Dynamic UI, Backend-Driven UI, and Server-Driven UI",
+        "Static Site Generation and Hydration",
+        "Tree Shaking and Code Splitting"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The lesson notes that Config-Driven UI is also known as Dynamic UI, Backend-Driven UI, and Server-Driven UI."
+    },
+    {
+      "id": 3,
+      "question": "How does Swiggy use Config-Driven UI in the example?",
+      "options": [
+        "It pre-renders one identical static blog page for every country",
+        "It calls an API with the user's latitude and longitude (`lat`, `lng`) to fetch a skeleton JSON config of widget cards",
+        "It forces users to install a bundler locally"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Swiggy queries its skeleton endpoint with `lat` and `lng` and renders UI widgets like `SearchBar` from the returned `skeleton.cards` JSON."
+    },
+    {
+      "id": 4,
+      "question": "Which scenario from the lesson illustrates why Config-Driven Design is useful?",
+      "options": [
+        "Running a global website that needs to display an ad campaign only in India",
+        "Compressing JavaScript files with Brotli",
+        "Attaching click listeners during SSR hydration"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Config-Driven UI lets a global app show targeted layouts or campaigns—like an India-only ad campaign—based on backend configuration."
+    },
+    {
+      "id": 5,
+      "question": "What is a major engineering benefit of Config-Driven UI listed in the notes?",
+      "options": [
+        "No frontend code changes are required to adjust UI variations",
+        "It removes the need for JSON or APIs",
+        "It replaces HTTPS with HTTP"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Key benefits listed are customizability, multiple location-based UI variations, better UI management, and no frontend code changes required."
+    }
+  ]
+}

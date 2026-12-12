@@ -1,0 +1,72 @@
+{
+  "topic": "E0: Welcome to NamasteNodeJS",
+  "description": "Test your understanding of Akshay Saini's background and the study guidelines shared before starting Episode 1.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "According to Episode 0, which trait has been one of the key factors in Akshay Saini's career success?",
+      "options": [
+        "Memorizing documentation word-for-word",
+        "Being curious and asking questions",
+        "Avoiding startups until graduation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Akshay emphasizes that curiosity, the desire to learn new things, and asking questions have been key drivers throughout his career."
+    },
+    {
+      "id": 2,
+      "question": "Which companies are mentioned in Akshay Saini's work experience?",
+      "options": [
+        "Paytm, Uber, Lendingkart, and multiple startups",
+        "Netflix, Meta, and Amazon only",
+        "Oracle and Sun Microsystems"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The note mentions that Akshay worked at Paytm, Uber, Lendingkart, and multiple startups where he learned to build large-scale projects."
+    },
+    {
+      "id": 3,
+      "question": "What does Akshay recommend doing right after watching one episode?",
+      "options": [
+        "Immediately binge-watch the next three episodes",
+        "Skip coding until the end of Season 1",
+        "Take a break, explore concepts online, and implement them on your system"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Request #6 advises watching one episode, taking a break, exploring the concepts on the internet, and implementing them on your system before moving on."
+    },
+    {
+      "id": 4,
+      "question": "Which note-taking tools were suggested by the note author (Ashutosh) rather than Akshay?",
+      "options": [
+        "Notion, Evernote, or a personal website",
+        "Only handwritten spiral notebooks",
+        "Google Docs and LaTeX"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Ashutosh explicitly clarifies that using Notion, Evernote, or a personal website is his own suggestion on top of Akshay's request to take notes."
+    },
+    {
+      "id": 5,
+      "question": "Why does the creator encourage joining the course Discord community?",
+      "options": [
+        "To download cracked software",
+        "To ask questions, help others, make friends, and refer each other in careers",
+        "To submit graded homework for attendance"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Requests #7–10 highlight joining Discord to ask questions, help peers, make friends, and refer each other in your careers."
+    },
+    {
+      "id": 6,
+      "question": "When did Akshay Saini start building websites?",
+      "options": [
+        "In the 7th or 8th grade",
+        "After joining Uber",
+        "Only after creating NamasteDev"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 0 notes that Akshay started building websites in the 7th or 8th grade and even started a startup while still in college."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "topic": "E0: Welcome to NamasteNodeJS",
+  "description": "Key takeaways on Akshay Saini's journey and the 11 creator requests for completing Namaste Node.js effectively.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Who is the creator of Namaste Node.js and what is his engineering background?",
+      "answer": "Akshay Saini started building websites in 7th or 8th grade, started a startup while in college, and worked at Paytm, Uber, Lendingkart, and multiple startups developing large-scale projects."
+    },
+    {
+      "id": 2,
+      "question": "Why does Akshay place so much emphasis on curiosity?",
+      "answer": "He credits curiosity and the desire to learn new things as a major factor in his own success, encouraging learners to keep asking questions throughout the course to grow their careers."
+    },
+    {
+      "id": 3,
+      "question": "How should you pace yourself through the episodes?",
+      "answer": "Plan and schedule the course, stick to that schedule, and avoid rushing—watch one episode, take a break, explore the concepts online, implement them locally, and only then move to the next episode."
+    },
+    {
+      "id": 4,
+      "question": "What are the creator's recommendations for note-taking and focus?",
+      "answer": "Keep taking notes digitally or in a notebook while watching, practice concepts alongside the videos, silence your phone, and give full attention during each session. The note author also suggests Notion, Evernote, or a personal website."
+    },
+    {
+      "id": 5,
+      "question": "What role does the Discord community play in the course?",
+      "answer": "Learners are encouraged to join the Discord community (linked inside the course) to ask questions, help each other out, make friends, and refer one another for career opportunities."
+    },
+    {
+      "id": 6,
+      "question": "What is the main difference between Akshay's requests and Ashutosh's note in Episode 0?",
+      "answer": "Akshay asks learners to take notes (digitally or in a notebook), practice, focus, and participate in Discord, while Ashutosh specifically adds the suggestion to write notes in Notion, Evernote, or on a personal website."
+    }
+  ]
+}

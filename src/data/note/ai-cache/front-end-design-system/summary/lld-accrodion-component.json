@@ -1,0 +1,22 @@
+{
+  "intro": "This episode walks through the Low-Level Design of a React Accordion component, demonstrating how state lifting lets a parent component coordinate which accordion item is currently expanded.",
+  "sections": [
+    {
+      "heading": "Accordion Component & Requirements",
+      "definition": "An Accordion is a controlled UI component used to display collapsible sections of data, designed after clarifying the data source and behavior requirements.",
+      "points": [
+        "Confirm where `jsonData` comes from and clarify requirements before starting implementation",
+        "Each item renders a clickable header/title row with an up/down arrow indicator and a collapsible body"
+      ]
+    },
+    {
+      "heading": "State Lifting Between Parent and Items",
+      "definition": "Because sibling `AccordionItem` components share visibility state (only one item open at a time), state lifting keeps the `open` state in the parent `Accordion` component.",
+      "points": [
+        "`Accordion` holds `const [open, setOpen] = useState(null)` and passes `item`, `open`, and `setOpen` as props to each `AccordionItem`",
+        "Clicking an item's button calls `setOpen(open == item.id ? null : item.id)`—opening the clicked item or collapsing it if already open",
+        "`AccordionItem` conditionally renders `{open == item.id && <div className='my-2'>{item.body}</div>}` and toggles `▲` (`&#9650;`) vs `▼` (`&#9660;`)"
+      ]
+    }
+  ]
+}

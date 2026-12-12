@@ -1,0 +1,72 @@
+{
+  "topic": "Namaste Node.js Prerequisite",
+  "description": "Check your readiness and familiarity with the recommended course, trailer, curriculum, and resources before starting Namaste Node.js.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which course is recommended as the starting point in the Prerequisite note?",
+      "options": [
+        "Namaste React Native Course",
+        "Namaste Node JS Course on NamasteDev",
+        "Namaste Python Backend Course"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Prerequisite note specifically recommends the Namaste Node JS Course hosted on namastedev.com/learn/namaste-node."
+    },
+    {
+      "id": 2,
+      "question": "What should you check before enrolling according to the Prerequisite note?",
+      "options": [
+        "The detailed curriculum video",
+        "A MongoDB certification exam",
+        "A paid hardware checklist"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The note advises watching the detailed curriculum video on YouTube to see exactly what you will learn throughout the course."
+    },
+    {
+      "id": 3,
+      "question": "Who is the instructor whose YouTube and social profiles are highlighted in this note?",
+      "options": [
+        "Ryan Dahl",
+        "Isaac Z. Schlueter",
+        "Akshay Saini"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The Prerequisite note shares links to follow Akshay Saini (@akshaymarch7) across YouTube, LinkedIn, Instagram, Twitter, and Facebook."
+    },
+    {
+      "id": 4,
+      "question": "What does the 'Watch the Trailer' section offer?",
+      "options": [
+        "A sneak peek into the Namaste Node.js course content",
+        "A setup script for installing Express",
+        "A downloadable PDF of Episode 13"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The trailer YouTube link gives a quick sneak peek of what is in store in the Namaste Node.js course."
+    },
+    {
+      "id": 5,
+      "question": "Where can learners explore more courses from the same platform?",
+      "options": [
+        "The OpenJS Foundation archive",
+        "The NamasteDev website",
+        "The V8 GitHub repository"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The final section links to namastedev.com to explore the complete list of Namaste courses."
+    },
+    {
+      "id": 6,
+      "question": "Which social platforms are listed for following Akshay Saini in the Prerequisite note?",
+      "options": [
+        "Only GitHub and Discord",
+        "YouTube, LinkedIn, Instagram, Twitter, and Facebook",
+        "Only Medium and Dev.to"
+      ],
+      "correctAnswer": 1,
+      "explanation": "All five platforms—YouTube, LinkedIn, Instagram, Twitter, and Facebook—are linked under the 'Follow Akshay Saini' section."
+    }
+  ]
+}

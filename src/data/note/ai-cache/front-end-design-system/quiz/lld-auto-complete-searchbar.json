@@ -1,0 +1,72 @@
+{
+  "topic": "LLD: Auto-Complete Searchbar",
+  "description": "Test your understanding of building a React Auto-Complete Searchbar, including `400` ms debouncing with `clearTimeout`, API fetching, focus/blur visibility, and empty-state rendering.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why does the `AutoComplete` component use a `debounce(fetchData, 400)` wrapper inside `useEffect`?",
+      "options": [
+        "To wait 400 ms after typing pauses and cancel previous pending timers instead of firing an API call on every single keystroke",
+        "To force the browser to cache every search query in cookies",
+        "To delay rendering the `<input>` element for 400 ms on mount"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Debouncing clears the previous `timeoutId` with `clearTimeout` and waits 400 ms after the latest `search` change before calling `fetchData`."
+    },
+    {
+      "id": 2,
+      "question": "What does `fetchData(query)` do when `query` is empty (`!query`)?",
+      "options": [
+        "It clears `localStorage`",
+        "It returns early without making a `fetch` call",
+        "It sends an empty query to `jsonplaceholder`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`if (!query) return;` guards against firing unnecessary suggestion requests when the search box is empty."
+    },
+    {
+      "id": 3,
+      "question": "Which property of the Google autocomplete JSON response is stored into `list`?",
+      "options": [
+        "`data.results`",
+        "`data[1]`",
+        "`data.suggestions[0]`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The `fetch(...).then((res) => res.json()).then((data) => ...)` handler calls `setList(data[1])`."
+    },
+    {
+      "id": 4,
+      "question": "How does the `<input>` element control whether the suggestion dropdown is shown or hidden on focus changes?",
+      "options": [
+        "Using `onMouseEnter` and `onMouseLeave` on the `<h1>`",
+        "Using `onFocus={() => setIsVisible(true)}` and `onBlur={() => setIsVisible(false)}`",
+        "Using `window.alert` when the input is clicked"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`onFocus` sets `isVisible` to `true` and `onBlur` sets `isVisible` to `false`."
+    },
+    {
+      "id": 5,
+      "question": "What is rendered inside the `<ul>` dropdown when `isVisible` is `true` and `list?.length == 0`?",
+      "options": [
+        "Nothing is rendered at all",
+        "A muted `<li className='mt-4 opacity-30'>No Results</li>` item",
+        "A loading spinner from Tailwind"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The JSX explicitly checks `{list?.length == 0 && <li className='mt-4 opacity-30'>No Results</li>}`."
+    },
+    {
+      "id": 6,
+      "question": "Which dependency triggers the `useEffect` hook that runs `debounce(fetchData, 400)`?",
+      "options": [
+        "`[list]`",
+        "`[isVisible]`",
+        "`[search]`"
+      ],
+      "correctAnswer": 2,
+      "explanation": "`useEffect(() => { debounce(fetchData, 400); }, [search]);` runs whenever the `search` input value changes."
+    }
+  ]
+}

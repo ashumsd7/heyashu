@@ -1,0 +1,83 @@
+{
+  "topic": "Practical Guide to Long Polling",
+  "description": "Check your understanding of long polling mechanics, timeouts, waiting lists, and tradeoffs.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does long polling differ from short polling?",
+      "options": [
+        "Long polling uses UDP instead of HTTP",
+        "Long polling holds the request open until new data arrives or a timeout occurs, instead of returning immediately",
+        "Long polling only works after closing the browser tab"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Unlike short polling which responds immediately on every interval, long polling waits until the requested data changes or a timeout expires."
+    },
+    {
+      "id": 2,
+      "question": "What happens in long polling if the data never changes before the set timeout?",
+      "options": [
+        "The server permanently deletes the client's IP address",
+        "The browser automatically switches to gRPC",
+        "The server responds with whatever data is currently available, even if unchanged"
+      ],
+      "correctAnswer": 2,
+      "explanation": "When a timeout occurs without changes, the server responds with the available data so the connection can complete and re-open."
+    },
+    {
+      "id": 3,
+      "question": "In the Express server example, what does the server do when data === req.query.lastData?",
+      "options": [
+        "It pushes the response object (res) into waitingClientList and holds the connection",
+        "It returns a 404 Not Found error",
+        "It immediately calls res.send(data)"
+      ],
+      "correctAnswer": 0,
+      "explanation": "If the client's lastData matches the server's current data, no change has occurred, so the server stores res in waitingClientList to hold the connection."
+    },
+    {
+      "id": 4,
+      "question": "What does the client do right after receiving updated data from /getData?",
+      "options": [
+        "It stops making any more requests",
+        "It updates the UI, sets lastData to the new data, and immediately calls fetchData(data) again",
+        "It calls /updateData to reset the server"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Upon receiving new data, the client updates the DOM, stores the received value as lastData, and immediately polls again to wait for the next change."
+    },
+    {
+      "id": 5,
+      "question": "What happens inside the /updateData endpoint after updating the data variable?",
+      "options": [
+        "It clears the client's browser cache",
+        "It restarts the Node.js process",
+        "It iterates through waitingClientList to send the new data to all waiting clients, then clears waitingClientList"
+      ],
+      "correctAnswer": 2,
+      "explanation": "When data changes, the server notifies every waiting response in waitingClientList and resets waitingClientList.length = 0."
+    },
+    {
+      "id": 6,
+      "question": "What is the main scalability challenge with long polling?",
+      "options": [
+        "Holding many persistent connections open puts load on the server",
+        "It sends too many 304 cached responses every millisecond",
+        "It requires installing Protobuf compilers on the frontend"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Maintaining persistent open connections for waiting clients puts load on the server, leading to scaling issues under heavy traffic."
+    },
+    {
+      "id": 7,
+      "question": "Which update frequency is long polling best suited for?",
+      "options": [
+        "Sub-millisecond 60fps multiplayer gaming",
+        "When data updates every few minutes or hours rather than every second",
+        "Static assets that never change"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Long polling works well for real-time collaboration or scenarios where data updates every few minutes or hours, not every second."
+    }
+  ]
+}

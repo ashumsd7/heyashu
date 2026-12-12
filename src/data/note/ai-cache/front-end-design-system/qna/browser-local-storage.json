@@ -1,0 +1,31 @@
+{
+  "topic": "Browser Local Storage",
+  "description": "Q&A covering Local Storage persistence, 5MB limit, synchronous string-only API, DevTools inspection, and security considerations.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does 'persistent' mean for Browser Local Storage, and when is it an exception?",
+      "answer": "Persistent means stored data is not erased when the user reloads, exits the window, or closes the tab—except in Incognito Mode."
+    },
+    {
+      "id": 2,
+      "question": "What are the key technical constraints of Local Storage?",
+      "answer": "It has a 5MB size limit per domain, performs synchronous operations, allows only serialized data (strings), and is not reactive."
+    },
+    {
+      "id": 3,
+      "question": "How do you create, read, remove, and wipe entries in Local Storage?",
+      "answer": "Use `localStorage.setItem(key, value)`, `localStorage.getItem(key)`, `localStorage.removeItem(key)`, and `localStorage.clear()`."
+    },
+    {
+      "id": 4,
+      "question": "What data is appropriate vs. inappropriate to store in Local Storage?",
+      "answer": "Store user preferences, selected themes, usernames, basic settings, and assets. Never store passwords or sensitive data, and stay cautious of CORS and XSS attacks."
+    },
+    {
+      "id": 5,
+      "question": "How can a developer inspect Local Storage in the browser?",
+      "answer": "Open Inspect Mode (DevTools) and switch to the Application tab (next to the Network tab) to view Local Storage."
+    }
+  ]
+}

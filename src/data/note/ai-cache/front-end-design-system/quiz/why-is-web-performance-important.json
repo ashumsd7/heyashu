@@ -1,0 +1,72 @@
+{
+  "topic": "Why Web Performance Is Important",
+  "description": "Test your knowledge of the business, user, device, and technical reasons behind web performance optimization.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does web performance impact bounce rate and session time?",
+      "options": [
+        "Better performance lowers bounce rate and increases session engagement time",
+        "Better performance increases bounce rate and shortens session time",
+        "Performance only affects backend database schemas"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Fast sites prevent users from leaving right after opening a page (reducing bounce rate) and encourage longer user engagement (higher session time)."
+    },
+    {
+      "id": 2,
+      "question": "Which external factors mentioned in the notes are directly impacted by web performance?",
+      "options": [
+        "IPv4 address assignment and SMTP routing",
+        "Google search ranking, revenue, operational costs, and competitive advantage",
+        "Only local VS Code editor startup speed"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Performance affects Google ranking, revenue & profitability, operational costs (fewer tickets/complaints), and competitive standing."
+    },
+    {
+      "id": 3,
+      "question": "Which analytics tools are recommended in the episode to understand user behavior and device usage?",
+      "options": [
+        "Postman and Apollo Sandbox",
+        "Socket.io and Protobuf",
+        "Google Analytics, Plausible, Microsoft Clarity, and Cloudflare Radar"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes cite Cloudflare Radar for real-time internet statistics and Google Analytics, Plausible, and Microsoft Clarity for tracking user behavior and device share."
+    },
+    {
+      "id": 4,
+      "question": "What should you prioritize if analytics show that most of your users are on mobile devices?",
+      "options": [
+        "Mobile-first optimization and fully responsive design",
+        "Disabling HTTPS encryption",
+        "Removing all caching headers"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Analyzing user device percentages helps tailor optimization—if most users are on mobile, the app should be mobile-first and fully responsive."
+    },
+    {
+      "id": 5,
+      "question": "Why must developers consider the end user's CPU and GPU performance?",
+      "options": [
+        "Because browsers only run on server GPUs",
+        "Because heavy client-side computations can slow down the browser or cause crashes",
+        "Because CPU speed determines the domain's Top-Level Domain"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Ignoring the user's client CPU/GPU limits can lead to heavy client-side computations that lag or crash the browser."
+    },
+    {
+      "id": 6,
+      "question": "Which rendering patterns are included in the episode's web performance learning roadmap?",
+      "options": [
+        "SYN, ACK, and FIN",
+        "CRUD, SDL, and IDL",
+        "CSR, SSR, ISR, and Server Components"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Item 6 of the web performance syllabus covers rendering patterns: CSR, SSR, ISR, and Server Components."
+    }
+  ]
+}

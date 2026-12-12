@@ -1,0 +1,83 @@
+{
+  "topic": "E13: Create a MongoDB Database with Node.js",
+  "description": "Test your knowledge of MongoDB Community vs. Enterprise, Atlas M0 setup, MongoDB Compass, `.gitignore`, and CRUD basics with `MongoClient`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the two editions of MongoDB mentioned in Episode 13?",
+      "options": [
+        "Community (free) and Enterprise (paid)",
+        "Personal and Academic",
+        "Local and Browser"
+      ],
+      "correctAnswer": 0,
+      "explanation": "MongoDB offers a free **Community version** for developers and a paid **Enterprise version** for large companies."
+    },
+    {
+      "id": 2,
+      "question": "What is the main advantage of MongoDB Atlas (Mongo-managed) over self-managed MongoDB?",
+      "options": [
+        "You don't need a connection string or password",
+        "MongoDB hosts, backs up, and manages the database infrastructure for you",
+        "It stores data inside `node_modules`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "With self-managed MongoDB you install, back up, and host everything yourself; with Mongo-managed Atlas, MongoDB handles hosting and management."
+    },
+    {
+      "id": 3,
+      "question": "What happens automatically when you insert a document into a MongoDB collection without specifying `_id`?",
+      "options": [
+        "MongoDB auto-generates an `_id` (`ObjectId`)",
+        "MongoDB rejects the document with an error",
+        "MongoDB names the document `Cluster 0`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "When the sample document (`firstName`, `website`, `city`) is inserted in Compass or code, MongoDB automatically generates `_id` as an `ObjectId`."
+    },
+    {
+      "id": 4,
+      "question": "Why should you add `node_modules` to `.gitignore` after running `npm install mongodb`?",
+      "options": [
+        "Because Node.js deletes `node_modules` if it is tracked by Git",
+        "Because `node_modules` contains installed packages (often >50MB) needed locally and should not be pushed to your Git repo",
+        "Because `.gitignore` installs MongoDB Compass"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 13 explains that `node_modules` can exceed 50MB and is only needed locally via npm, so listing it in `.gitignore` avoids pushing it to Git."
+    },
+    {
+      "id": 5,
+      "question": "Which class is imported from the `mongodb` package to connect Node.js to MongoDB?",
+      "options": [
+        "`MongoServer`",
+        "`MongoClient`",
+        "`HttpClient`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The code imports `{ MongoClient }` via `const { MongoClient } = require(\"mongodb\");` and instantiates `new MongoClient(URI)`."
+    },
+    {
+      "id": 6,
+      "question": "Which method chain fetches all documents from `userCollection` as a JavaScript array?",
+      "options": [
+        "`await userCollection.find({}).toArray()`",
+        "`await userCollection.getAll()`",
+        "`await userCollection.insertMany({})`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In `database.js`, documents are retrieved using `const findRes = await userCollection.find({}).toArray();`."
+    },
+    {
+      "id": 7,
+      "question": "Which tool gives you a GUI to connect via your Atlas URI, create databases/collections, and inspect documents visually?",
+      "options": [
+        "MongoDB Compass",
+        "AST Explorer",
+        "Nodemon"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 13 uses **MongoDB Compass** as the GUI tool to connect to the cluster, create the `Notes` database and `user` collection, and insert documents."
+    }
+  ]
+}

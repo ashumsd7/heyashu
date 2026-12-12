@@ -1,0 +1,36 @@
+{
+  "topic": "Best Web Performance Tools",
+  "description": "Answers covering field data tools, simulated testing, DevTools tabs, and accurate local testing practices.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the three personas for testing web performance?",
+      "answer": "The three personas are: 1) Developer mode (local DevTools debugging), 2) Simulated Environment (controlled lab runs from global test locations), and 3) Real user data (field metrics from actual visitors)."
+    },
+    {
+      "id": 2,
+      "question": "Which tools collect or report real-user performance data?",
+      "answer": "Chrome CrUX (Chrome User Experience Report), PageSpeed Insights, Request Metrics (via an injected script), Microsoft Clarity (for page-wise core vitals and error tracking), New Relic, Sentry, and Google Analytics."
+    },
+    {
+      "id": 3,
+      "question": "What is WebPageTest used for?",
+      "answer": "WebPageTest is a simulated environment testing tool that gives detailed performance analysis of your website from different geographic locations far from you."
+    },
+    {
+      "id": 4,
+      "question": "Which Chrome DevTools panels should developers use for performance debugging?",
+      "answer": "Developers use Lighthouse for overall audits and vitals scores, the Network tab to inspect what assets load and when, and the Performance tab to profile execution and rendering in detail."
+    },
+    {
+      "id": 5,
+      "question": "Why should you test web apps in Incognito mode?",
+      "answer": "Testing in Incognito mode avoids interference from browser extensions, cached sessions, or user state that can skew performance measurements."
+    },
+    {
+      "id": 6,
+      "question": "Why should you dock out DevTools when profiling a page?",
+      "answer": "Docking out DevTools into a separate window lets you test the application at its true full viewport size instead of squeezing the layout beside an open panel."
+    }
+  ]
+}

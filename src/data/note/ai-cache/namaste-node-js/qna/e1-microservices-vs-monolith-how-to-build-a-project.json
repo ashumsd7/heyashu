@@ -1,0 +1,36 @@
+{
+  "topic": "S2 E1: Microservices vs Monolith",
+  "description": "Answers covering the 6 SDLC Waterfall stages and when to choose Monolith vs. Microservices.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the 6 stages of the SDLC Waterfall model covered in Season 2 Episode 1?",
+      "answer": "1) **Requirement** (PMs, CTO/CEO, designers), 2) **Design** (HLD & LLD by engineers/tech leads), 3) **Development** (developers), 4) **Testing** (QA and developer test cases), 5) **Deployment** (DevOps/senior devs), and 6) **Maintenance** (repeating as new requirements arrive)."
+    },
+    {
+      "id": 2,
+      "question": "What is a Monolith architecture?",
+      "answer": "A Monolith builds everything inside a single big project/repository—frontend, backend, database logic, and auxiliary features like sending emails—so all developers work on one shared codebase."
+    },
+    {
+      "id": 3,
+      "question": "What is a Microservices architecture?",
+      "answer": "Microservices split a system into multiple small, standalone projects where each service handles a specific responsibility (for example, an email notification microservice) and can run, scale, and be maintained independently."
+    },
+    {
+      "id": 4,
+      "question": "What challenges can arise in a large Monolith?",
+      "answer": "Code reviews and overall management become difficult as the codebase grows, and running the entire stack locally (backend, frontend, Docker, etc.) can overwhelm developer machines."
+    },
+    {
+      "id": 5,
+      "question": "What advantages make Microservices attractive for growing projects?",
+      "answer": "Debugging is smoother, maintenance is easier, work can be assigned independently across services, services scale independently, and smaller services can even adopt different tech stacks."
+    },
+    {
+      "id": 6,
+      "question": "How should you decide between Monolith and Microservices?",
+      "answer": "Both have pros and cons—the right choice depends on your project's requirements, scale, and team/hardware constraints."
+    }
+  ]
+}

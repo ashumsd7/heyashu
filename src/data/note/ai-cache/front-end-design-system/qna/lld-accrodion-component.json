@@ -1,0 +1,31 @@
+{
+  "topic": "LLD: Accordion Component",
+  "description": "Q&A covering the Accordion component design, state lifting, props flow, and toggle logic in React.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What should you confirm before starting to build an Accordion component?",
+      "answer": "Confirm where the data comes from (such as `jsonData`) and clarify the exact UI/behavior requirements before writing code."
+    },
+    {
+      "id": 2,
+      "question": "Why is State Lifting the right approach for an Accordion?",
+      "answer": "Sibling accordion items share the same state to know which item is open and which items are closed. Keeping `open` state in the parent `Accordion` and passing props to children lets the parent coordinate all items cleanly."
+    },
+    {
+      "id": 3,
+      "question": "How is state structured in the `Accordion` parent component?",
+      "answer": "`Accordion` initializes `const [open, setOpen] = useState(null)` and maps over `jsonData`, rendering `<AccordionItem key={item.id} item={item} open={open} setOpen={setOpen} />`."
+    },
+    {
+      "id": 4,
+      "question": "How does the click handler toggle an `AccordionItem` open and closed?",
+      "answer": "The toggle button runs `onClick={() => setOpen(open == item.id ? null : item.id)}`. If the clicked item is already open, `open` resets to `null` (collapsing it); otherwise `open` becomes `item.id`."
+    },
+    {
+      "id": 5,
+      "question": "How does `AccordionItem` update its arrow indicator and body visibility?",
+      "answer": "When `open == item.id`, it renders the up triangle (`&#9650;`) and displays `{item.body}`; otherwise it renders the down triangle (`&#9660;`) and hides the body."
+    }
+  ]
+}

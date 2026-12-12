@@ -1,0 +1,38 @@
+{
+  "intro": "This episode introduces Front-end Low-Level Design (LLD) and component design—covering how UIs are broken into reusable building blocks, component hierarchy planning, the Single Responsibility Principle (SRP), and Higher-Order Components (HOC).",
+  "sections": [
+    {
+      "heading": "What Is Front-End Low-Level Design?",
+      "definition": "Front-end low-level design is the detailed, component-level design process within a UI—focusing on how individual features (buttons, forms, modals, sidebars, navbars) are implemented, structured, and interact.",
+      "points": [
+        "In React, collections of elements form components (like a logo or card), and composing components forms a complete page",
+        "In interviews, you should explain component placement, state management (such as a sidebar toggle state), scrollbars, UX libraries, and interactions across platforms like YouTube",
+        "Well-designed component code should be Modular, Reusable, Readable, Testable, and Scalable"
+      ]
+    },
+    {
+      "heading": "Component Hierarchy & Planning",
+      "definition": "Planning the component tree and hierarchy on notes or a notebook before writing code establishes clear structure and avoids costly rewrites.",
+      "points": [
+        "Visualize parent-child relationships (e.g., `<AppComponent>` containing `<Header>` with left logo and right nav elements)",
+        "Upfront component hierarchy leads to better structure, easier maintenance, and less refactoring later"
+      ]
+    },
+    {
+      "heading": "Single Responsibility Principle (SRP)",
+      "definition": "The 'S' in SOLID means each component should have a single responsibility rather than stuffing 500–600 lines of mixed logic into one file.",
+      "points": [
+        "Keep components focused on one job",
+        "When a component file grows too large, break it down into smaller, reusable components"
+      ]
+    },
+    {
+      "heading": "Higher-Order Components (HOC)",
+      "definition": "A Higher-Order Component is a component that takes an existing component as input, wraps it to add extra features, and returns a new enhanced component without modifying the original.",
+      "points": [
+        "Example: Instead of editing a `Card` component directly, create a `PromotedCard` HOC that wraps `Card` and adds a 'Pro' tag for premium users",
+        "Keeps base components clean and promotes safe extension"
+      ]
+    }
+  ]
+}

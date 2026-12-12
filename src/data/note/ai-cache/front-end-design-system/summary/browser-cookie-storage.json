@@ -1,0 +1,31 @@
+{
+  "intro": "This episode explains Browser Cookie Storage—a 4KB string-based persistence mechanism that automatically travels with HTTP requests between client and server—covering session vs. persistent cookies, `document.cookie` CRUD operations, and ideal use cases.",
+  "sections": [
+    {
+      "heading": "How Cookies Work Between Client & Server",
+      "definition": "Cookies store persistent stringified data that is automatically sent with HTTP calls from client to server.",
+      "points": [
+        "Data in cookies travels automatically on HTTP requests from client to server",
+        "Whatever is saved on the client can always be read by the server, whereas data set by the server is not necessarily accessible by the client",
+        "`4KB` size limit per domain—storing too many cookies slows down network performance since they travel with every request"
+      ]
+    },
+    {
+      "heading": "Session vs. Persistent Cookies",
+      "definition": "Cookie lifetime depends on whether an expiration date/time is configured.",
+      "points": [
+        "Session Cookie: expires automatically when the browser is closed",
+        "Persistent Cookie: remains stored until its set expiry time is reached (or until browser close if no expiry time is set)"
+      ]
+    },
+    {
+      "heading": "Managing Cookies with `document.cookie` & Use Cases",
+      "definition": "JavaScript reads, creates, updates, and deletes cookies through `document.cookie` strings and expiration timestamps.",
+      "points": [
+        "Set or update via `document.cookie = \"name=heyahsu-cookie; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT\"`",
+        "Read by splitting `document.cookie` on `\";\"`, matching `name + \"=\"`, and calling `decodeURIComponent(...)`",
+        "Delete by setting `expires` to a past date (`Thu, 01 Jan 1970 00:00:00 UTC`); best for authorization, lightweight server-readable data, and user preferences—never large datasets"
+      ]
+    }
+  ]
+}

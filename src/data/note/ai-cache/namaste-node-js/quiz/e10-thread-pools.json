@@ -1,0 +1,94 @@
+{
+  "topic": "E10: LibUV Thread Pool & Networking",
+  "description": "Test your understanding of pending/idle/prepare phases, `UV_THREADPOOL_SIZE`, `crypto.pbkdf2` concurrency, and how `epoll`/`kqueue` handle network requests.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How many threads does `libuv`'s thread pool have by default?",
+      "options": [
+        "2 threads",
+        "4 threads",
+        "16 threads"
+      ],
+      "correctAnswer": 1,
+      "explanation": "By default, `libuv` creates **4 threads** in the UV thread pool."
+    },
+    {
+      "id": 2,
+      "question": "If you fire 5 `crypto.pbkdf2` calls simultaneously with default settings, what happens?",
+      "options": [
+        "All 5 run simultaneously on 5 UV threads",
+        "4 run in parallel on the 4 threads, and the 5th waits until a thread becomes free",
+        "The 5th call is dropped with an error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Because the default thread pool size is 4, the first 4 crypto tasks occupy the 4 threads and the 5th waits for a free thread."
+    },
+    {
+      "id": 3,
+      "question": "How can you change the size of `libuv`'s thread pool from code?",
+      "options": [
+        "Set `process.env.UV_THREADPOOL_SIZE = 2` at the top of your file",
+        "Pass `{ threads: 2 }` to `require('fs')`",
+        "Set `global.threadCount = 2`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 10 shows setting `process.env.UV_THREADPOOL_SIZE=2` at the top of your file to resize the UV thread pool."
+    },
+    {
+      "id": 4,
+      "question": "Do incoming HTTP/API requests to a Node.js server use the `libuv` thread pool?",
+      "options": [
+        "Yes, one thread is created per incoming HTTP request",
+        "No, they use sockets and OS scalable event notification (`epoll` on Linux, `kqueue` on macOS)",
+        "Yes, they always block V8's Garbage Collector"
+      ],
+      "correctAnswer": 1,
+      "explanation": "API requests do not use the thread pool; they use sockets managed efficiently via `epoll` (Linux) or `kqueue` (macOS)."
+    },
+    {
+      "id": 5,
+      "question": "What is a 'tick' in Node.js?",
+      "options": [
+        "One complete cycle of the Event Loop",
+        "One thread inside the UV thread pool",
+        "A 1-millisecond CPU clock interrupt"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 10 defines a **tick** as one complete cycle of the Event Loop."
+    },
+    {
+      "id": 6,
+      "question": "Which tasks use the `libuv` thread pool according to Episode 10?",
+      "options": [
+        "File system operations, DNS lookups, and cryptography (`crypto.pbkdf2`)",
+        "Only `console.log` and variable declarations",
+        "Only incoming HTTP socket connections"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Heavy tasks like `fs` operations, DNS lookups, cryptography, and other blocking C++ tasks are executed using threads from `libuv`'s thread pool."
+    },
+    {
+      "id": 7,
+      "question": "Which data structure does `libuv` use for timers in the queue?",
+      "options": [
+        "A hash map",
+        "A min-heap algorithm",
+        "A doubly-linked stack only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Under 'Learnings We Got Here', Episode 10 notes that a **min-heap algorithm** is used by timers in the queue."
+    },
+    {
+      "id": 8,
+      "question": "Which of these should you avoid on V8's main thread?",
+      "options": [
+        "Synchronous methods, complex regex calculations, and heavy JSON operations",
+        "Using `async` callbacks",
+        "Using `epoll` or `kqueue`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 10 warns never to block V8's main thread—avoid synchronous methods, complex regex calculations, and heavy JSON operations."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "topic": "Practical Guide to Long Polling",
+  "description": "Questions and answers explaining long polling flow, waiting client queues, timeouts, and server load.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does long polling work?",
+      "answer": "The client sends a request along with an identifier for its last known data (like lastData). If the server has newer data, it responds immediately. If not, the server holds the connection open until data changes or a timeout occurs."
+    },
+    {
+      "id": 2,
+      "question": "What happens if no data changes during a long-polling request?",
+      "answer": "If no change happens within the configured timeout window, the server responds with whatever data is currently available (even if unchanged), and the client can initiate a fresh request."
+    },
+    {
+      "id": 3,
+      "question": "How does the Express code track and notify waiting clients?",
+      "answer": "When data matches req.query.lastData, the /getData route pushes the response object (res) into a waitingClientList array without calling res.send(). Later, when /updateData receives newData, it updates data, loops through waitingClientList calling client.send(data), and clears the array."
+    },
+    {
+      "id": 4,
+      "question": "Why does the frontend pass an empty string on the very first long-polling call?",
+      "answer": "Passing lastData='' ensures it does not match the server's initial data ('2013 Congress Government'), so the server responds right away with the initial value. The client then re-polls passing that value as lastData."
+    },
+    {
+      "id": 5,
+      "question": "What are the advantages and disadvantages of long polling?",
+      "answer": "Advantages: reduces wasted API calls and lowers latency compared to short polling. Disadvantage: holding open persistent connections places heavy load on the server and creates scaling challenges."
+    },
+    {
+      "id": 6,
+      "question": "What are ideal use cases for long polling?",
+      "answer": "Real-time collaboration and applications where data changes every few minutes or hours rather than every second."
+    }
+  ]
+}

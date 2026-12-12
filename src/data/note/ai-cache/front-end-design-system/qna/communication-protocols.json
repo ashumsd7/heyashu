@@ -1,0 +1,36 @@
+{
+  "topic": "Communication Protocols",
+  "description": "Quick answers explaining the roles and differences of common web and network protocols.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does HTTP work for web browsing?",
+      "answer": "HTTP (Hypertext Transfer Protocol) establishes a TCP connection and then exchanges HTTP Request and HTTP Response messages to transfer hypertext documents between clients and servers."
+    },
+    {
+      "id": 2,
+      "question": "What is the key difference between TCP and UDP?",
+      "answer": "TCP uses a three-way handshake and guarantees no data packets are lost, making it ideal for web browsing and email. UDP operates without handshakes to send data immediately, trading guaranteed delivery for speed in use cases like video conferencing."
+    },
+    {
+      "id": 3,
+      "question": "What is HTTP/3 QUIC and where is it useful?",
+      "answer": "HTTP/3 QUIC (Quick UDP Internet Connections) is a modern protocol built on UDP that includes header compression and better connection handling. It delivers UDP-like speed with improved performance, making it well-suited for IoT and Virtual Reality applications."
+    },
+    {
+      "id": 4,
+      "question": "How does HTTPS encrypt data?",
+      "answer": "HTTPS extends HTTP with Transport Layer Security (TLS). During setup, the server sends a public key to the client and a session key is exchanged to enable encrypted communication."
+    },
+    {
+      "id": 5,
+      "question": "Why are WebSockets used for chat and real-time apps?",
+      "answer": "WebSocket starts as an HTTP connection and upgrades to a full-duplex connection, allowing continuous two-way data flow between the client and server."
+    },
+    {
+      "id": 6,
+      "question": "What are SMTP and FTP used for?",
+      "answer": "SMTP (Simple Mail Transfer Protocol) routes and delivers email messages across intermediate SMTP servers, while FTP (File Transfer Protocol) is dedicated to transferring large files between computers over a network."
+    }
+  ]
+}

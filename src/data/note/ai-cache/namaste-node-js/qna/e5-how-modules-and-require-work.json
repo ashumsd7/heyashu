@@ -1,0 +1,36 @@
+{
+  "topic": "E5: How Modules and Require Work",
+  "description": "In-depth answers on PoLP, IIFE wrapping in Node.js source code, the 5-step module loader, and caching.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the Principle of Least Privilege (PoLP) in the context of Node.js modules?",
+      "answer": "PoLP means exposing only what is strictly necessary to the outside scope while keeping everything else private. Node.js achieves this by wrapping every module's code inside a function (IIFE) so internal variables cannot leak into other modules."
+    },
+    {
+      "id": 2,
+      "question": "Why are `module`, `require`, `exports`, `__filename`, and `__dirname` available inside every CommonJS file?",
+      "answer": "They are not truly global keywords—Node.js wraps your module code in an IIFE (`(function (exports, require, module, __filename, __dirname) { ... });`) and passes those five values as function parameters when invoking it."
+    },
+    {
+      "id": 3,
+      "question": "What are the 5 steps Node.js performs when you call `require()`?",
+      "answer": "1) Require/resolve the module (local file, built-in module, or JSON). 2) Load the module's content without executing it yet. 3) Wrap the code in an IIFE. 4) Evaluate/execute the code so `module.exports` returns the exported content. 5) Cache the module so future `require()` calls reuse the cached result."
+    },
+    {
+      "id": 4,
+      "question": "Why is module caching important in Node.js?",
+      "answer": "Caching prevents Node.js from re-reading and re-executing the same module file repeatedly across different imports, significantly improving performance."
+    },
+    {
+      "id": 5,
+      "question": "Where can you inspect Node.js's IIFE wrapper and `require` implementation in the official repo?",
+      "answer": "You can inspect `Module.wrapper` in `lib/internal/modules/cjs/loader.js` and `require` helpers in `lib/internal/modules/helpers.js`, while V8 and libuv live under `deps/v8` and `deps/uv`."
+    },
+    {
+      "id": 6,
+      "question": "How can you quickly read source code like the Node.js repo in a VS Code-like interface online?",
+      "answer": "Open the repository on GitHub and press the `.` (period/full stop) key, or change `github.com` in the URL to `github1s.com`."
+    }
+  ]
+}

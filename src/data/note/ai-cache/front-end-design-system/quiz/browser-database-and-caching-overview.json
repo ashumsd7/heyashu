@@ -1,0 +1,61 @@
+{
+  "topic": "Browser Database and Caching Overview",
+  "description": "Quick quiz on the four frontend caching levels and four browser storage/database options introduced in Episode 33.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why is caching used when data is received in the frontend?",
+      "options": [
+        "To optimize frontend performance",
+        "To disable HTTP requests permanently",
+        "To replace CSS stylesheets"
+      ],
+      "correctAnswer": 0,
+      "explanation": "As stated in the episode, when data is received in the frontend, caching helps optimize performance."
+    },
+    {
+      "id": 2,
+      "question": "Which four caching levels are listed in the overview?",
+      "options": [
+        "HTTP Cache, Service Worker, API Caching, and Application-Level Caching (e.g., Redux)",
+        "DNS Cache, CPU L1 Cache, BIOS Cache, and GPU Cache",
+        "SQL Cache, Docker Cache, Git Cache, and CDN Cache"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The four frontend caching levels are HTTP Cache, Service Worker, API Caching, and Application-Level Caching (like Redux)."
+    },
+    {
+      "id": 3,
+      "question": "What is given as an example of Application-Level Caching?",
+      "options": [
+        "Cookies",
+        "State Management using Redux (etc.)",
+        "HTML `<meta>` tags"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The episode explicitly cites State Management using Redux, etc., as an example of Application-Level Caching."
+    },
+    {
+      "id": 4,
+      "question": "Which four browser databases/storage mechanisms are listed for caching data?",
+      "options": [
+        "Local Storage, Session Storage, Cookies, and IndexedDB",
+        "PostgreSQL, MongoDB, Redis, and SQLite",
+        "WebSockets, SSE, Webhooks, and Long Polling"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The four browser storage options are Local Storage, Session Storage, Cookies, and IndexedDB."
+    },
+    {
+      "id": 5,
+      "question": "Besides state management and HTTP caching, how can browser storage options like Local Storage and IndexedDB be used?",
+      "options": [
+        "They can also be used for caching data efficiently on the client",
+        "They can only run backend SQL migrations",
+        "They automatically compile TypeScript in the browser"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The overview concludes that these browser database options can also be used for caching data efficiently."
+    }
+  ]
+}

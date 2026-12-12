@@ -1,0 +1,31 @@
+{
+  "topic": "Browser IndexedDB",
+  "description": "Q&A covering IndexedDB's NoSQL model, asynchronous transactions and indexes, use cases vs. anti-patterns, security practices, and Dexie.js.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is IndexedDB and what operations does it support?",
+      "answer": "IndexedDB is a large-scale, asynchronous (non-blocking), persistent NoSQL browser storage system that stores key-value pairs with indexes for fast lookups and supports search, get, put, and transactions."
+    },
+    {
+      "id": 2,
+      "question": "When should you use IndexedDB?",
+      "answer": "Use IndexedDB for large data caching, history storage, and handling large structured datasets (such as Google Docs or Teams messages)."
+    },
+    {
+      "id": 3,
+      "question": "When should you avoid using IndexedDB, and what security measures apply?",
+      "answer": "Avoid it for sensitive/secure data, small database operations, and complex data structures (use only for caching). For security, use authentication and encryption and avoid storing sensitive data."
+    },
+    {
+      "id": 4,
+      "question": "What is Dexie.js and why is it used with IndexedDB?",
+      "answer": "Dexie.js (`dexie.org`) is a minimalistic wrapper for IndexedDB that makes working with it easier by providing a Promise-based API, better error handling, and easy queries."
+    },
+    {
+      "id": 5,
+      "question": "How is the `todoDB` database defined and queried in the Dexie.js example?",
+      "answer": "It initializes `const db = new Dexie('todoDB')` with `db.version(1).stores({ todos: '++id,task' })`, inserts items using `db.todos.add({ task: todoInput.value })`, and reads them via `db.todos.toArray()`."
+    }
+  ]
+}

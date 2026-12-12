@@ -1,0 +1,61 @@
+{
+  "topic": "LLD: Real-Time Updates",
+  "description": "Quick check on the five real-time communication topics referenced in Episode 28 of the Front-End Design System series.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which two polling techniques are linked in the LLD Real-Time Updates episode?",
+      "options": [
+        "Short Polling and Long Polling",
+        "Cursor Polling and Offset Polling",
+        "DNS Polling and Cache Polling"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 28 directly links to both Short Polling and Long Polling guides."
+    },
+    {
+      "id": 2,
+      "question": "How many real-time communication guides are referenced in Episode 28?",
+      "options": [
+        "Three",
+        "Five",
+        "Eight"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The episode links to five topics: Short Polling, Long Polling, WebSockets, Server-Sent Events, and Webhooks."
+    },
+    {
+      "id": 3,
+      "question": "Which streaming/bidirectional real-time topic is linked alongside Short Polling and Long Polling?",
+      "options": [
+        "WebSockets ('Web Socket Lets Chat')",
+        "FTP File Transfer",
+        "IndexedDB Transactions"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The episode includes a link to 'Web Socket Lets Chat' (`web-socket-lets-chat`)."
+    },
+    {
+      "id": 4,
+      "question": "Which two event-oriented communication topics complete the five links in this episode?",
+      "options": [
+        "Local Storage and Session Storage",
+        "Server-Sent Events and Webhooks",
+        "Cookies and GraphQL"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Alongside polling and WebSockets, Episode 28 links to Server-Sent Events and Introduction to Webhooks."
+    },
+    {
+      "id": 5,
+      "question": "Why does Episode 28 mainly consist of links rather than new code examples?",
+      "options": [
+        "Because the author already covered those five real-time update topics in earlier episodes",
+        "Because real-time updates cannot be built in frontend apps",
+        "Because browsers deprecated all real-time APIs"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The note explicitly states: 'I have already covered these topics please refer below links'."
+    }
+  ]
+}

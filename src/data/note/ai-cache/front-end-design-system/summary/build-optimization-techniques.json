@@ -1,0 +1,34 @@
+{
+  "intro": "This episode explores how frontend bundlers transform developer-friendly code (TypeScript, SCSS, React, Vue, Tailwind) into browser-compatible assets, and details build optimization techniques that improve both Customer Experience and Developer Experience.",
+  "sections": [
+    {
+      "heading": "Role of a Bundler & Build Impact",
+      "definition": "A bundler converts source files (such as SCSS, TypeScript, and framework code) into optimized, browser-compatible output while handling module management, optimization, HMR, cross-browser compatibility, and asset management.",
+      "points": [
+        "Build optimization improves Customer Experience (faster page loads and reduced waiting times)",
+        "It also improves Developer Experience (faster build times and better tooling)",
+        "Tools like `npmtrends.com` can help compare and evaluate bundler popularity"
+      ]
+    },
+    {
+      "heading": "Bundle Size & Runtime Load Optimizations",
+      "definition": "Techniques applied during bundling shrink output files and load only what is needed for each page, directly improving customer load times.",
+      "points": [
+        "Code splitting & vendor chunk splitting: break a single JS bundle into page-specific chunks and isolate third-party libraries so browsers fetch only required code",
+        "Tree shaking & pruning CSS: eliminate dead/unused JS code and unused CSS rules/selectors",
+        "Minification, compression & image/asset optimization: strip whitespace/comments, compress JS/CSS/HTML, and convert images to optimal formats",
+        "Asset hashing & SSG pre-rendering: add unique filename hashes (e.g., `chunk.js`) for safe browser caching, and pre-render static pages at build time"
+      ]
+    },
+    {
+      "heading": "Security, Diagnostics & Developer Build Speed",
+      "definition": "Build pipelines also protect production code, surface bundle bottlenecks, and speed up local/CI compilation workflows.",
+      "points": [
+        "Code obfuscation & removing source maps: obscure logic and strip source maps in production to reduce size and avoid exposing source code",
+        "Profiling & analyzing bundles: measure bundle sizes to spot unnecessary dependencies and oversized files",
+        "Faster developer builds: parallelization (simultaneous tasks), cache management, incremental compilation (recompiling only changed code), and Hot Module Replacement (HMR) without full reloads",
+        "Monorepos with tools like Lerna or NX organize multiple related projects, manage dependencies, and automate tasks at scale"
+      ]
+    }
+  ]
+}

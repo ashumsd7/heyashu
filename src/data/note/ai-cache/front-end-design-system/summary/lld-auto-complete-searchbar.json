@@ -1,0 +1,32 @@
+{
+  "intro": "This episode walks through building an Auto-Complete Searchbar in React using controlled input state, focus/blur visibility handling, and a 400 ms debounce timer to limit search suggestion API requests.",
+  "sections": [
+    {
+      "heading": "State & Suggestion API Fetching",
+      "definition": "The `AutoComplete` component tracks the user's query, suggestion list, and dropdown visibility with React state and fetches suggestions from Google's autocomplete endpoint.",
+      "points": [
+        "Maintains three states: `search` (`''`), `list` (`[]`), and `isVisible` (`false`)",
+        "`fetchData(query)` exits early if `!query`, otherwise fetches `https://www.google.com/complete/search?client=firefox&q=${query}`",
+        "Reads `data[1]` from the JSON response to populate `list` and sets `isVisible(true)`"
+      ]
+    },
+    {
+      "heading": "Debouncing Keystrokes with `setTimeout`",
+      "definition": "To avoid firing an API request on every keystroke, a `debounce` helper cancels any pending timer before scheduling a delayed `fetchData` call.",
+      "points": [
+        "Stores the timer reference in `timeoutId` and calls `clearTimeout(timeoutId)` if one is already pending",
+        "Schedules `func(search)` via `setTimeout` after the specified `delay`",
+        "`useEffect` invokes `debounce(fetchData, 400)` whenever `search` changes (`[search]` dependency array)"
+      ]
+    },
+    {
+      "heading": "Controlled Input & Dropdown Rendering",
+      "definition": "The search `<input>` controls dropdown visibility through focus and blur handlers and renders either matching suggestions or an empty-state message.",
+      "points": [
+        "`onFocus={() => setIsVisible(true)}` opens the suggestion dropdown and `onBlur={() => setIsVisible(false)}` hides it",
+        "`onChange` updates `search` with `e.target.value`",
+        "When `isVisible` is true, renders a `<ul>` of `list` items or a `'No Results'` `<li>` when `list?.length == 0`"
+      ]
+    }
+  ]
+}

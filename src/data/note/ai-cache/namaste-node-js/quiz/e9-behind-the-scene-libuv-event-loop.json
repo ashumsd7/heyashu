@@ -1,0 +1,83 @@
+{
+  "topic": "E9: Behind the Scenes of libuv & Event Loop",
+  "description": "Test your mastery of the Node.js Event Loop's outer phases, inner `nextTick`/Promise checks, Poll phase waiting, and `setImmediate` vs. `setTimeout` priority.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "When can the Event Loop move a callback from `libuv`'s queue into V8 for execution?",
+      "options": [
+        "Immediately whenever `libuv` finishes, even if V8 is mid-function",
+        "Only when V8's Call Stack (main thread) is completely empty",
+        "Only after `process.exit()` is called"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Event Loop watches both the Call Stack and callback queues and only pushes a queued callback onto V8 when the Call Stack is empty."
+    },
+    {
+      "id": 2,
+      "question": "What is the correct order of the four outer Event Loop phases introduced in Episode 9?",
+      "options": [
+        "Poll -> Timer -> Close -> Check",
+        "Timer -> Poll -> Check -> Close",
+        "Check -> Close -> Timer -> Poll"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The outer cycle progresses through Timer Phase -> Poll Phase -> Check Phase -> Close Phase."
+    },
+    {
+      "id": 3,
+      "question": "Which two queues make up the Event Loop's inner cycle checked before every outer phase?",
+      "options": [
+        "`setTimeout` and `setInterval`",
+        "`process.nextTick()` and Promise callbacks",
+        "`fs.readFile` and `dns.lookup`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Before every outer phase (Timer, Poll, Check, Close), the Event Loop checks the `process.nextTick()` queue and the Promise callbacks queue."
+    },
+    {
+      "id": 4,
+      "question": "In which outer phase are `setImmediate` callbacks executed?",
+      "options": [
+        "Timer Phase",
+        "Poll Phase",
+        "Check Phase"
+      ],
+      "correctAnswer": 2,
+      "explanation": "`setImmediate` callbacks are specifically handled in the **Check Phase**, right after the Poll Phase."
+    },
+    {
+      "id": 5,
+      "question": "Where does the Node.js Event Loop stop and wait when everything is clear except a pending `fs.readFile` I/O operation?",
+      "options": [
+        "At the Poll Phase",
+        "At the Timer Phase",
+        "Inside V8's Memory Heap"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Instead of spinning endlessly when an I/O callback is still pending, the Node.js Event Loop pauses and waits at the **Poll Phase**."
+    },
+    {
+      "id": 6,
+      "question": "After waiting at the Poll Phase for a file read, which phase does the Event Loop proceed to next?",
+      "options": [
+        "It restarts from the Timer Phase",
+        "It resumes forward into the Check Phase",
+        "It skips directly to `process.exit`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "After waiting at the Poll Phase, the Event Loop continues to the **Check Phase** (so `setImmediate` runs before `setTimeout` if both are waiting)."
+    },
+    {
+      "id": 7,
+      "question": "What happens if a `process.nextTick()` callback schedules another nested `process.nextTick()`?",
+      "options": [
+        "The nested `nextTick` waits until the next Timer Phase",
+        "The Event Loop keeps executing all `nextTick` callbacks until the `nextTick` queue is completely empty before moving on",
+        "Node.js throws an automatic syntax error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 9 demonstrates that nested `process.nextTick()` callbacks execute sequentially until the entire `nextTick` queue is drained, before advancing to the next phase."
+    }
+  ]
+}

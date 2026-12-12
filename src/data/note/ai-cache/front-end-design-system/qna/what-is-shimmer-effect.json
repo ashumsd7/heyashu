@@ -1,0 +1,31 @@
+{
+  "topic": "What is Shimmer Effect",
+  "description": "Q&A covering the purpose of Shimmer UI, how it improves UX, and how to trigger it with loading state.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Shimmer UI?",
+      "answer": "Shimmer UI is a user interface pattern that uses a moving animation to show that a web page or application is currently loading."
+    },
+    {
+      "id": 2,
+      "question": "How does Shimmer UI enhance the user experience?",
+      "answer": "Instead of leaving users staring at an empty screen while data loads, it displays an animated placeholder that resembles the layout of the actual content until the real data arrives."
+    },
+    {
+      "id": 3,
+      "question": "How should a developer control when the Shimmer component is visible?",
+      "answer": "Display the shimmer placeholder component while `isLoading` is `true`, and replace it with the real UI once `isLoading` becomes `false` and the data has loaded."
+    },
+    {
+      "id": 4,
+      "question": "Do you need a third-party library to implement the Shimmer Effect?",
+      "answer": "No. You can use a third-party library if you want, or build the shimmer effect yourself using plain HTML and CSS."
+    },
+    {
+      "id": 5,
+      "question": "What makes Shimmer UI different from a generic spinner?",
+      "answer": "Rather than showing an unrelated spinning icon, Shimmer UI renders a placeholder shaped similarly to the actual content with a moving animation."
+    }
+  ]
+}

@@ -48,7 +48,12 @@ export function NotesReaderAiButtons({
   className = "",
   showLabels = true,
   activeMode,
+  showQuick = true,
+  showQuiz = true,
+  showQna = true,
 }) {
+  if (!showQuick && !showQuiz && !showQna) return null;
+
   const btn = BUTTON_STYLES[variant] || BUTTON_STYLES.default;
 
   const activeRing =
@@ -58,45 +63,51 @@ export function NotesReaderAiButtons({
 
   return (
     <div className={`flex items-center gap-1.5 sm:gap-2 ${className}`}>
-      <button
-        type="button"
-        onClick={onQuickOpen}
-        className={`${btn} ${activeMode === "quick" ? activeRing : ""}`}
-        aria-pressed={activeMode === "quick"}
-      >
-        <HiBolt className="h-3.5 w-3.5 shrink-0 text-violet-500" />
-        {showLabels ? (
-          <span className={variant === "header" ? "hidden sm:inline" : ""}>
-            {variant === "compact" ? "Quick Read" : "Quick AI Read"}
-          </span>
-        ) : null}
-      </button>
-      <button
-        type="button"
-        onClick={onQuizOpen}
-        className={`${btn} ${activeMode === "quiz" ? activeRing : ""}`}
-        aria-pressed={activeMode === "quiz"}
-      >
-        <HiSparkles className="h-3.5 w-3.5 shrink-0 text-sky-500" />
-        {showLabels ? (
-          <span className={variant === "header" ? "hidden sm:inline" : ""}>
-            Quiz
-          </span>
-        ) : null}
-      </button>
-      <button
-        type="button"
-        onClick={onQnaOpen}
-        className={`${btn} ${activeMode === "qna" ? activeRing : ""}`}
-        aria-pressed={activeMode === "qna"}
-      >
-        <HiChatBubbleLeftRight className="h-3.5 w-3.5 shrink-0 text-violet-500" />
-        {showLabels ? (
-          <span className={variant === "header" ? "hidden sm:inline" : ""}>
-            Q&amp;A
-          </span>
-        ) : null}
-      </button>
+      {showQuick ? (
+        <button
+          type="button"
+          onClick={onQuickOpen}
+          className={`${btn} ${activeMode === "quick" ? activeRing : ""}`}
+          aria-pressed={activeMode === "quick"}
+        >
+          <HiBolt className="h-3.5 w-3.5 shrink-0 text-violet-500" />
+          {showLabels ? (
+            <span className={variant === "header" ? "hidden sm:inline" : ""}>
+              {variant === "compact" ? "Quick Read" : "Quick AI Read"}
+            </span>
+          ) : null}
+        </button>
+      ) : null}
+      {showQuiz ? (
+        <button
+          type="button"
+          onClick={onQuizOpen}
+          className={`${btn} ${activeMode === "quiz" ? activeRing : ""}`}
+          aria-pressed={activeMode === "quiz"}
+        >
+          <HiSparkles className="h-3.5 w-3.5 shrink-0 text-sky-500" />
+          {showLabels ? (
+            <span className={variant === "header" ? "hidden sm:inline" : ""}>
+              Quiz
+            </span>
+          ) : null}
+        </button>
+      ) : null}
+      {showQna ? (
+        <button
+          type="button"
+          onClick={onQnaOpen}
+          className={`${btn} ${activeMode === "qna" ? activeRing : ""}`}
+          aria-pressed={activeMode === "qna"}
+        >
+          <HiChatBubbleLeftRight className="h-3.5 w-3.5 shrink-0 text-violet-500" />
+          {showLabels ? (
+            <span className={variant === "header" ? "hidden sm:inline" : ""}>
+              Q&amp;A
+            </span>
+          ) : null}
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -109,6 +120,7 @@ export function NotesReaderAiDrawers({
   quizOpen,
   setQuizOpen,
   cacheSlug,
+  cacheCollection,
 }) {
   return (
     <>
@@ -116,16 +128,19 @@ export function NotesReaderAiDrawers({
         isOpen={quickOpen}
         setIsOpen={setQuickOpen}
         cacheSlug={cacheSlug}
+        cacheCollection={cacheCollection}
       />
       <QuestionsListDrawer
         isOpen={qnaOpen}
         setIsOpen={setQnaOpen}
         cacheSlug={cacheSlug}
+        cacheCollection={cacheCollection}
       />
       <AIQuestionDrawer
         isOpen={quizOpen}
         setIsOpen={setQuizOpen}
         cacheSlug={cacheSlug}
+        cacheCollection={cacheCollection}
       />
     </>
   );

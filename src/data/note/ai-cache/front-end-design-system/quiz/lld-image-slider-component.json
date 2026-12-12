@@ -1,0 +1,72 @@
+{
+  "topic": "LLD: Image Slider Component",
+  "description": "Test your understanding of building a React Image Slider component, including interview workflow, `useState`/`useEffect` auto-sliding, modulo wrap-around, and button boundary checks.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "According to the episode, what should you do first if you get the Image Slider problem in an interview?",
+      "options": [
+        "Start styling the CSS transitions immediately",
+        "Query the image data properly so you have the image URLs before starting development",
+        "Install an external carousel library"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The episode recommends querying the image data properly first and starting UI development once you have the image URLs."
+    },
+    {
+      "id": 2,
+      "question": "What are the two core requirements listed for the Image Slider component?",
+      "options": [
+        "Render an image from an array of image URLs and have two buttons to change the `<img>` source",
+        "Support touch gestures and infinite nested carousels",
+        "Upload images to a server and crop them on Canvas"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The core requirements are rendering an image from an array of URLs and providing two buttons to switch the `<img>` `src`."
+    },
+    {
+      "id": 3,
+      "question": "How does the `setInterval` callback automatically wrap back to the first image after reaching the end of `data`?",
+      "options": [
+        "By resetting the browser window",
+        "By computing `(prevIndex + 1) % data.length`",
+        "By calling `data.reverse()` on every tick"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Using modulo (`% data.length`) ensures that when `prevIndex + 1` equals `data.length`, the index wraps back to `0`."
+    },
+    {
+      "id": 4,
+      "question": "How often does the automatic slider advance, and why does `useEffect` return `() => clearInterval(interval)`?",
+      "options": [
+        "Every 1000 ms; to double the speed on hover",
+        "Every 3000 ms; to clear the timer on unmount and avoid memory leaks",
+        "Every 5000 ms; to pause the slider when clicking Next"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The interval runs every `3000` ms, and the cleanup function clears the interval when the component unmounts."
+    },
+    {
+      "id": 5,
+      "question": "What happens in the component when a user clicks `Previous` while `activeImageIndex` is `0`?",
+      "options": [
+        "It wraps to the last image in `data`",
+        "It disables the entire page",
+        "It triggers `alert('You are at the first image.')`"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The `Previous` button checks `if (activeImageIndex > 0)` and otherwise alerts `'You are at the first image.'`."
+    },
+    {
+      "id": 6,
+      "question": "What condition does the `Next` button check before incrementing `activeImageIndex`?",
+      "options": [
+        "`activeImageIndex < data.length - 1`",
+        "`activeImageIndex <= data.length`",
+        "`activeImageIndex !== 0`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Checking `activeImageIndex < data.length - 1` prevents advancing past the final valid index (`data.length - 1`); otherwise it alerts `'You are at the last image.'`."
+    }
+  ]
+}

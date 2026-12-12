@@ -1,0 +1,41 @@
+{
+  "topic": "Network Optimization in Web",
+  "description": "Q&A covering the Critical Rendering Path, minimizing HTTP requests, `async` vs `defer`, HSTS, resource hints, HTTP/2 & HTTP/3, compression, and caching.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the Critical Rendering Path (CRP)?",
+      "answer": "CRP is the sequence of steps a browser performs before rendering a web page: DOM creation from HTML, CSSOM creation from CSS, JavaScript execution, and combining DOM + CSSOM for rendering and painting."
+    },
+    {
+      "id": 2,
+      "question": "Why should you minimize HTTP requests, and what techniques does the lesson recommend?",
+      "answer": "Every request takes connection time and browsers cap parallel requests (around 6 to 10). You can reduce requests by inlining critical CSS and JS in the first request, using Base64 images, and preferring SVGs over separate PNG files."
+    },
+    {
+      "id": 3,
+      "question": "What is the difference between `async` and `defer` when loading external JavaScript?",
+      "answer": "Both download the script in parallel while HTML parses. However, `async` executes immediately once downloaded (blocking further HTML parsing), whereas `defer` waits until HTML parsing finishes and guarantees scripts execute in order."
+    },
+    {
+      "id": 4,
+      "question": "How do `preconnect`, `dns-prefetch`, `preload`, `prefetch`, and `prerender` differ?",
+      "answer": "`dns-prefetch` resolves DNS early; `preconnect` opens the full connection (DNS + TCP + SSL/TLS) early; `preload` downloads critical resources needed right away; `prefetch` fetches future-navigation resources at low priority; and `prerender` downloads and caches the next page in a hidden frame."
+    },
+    {
+      "id": 5,
+      "question": "What are `fetchpriority` and `103 Early Hints` used for?",
+      "answer": "`fetchpriority` (e.g., `fetchpriority=\"low\"`) controls the loading priority of hinted or linked resources, while `103 Early Hints` allows servers to tell the browser about critical subresources while the main response is still being generated."
+    },
+    {
+      "id": 6,
+      "question": "How did HTTP/2 and HTTP/3 improve upon HTTP/1.1?",
+      "answer": "HTTP/1.1 lacked multiplexing and streaming. HTTP/2 introduced multiplexing, data prioritization, and stream control over a single HTTPS connection. HTTP/3 goes further by using UDP and QUIC instead of TCP/TLS, skipping the traditional 3-way handshake."
+    },
+    {
+      "id": 7,
+      "question": "Which HTTP headers and browser features are used for network caching?",
+      "answer": "Servers can use `Cache-Control`, `Expires`, `ETag`, and `Last-Modified` headers to let browsers store and reuse responses, alongside Service Workers for client-side caching."
+    }
+  ]
+}

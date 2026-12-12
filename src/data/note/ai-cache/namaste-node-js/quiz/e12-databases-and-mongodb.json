@@ -1,0 +1,83 @@
+{
+  "topic": "E12: Databases and MongoDB",
+  "description": "Test your knowledge of DBMS types, Codd's rules, the origins of MySQL, PostgreSQL, and MongoDB, and RDBMS vs. NoSQL data modeling.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Who introduced the 12 rules (numbered 0 to 12) in 1970 that define a relational database?",
+      "options": [
+        "Michael Stonebraker",
+        "E.F. Codd",
+        "Ryan Dahl"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In 1970, **E.F. Codd** introduced Codd's 12 rules (13 total from 0 to 12) to define what qualifies as a relational database."
+    },
+    {
+      "id": 2,
+      "question": "How did MySQL get its name?",
+      "options": [
+        "Creator Michael Widenius named it after his eldest daughter, My",
+        "It stands for 'Managed Yield SQL'",
+        "Oracle named it after MySpace"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Michael Widenius named MySQL after his eldest daughter **My**, and also created MaxDB and MariaDB after his daughters Max and Maria."
+    },
+    {
+      "id": 3,
+      "question": "Which university project by Michael Stonebraker evolved into PostgreSQL?",
+      "options": [
+        "10gen",
+        "Ingres (followed by Post Ingres in 1985)",
+        "Redis"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Michael Stonebraker worked on **Ingres** at the University of California and later started **Post Ingres** around 1985, which became PostgreSQL."
+    },
+    {
+      "id": 4,
+      "question": "Which type of NoSQL database is MongoDB?",
+      "options": [
+        "Document DB",
+        "Time-Series DB",
+        "Hierarchical DB"
+      ],
+      "correctAnswer": 0,
+      "explanation": "MongoDB is a **Document** type of NoSQL database (alongside other NoSQL types like Key-Value, Graph, Wide-Column, and Multi-Model)."
+    },
+    {
+      "id": 5,
+      "question": "What company originally created MongoDB in 2009, and where does the name 'Mongo' come from?",
+      "options": [
+        "Sun Microsystems; from 'Monolith'",
+        "10gen (later MongoDB Inc.); from 'Gigante' meaning huge",
+        "Joyent; from 'Mongoose'"
+      ],
+      "correctAnswer": 1,
+      "explanation": "MongoDB was created in 2009 by **10gen** (renamed **MongoDB Inc.**), and the name Mongo comes from **Gigante** ('huge')."
+    },
+    {
+      "id": 6,
+      "question": "How are records and keys referred to inside MongoDB compared to relational tables?",
+      "options": [
+        "Tables -> Documents; Columns -> Foreign Keys",
+        "Collections -> Documents; Keys -> Fields",
+        "Schemas -> Rows; Packets -> Buffers"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In MongoDB, data lives in **collections** containing JSON-like **documents**, and the keys inside a document are called **fields**."
+    },
+    {
+      "id": 7,
+      "question": "Which primary programming language is MongoDB built in?",
+      "options": [
+        "C++ (with some JavaScript)",
+        "Only Python",
+        "Only PHP"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Episode 12 notes that MongoDB is built using **C++** along with some JavaScript code."
+    }
+  ]
+}

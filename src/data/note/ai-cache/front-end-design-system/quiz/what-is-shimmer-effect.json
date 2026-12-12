@@ -1,0 +1,61 @@
+{
+  "topic": "What is Shimmer Effect",
+  "description": "Test your understanding of Shimmer UI, why it improves loading UX, and when to render it.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Shimmer UI?",
+      "options": [
+        "A backend caching layer for static assets",
+        "A UI pattern that uses a moving animation on content-like placeholders to indicate loading",
+        "A routing guard that blocks unauthenticated users"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Shimmer UI uses a moving animation to indicate that a page or app is loading while showing a placeholder shaped like the real content."
+    },
+    {
+      "id": 2,
+      "question": "Why is Shimmer UI used during data fetching?",
+      "options": [
+        "To enhance user experience by showing a placeholder similar to the actual content until real data loads",
+        "To eliminate the need for APIs",
+        "To minify CSS files in production"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Showing placeholders shaped like the upcoming content improves UX while waiting for real data."
+    },
+    {
+      "id": 3,
+      "question": "According to the lesson, when should you display the shimmer component?",
+      "options": [
+        "Only after the API fails with a 500 error",
+        "Until the `isLoading` value is `true` (i.e., while `isLoading` remains `true`)",
+        "Only during build time in SSG"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The lesson states to display the shimmer component while `isLoading` is `true`, before the real data finishes loading."
+    },
+    {
+      "id": 4,
+      "question": "What tools or technologies are required to build a Shimmer Effect?",
+      "options": [
+        "A specific proprietary React plugin is mandatory",
+        "Any library or your own CSS and HTML",
+        "Only WebSockets and HTTP/3"
+      ],
+      "correctAnswer": 1,
+      "explanation": "You can build a shimmer effect using any UI library or simply with your own CSS and HTML."
+    },
+    {
+      "id": 5,
+      "question": "How does a Shimmer UI placeholder relate to the final UI?",
+      "options": [
+        "It displays a placeholder similar in structure to the actual content that will load",
+        "It replaces the final UI permanently",
+        "It displays raw JSON configuration strings"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Shimmer UI mirrors the shape of the actual content so the transition feels smooth once data arrives."
+    }
+  ]
+}

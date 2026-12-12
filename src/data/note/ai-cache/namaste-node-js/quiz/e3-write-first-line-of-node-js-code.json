@@ -1,0 +1,83 @@
+{
+  "topic": "E3: Write First Line of Node.js Code",
+  "description": "Test your knowledge of Node.js installation, the REPL, running files, and differences between `window`, `global`, `this`, and `globalThis`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does REPL stand for when you type `node` in your terminal?",
+      "options": [
+        "Runtime Execution Process Layer",
+        "Read-Eval-Print-Loop",
+        "Remote Entry Point Loader"
+      ],
+      "correctAnswer": 1,
+      "explanation": "REPL stands for Read-Eval-Print-Loop—an interactive environment where you can enter and execute JS expressions directly in the Node.js runtime."
+    },
+    {
+      "id": 2,
+      "question": "What automatically gets installed alongside Node.js when you install it from nodejs.org?",
+      "options": [
+        "MongoDB Compass",
+        "NPM (Node Package Manager)",
+        "Neovim"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Episode 3 notes that downloading and installing Node.js automatically installs NPM (Node Package Manager) on your system."
+    },
+    {
+      "id": 3,
+      "question": "Which command verifies your installed Node.js version in the terminal?",
+      "options": [
+        "node -v",
+        "node app.js",
+        "npm repl"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Running `node -v` prints the installed Node.js version (for example, `v18.12.0`)."
+    },
+    {
+      "id": 4,
+      "question": "Where does `setTimeout` come from in JavaScript?",
+      "options": [
+        "The ECMAScript specification inside V8",
+        "The host environment (`window` in browsers or `global` in Node.js)",
+        "Only from VS Code extensions"
+      ],
+      "correctAnswer": 1,
+      "explanation": "V8 only follows ECMAScript and does not include `setTimeout`; timers are provided by the browser (`window`) or Node.js (`global`)."
+    },
+    {
+      "id": 5,
+      "question": "What does `this` point to by default at the top level in Node.js?",
+      "options": [
+        "The `global` object",
+        "The `window` object",
+        "An empty object `{}`"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Unlike in browsers where `this` points to `window`, in Node.js `this` by default points to an empty object `{}`."
+    },
+    {
+      "id": 6,
+      "question": "Why was `globalThis` introduced in ES20?",
+      "options": [
+        "To provide one consistent global reference across all JS platforms (`window` in browsers, `global` in Node.js)",
+        "To replace `console.log` in Node.js",
+        "To disable the Node.js REPL"
+      ],
+      "correctAnswer": 0,
+      "explanation": "`globalThis` (ES20) gives a unified name across platforms—pointing to `window` in browsers and `global` in Node.js."
+    },
+    {
+      "id": 7,
+      "question": "What happens if you try to access `window` inside Node.js?",
+      "options": [
+        "It returns the `global` object automatically",
+        "It throws an error because there is no browser in Node.js",
+        "It opens Chrome automatically"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Node.js runs outside the browser and does not have `window`; trying to access `window` in Node.js throws an error (just as accessing `global` in Chrome's console throws an error)."
+    }
+  ]
+}

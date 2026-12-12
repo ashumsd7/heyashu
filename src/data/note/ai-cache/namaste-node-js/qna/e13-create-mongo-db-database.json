@@ -1,0 +1,36 @@
+{
+  "topic": "E13: Create a MongoDB Database with Node.js",
+  "description": "Practical Q&A covering MongoDB Atlas M0 setup, MongoDB Compass, `.gitignore` for `node_modules`, and `MongoClient` read/insert operations.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the difference between self-managed and Mongo-managed (Atlas) MongoDB?",
+      "answer": "In self-managed MongoDB, you download, install, back up, and host the database on your own server. In Mongo-managed MongoDB Atlas, MongoDB hosts, backs up, and manages the cluster for you (including a free M0 tier)."
+    },
+    {
+      "id": 2,
+      "question": "What are the Community and Enterprise versions of MongoDB?",
+      "answer": "The Community version is free and geared toward developers, whereas the Enterprise version is a paid offering designed for large companies."
+    },
+    {
+      "id": 3,
+      "question": "What is MongoDB Compass used for in Episode 13?",
+      "answer": "MongoDB Compass is a GUI tool where you paste your Atlas connection string to visually browse clusters, create databases (like `Notes`) and collections (like `user`), and insert or inspect JSON documents."
+    },
+    {
+      "id": 4,
+      "question": "What files are created when you run `npm install mongodb`, and why add `.gitignore`?",
+      "answer": "`npm install mongodb` creates `node_modules`, `package.json`, and `package-lock.json`. Because `node_modules` holds downloaded package code (over 50MB) that shouldn't be committed to Git, you add `node_modules` to `.gitignore`."
+    },
+    {
+      "id": 5,
+      "question": "How do you connect to MongoDB and read all documents in Node.js?",
+      "answer": "Import `{ MongoClient } = require('mongodb')`, create `const client = new MongoClient(URI)`, call `await client.connect()`, select the DB and collection (`client.db('Notes').collection('user')`), and run `await userCollection.find({}).toArray()`."
+    },
+    {
+      "id": 6,
+      "question": "How do you insert a new document using the `mongodb` driver in Episode 13?",
+      "answer": "Call `await userCollection.insertMany([newData])` with your document object; MongoDB automatically assigns a unique `_id` (`ObjectId`) to the inserted document."
+    }
+  ]
+}

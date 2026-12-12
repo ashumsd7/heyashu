@@ -1,0 +1,32 @@
+{
+  "intro": "This episode explains why URL and route design matter in web applications, traces the evolution from Multi-Page Applications (MPAs) to Single-Page Applications (SPAs), and covers how protected routes restrict sensitive pages to authorized users.",
+  "sections": [
+    {
+      "heading": "Why Route Design & URL Stability Matter",
+      "definition": "The URL is one of the most important parts of a web app, so routes should be chosen carefully before production rather than changed later.",
+      "points": [
+        "Changing routes after production hurts users, developers, and file structure",
+        "Changing URLs negatively impacts SEO and website search ranking",
+        "If a route must change, the best practice is redirecting from the old route to the new route, even though it degrades user experience slightly"
+      ]
+    },
+    {
+      "heading": "From MPAs to SPAs & Routing Libraries",
+      "definition": "Web apps evolved from Multiple-Page Applications (MPAs) with separate HTML files (`index.html`, `about.html`, `contact.html`) to Single-Page Applications (SPAs) that switch routes without full page reloads.",
+      "points": [
+        "In traditional MPAs, navigating between pages triggered a full browser reload, hurting user experience",
+        "SPAs render everything on a single page while displaying different URL routes seamlessly without reloads",
+        "Modern frameworks rely on built-in or third-party routing libraries—for example, `react-router-dom` in React, plus dedicated routers for Angular and Vue.js"
+      ]
+    },
+    {
+      "heading": "Protected Routes & Access Control",
+      "definition": "Protected routes separate publicly accessible pages from restricted routes so unauthorized users cannot view user-specific or sensitive views.",
+      "points": [
+        "Public routes (such as `/about` and `/terms`) are accessible to everyone",
+        "Restricted routes (such as `/billing` with user-specific billing details) must be protected from unauthenticated access",
+        "Implement protected routes in code by creating a wrapper component that checks authentication and allows only logged-in users to visit non-public routes"
+      ]
+    }
+  ]
+}

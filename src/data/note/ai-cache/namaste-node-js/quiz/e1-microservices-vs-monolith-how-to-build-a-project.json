@@ -1,0 +1,72 @@
+{
+  "topic": "S2 E1: Microservices vs Monolith",
+  "description": "Test your understanding of SDLC Waterfall stages and the trade-offs between Monolith and Microservices architectures.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does SDLC stand for in software engineering?",
+      "options": [
+        "System Data Load Controller",
+        "Software Development Lifecycle",
+        "Server Deployment Loop Cycle"
+      ],
+      "correctAnswer": 1,
+      "explanation": "SDLC stands for **Software Development Lifecycle**, the process a software project follows from requirements through maintenance."
+    },
+    {
+      "id": 2,
+      "question": "What is the correct order of the 6 SDLC Waterfall phases listed in this episode?",
+      "options": [
+        "Requirement -> Design -> Development -> Testing -> Deployment -> Maintenance",
+        "Design -> Deployment -> Requirement -> Testing -> Development -> Maintenance",
+        "Testing -> Requirement -> Design -> Deployment -> Development -> Maintenance"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The episode lists the 6 Waterfall SDLC phases in order: Requirement, Design, Development, Testing, Deployment, and Maintenance."
+    },
+    {
+      "id": 3,
+      "question": "How is a Monolith architecture structured?",
+      "options": [
+        "Each feature like email notifications runs as its own separate standalone project",
+        "Everything—frontend, backend, database, and services—lives together in one large project/repo",
+        "No backend or database is used"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In a Monolith architecture, all functionalities (frontend, backend, database, email, etc.) live inside one big project/repository."
+    },
+    {
+      "id": 4,
+      "question": "What defines a Microservices architecture?",
+      "options": [
+        "Many small, independent projects where each service handles a specific task (like email notifications)",
+        "Putting all developers into a single `app.js` file",
+        "Eliminating the Design and Testing phases of SDLC"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In Microservices, a service is a standalone project handling a specific responsibility (e.g., email notifications), enabling independent scaling and maintenance."
+    },
+    {
+      "id": 5,
+      "question": "Which benefit of Microservices is highlighted by the author's laptop experience with Gluestack UI?",
+      "options": [
+        "Microservices let you skip installing Node.js",
+        "Microservices avoid running a heavy monolith stack all at once, making debugging, maintenance, and tech stack flexibility easier",
+        "Microservices forbid code reviews"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The author shares how running a monolith (Docker backend + React Native frontend + component library) froze his i5 laptop, whereas microservices offer smoother debugging, independent work assignment, easier maintenance, and per-service tech stacks."
+    },
+    {
+      "id": 6,
+      "question": "Who typically handles the **Design** phase (HLD and LLD) in the Waterfall SDLC model described here?",
+      "options": [
+        "Engineers or tech leads",
+        "Only external customers",
+        "Only DevOps after deployment"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In the episode's SDLC breakdown, engineers or tech leads handle High-Level and Low-Level Design during the Design phase."
+    }
+  ]
+}

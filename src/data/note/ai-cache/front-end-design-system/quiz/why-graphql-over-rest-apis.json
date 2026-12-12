@@ -1,0 +1,83 @@
+{
+  "topic": "Why GraphQL Over REST APIs",
+  "description": "Test your understanding of overfetching, underfetching, GraphQL vs REST, SDL schemas, and resolvers.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does GraphQL solve 'overfetching'?",
+      "options": [
+        "It caches every REST endpoint in localStorage",
+        "The client specifies the exact fields it needs, so extra server fields are not returned",
+        "It forces the server to split every field into a separate endpoint"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In GraphQL, the client explicitly declares the fields it wants (e.g., firstName and lastName), so fields like pincode are not sent over the network."
+    },
+    {
+      "id": 2,
+      "question": "What does 'underfetching' mean in REST APIs, and how does GraphQL address it?",
+      "options": [
+        "Needing multiple API calls to gather related data; GraphQL retrieves all required data in a single request",
+        "Receiving too much binary data; GraphQL switches to FTP",
+        "Failing to send HTTP headers; GraphQL adds CORS automatically"
+      ],
+      "correctAnswer": 0,
+      "explanation": "With REST you often call multiple endpoints (e.g., continents, countries, languages) to assemble data; GraphQL fetches the interconnected graph in one request."
+    },
+    {
+      "id": 3,
+      "question": "In GraphQL's Schema Definition Language (SDL), which of the following are built-in Scalar types?",
+      "options": [
+        "Book, Author, Country",
+        "GET, POST, PUT, DELETE",
+        "Int, String, Boolean, ID"
+      ],
+      "correctAnswer": 2,
+      "explanation": "GraphQL includes built-in Scalar types such as Int, String, Boolean, and ID, alongside Custom types like Book or Author."
+    },
+    {
+      "id": 4,
+      "question": "What is the role of a Resolver in GraphQL?",
+      "options": [
+        "It converts HTML into CSSOM",
+        "It contains the server-side logic to fetch or update data for a schema query or mutation",
+        "It resolves a domain name to an IP address"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Resolvers are functions matching the names in typeDefs that actually retrieve data from databases/sources or apply updates."
+    },
+    {
+      "id": 5,
+      "question": "How do GraphQL Queries and Mutations differ?",
+      "options": [
+        "Queries are used to fetch data; Mutations are used to update or modify data",
+        "Queries are for REST; Mutations are for gRPC",
+        "Queries only run on the client; Mutations only run in Postman"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In GraphQL, Queries read/fetch data while Mutations create, update, or delete data."
+    },
+    {
+      "id": 6,
+      "question": "Which feature allows GraphQL tools like GraphiQL or Playground to explore a server's API without manual endpoint documentation?",
+      "options": [
+        "Explicit URL versioning",
+        "Built-in introspection",
+        "Three-way handshake"
+      ],
+      "correctAnswer": 1,
+      "explanation": "GraphQL comes with built-in introspection so developer tools can inspect types, queries, and mutations directly from the schema."
+    },
+    {
+      "id": 7,
+      "question": "When inspecting a GraphQL query in the browser's Network tab, what HTTP method is sent in the Apollo example?",
+      "options": [
+        "DELETE",
+        "HEAD",
+        "POST"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The client sends an HTTP POST request with a JSON body containing the query string, variables, and operationName."
+    }
+  ]
+}

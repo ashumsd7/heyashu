@@ -1,0 +1,42 @@
+{
+  "intro": "Season 2 Episode 2 walks through planning and designing the course's flagship project—**Dev Tinder**—from user requirements and High-Level Tech Plan down to Low-Level Design (LLD) for MongoDB collections and REST API endpoints.",
+  "sections": [
+    {
+      "heading": "Project Vision & Core User Flow (Dev Tinder)",
+      "definition": "Dev Tinder is a developer matchmaking platform where coders sign up, build profiles, swipe through other developers, and connect or collaborate.",
+      "points": [
+        "Core user journey: Create account -> Login -> Update profile (preferences & photos) -> Explore developer feed",
+        "Connection workflow: Send connection requests (swipe right) -> Receive connection requests -> View sent requests -> Update profile and logout",
+        "Extensible later with custom notifications, chat, and developer-specific tools"
+      ]
+    },
+    {
+      "heading": "Tech Plan & High-Level Architecture",
+      "definition": "Before writing code, the tech team chooses the architecture and tech stack for the project.",
+      "points": [
+        "Architecture choice: **Microservices architecture**",
+        "Frontend stack: **React**",
+        "Backend stack: **Node.js** and **MongoDB**",
+        "Security considerations are planned alongside the stack before moving into LLD"
+      ]
+    },
+    {
+      "heading": "Low-Level Design (LLD): Database Design",
+      "definition": "Backend LLD starts by designing clean database collections and relationships so data stays organized and avoids unnecessary queries.",
+      "points": [
+        "**User Collection**: stores Name, Gender, Address, Phone number, Email ID, password, and related profile details",
+        "**Connection Request Collection**: tracks who sends requests to whom, request counts, and statuses such as Accepted, Rejected, Ignored, Blocked, and Pending",
+        "Establishing relationships between collections avoids redundant work and unnecessary database usage"
+      ]
+    },
+    {
+      "heading": "Low-Level Design (LLD): REST API Design & CRUD",
+      "definition": "API (Application Programming Interface) design maps Dev Tinder features to HTTP methods following CRUD operations.",
+      "points": [
+        "Standard HTTP methods: `GET`, `POST`, `PUT`, `DELETE`, and `PATCH`",
+        "Key distinction: **PUT** replaces an entire resource, whereas **PATCH** updates a resource partially",
+        "Dev Tinder APIs: Signup (`POST`), Login (`POST`), Profile (`GET`, `POST`, `PATCH`, `DELETE`), and Connection (`GET`, `DELETE`, `POST`, `UPDATE`)"
+      ]
+    }
+  ]
+}

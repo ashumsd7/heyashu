@@ -1,0 +1,42 @@
+{
+  "intro": "When your UI only needs live server-to-client updates—like social media notifications or monitoring dashboards—Server-Sent Events (SSE) provide a native HTTP streaming solution without third-party libraries. This episode explains SSE headers, the browser EventSource API, and production challenges.",
+  "sections": [
+    {
+      "heading": "What Are Server-Sent Events (SSE)?",
+      "definition": "SSE is a unidirectional, long-lived single HTTP connection where the server automatically pushes data to the client in the form of event streams.",
+      "points": [
+        "Key characteristics: long-lived connection, unidirectional (server-to-client), and built on a single HTTP connection",
+        "Commonly powers notifications (e.g., LinkedIn or Twitter/X 'New post available') and real-time monitoring dashboards",
+        "Supported natively by modern browsers without needing third-party libraries"
+      ]
+    },
+    {
+      "heading": "Server-Side Event Stream Setup",
+      "definition": "The server exposes an HTTP endpoint configured with streaming headers and writes formatted event chunks over time.",
+      "points": [
+        "Sets three essential headers: Content-Type: text/event-stream, Connection: keep-alive, and Cache-Control: no-cache",
+        "Sends messages formatted as 'data: ...\\n\\n' using res.write()",
+        "In the example, sends an initial test message and then a random number every 5 seconds via setInterval",
+        "Listens for req.on('close') to clear the interval and call res.end() when the client disconnects"
+      ]
+    },
+    {
+      "heading": "Frontend EventSource API and Inspection",
+      "definition": "On the client side, the native EventSource API connects to the SSE endpoint and listens for incoming server messages.",
+      "points": [
+        "Creates a connection with const eventSource = new EventSource('/sse')",
+        "Handles incoming updates via eventSource.onmessage = function(event) { ... event.data ... } to log or update the DOM",
+        "In Chrome DevTools Network tab, updates appear in the 'Event Stream' tab (similar to the Messages tab for WebSockets)"
+      ]
+    },
+    {
+      "heading": "SSE Production Challenges",
+      "definition": "Despite being simple to implement, SSE has browser and infrastructure constraints to account for at scale.",
+      "points": [
+        "Browser connection limit of 6–8 concurrent connections per domain and browser compatibility considerations",
+        "Handling reconnection logic, background tab behavior, and resource utilization",
+        "Infrastructure concerns: sticky connections, proxies and firewalls, testing/load balancing, and efficient broadcasting"
+      ]
+    }
+  ]
+}

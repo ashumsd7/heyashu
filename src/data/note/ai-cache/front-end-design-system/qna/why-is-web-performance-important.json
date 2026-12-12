@@ -1,0 +1,36 @@
+{
+  "topic": "Why Web Performance Is Important",
+  "description": "Answers on business impact, user analytics, mobile-first optimization, and hardware/network factors.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why is web performance essential beyond just passing interviews?",
+      "answer": "Performance affects the entire product lifecycle from junior to senior engineering: it improves user experience (no blank screens), boosts productivity in apps like admin panels, increases customer satisfaction, improves Google rankings, reduces bounce rates, extends session time, and lowers operational costs."
+    },
+    {
+      "id": 2,
+      "question": "How does performance affect business metrics and operational costs?",
+      "answer": "A fast site improves conversion, revenue, and competitive advantage while using infrastructure cost-effectively. It also lowers operational costs by reducing user complaints and support tickets caused by slow or broken experiences."
+    },
+    {
+      "id": 3,
+      "question": "Which tools can help you understand your users, traffic, and devices?",
+      "answer": "You can check real-time global stats on Cloudflare Radar and analyze your own visitors' behavior and device distribution using tools like Google Analytics, Plausible, and Microsoft Clarity."
+    },
+    {
+      "id": 4,
+      "question": "Why does knowing your users' device percentage and internet quality matter?",
+      "answer": "If most users visit on mobile or slower connections, you must prioritize mobile-first responsive design, faster DNS response times, and lower network latency so the app performs smoothly under real-world conditions."
+    },
+    {
+      "id": 5,
+      "question": "Why should you care about the user's CPU and GPU in addition to server performance?",
+      "answer": "Running heavy computations on the client side can overwhelm low-powered user CPUs/GPUs, slowing down the browser or even crashing the tab."
+    },
+    {
+      "id": 6,
+      "question": "What core areas are covered in a complete front-end performance strategy?",
+      "answer": "Key areas include performance metrics, measuring tools, production monitoring, asset optimization, rendering patterns (CSR, SSR, ISR, Server Components), network optimization, React/framework optimization, build-level optimization, and semantic code."
+    }
+  ]
+}

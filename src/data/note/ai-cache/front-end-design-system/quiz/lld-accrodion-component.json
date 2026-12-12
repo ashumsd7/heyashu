@@ -1,0 +1,61 @@
+{
+  "topic": "LLD: Accordion Component",
+  "description": "Test your understanding of building a React Accordion component using state lifting between `Accordion` and `AccordionItem`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why does the `Accordion` parent component hold the `open` state instead of each `AccordionItem`?",
+      "options": [
+        "Because React forbids `useState` inside child components",
+        "Because sibling `AccordionItem` components need to coordinate which single item is open via state lifting",
+        "Because `AccordionItem` cannot receive props"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Lifting `open` state to the parent `Accordion` lets siblings share and coordinate which item is currently expanded."
+    },
+    {
+      "id": 2,
+      "question": "In the code example, what is the initial value of `open` in `useState`?",
+      "options": [
+        "`null`",
+        "`true`",
+        "`[]`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "`const [open, setOpen] = useState(null);` starts with all accordion items closed."
+    },
+    {
+      "id": 3,
+      "question": "What happens when the user clicks the toggle button of an item whose `item.id` already equals `open`?",
+      "options": [
+        "It throws an error",
+        "`setOpen(open == item.id ? null : item.id)` sets `open` back to `null`, collapsing that item",
+        "It opens all items simultaneously"
+      ],
+      "correctAnswer": 1,
+      "explanation": "If `open == item.id` is true, clicking sets `open` to `null` so the currently open item collapses."
+    },
+    {
+      "id": 4,
+      "question": "Which props are passed from `Accordion` to each `AccordionItem` in the lesson's code?",
+      "options": [
+        "`item`, `open`, and `setOpen` (plus `key={item.id}`)",
+        "`scrollY` and `innerHeight`",
+        "`lat`, `lng`, and `skeleton`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Each `<AccordionItem key={item.id} item={item} open={open} setOpen={setOpen} />` receives the item data, current `open` id, and `setOpen` setter."
+    },
+    {
+      "id": 5,
+      "question": "How does `AccordionItem` render the item's body content?",
+      "options": [
+        "Always visible regardless of `open`",
+        "Conditionally using `{open == item.id && <div className='my-2'>{item.body}</div>}`",
+        "Inside a `getServerSideProps` function"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The body `<div>` is rendered only when `open == item.id` evaluates to true."
+    }
+  ]
+}

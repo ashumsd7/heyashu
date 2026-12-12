@@ -1,0 +1,83 @@
+{
+  "topic": "Communication Protocols",
+  "description": "Check your grasp of HTTP, HTTPS, TCP, UDP, HTTP/3 QUIC, WebSocket, SMTP, and FTP.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which protocol guarantees that no data packets are lost during transmission by using a three-way handshake?",
+      "options": [
+        "UDP (User Datagram Protocol)",
+        "TCP (Transmission Control Protocol)",
+        "FTP (File Transfer Protocol)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "TCP establishes connections via a three-way handshake and guarantees reliable packet delivery without data loss."
+    },
+    {
+      "id": 2,
+      "question": "Why is UDP preferred over TCP for video conferencing?",
+      "options": [
+        "It uses TLS session keys for every video frame",
+        "It routes packets through intermediate SMTP servers",
+        "It skips handshakes and transmits immediately, prioritizing speed over guaranteed delivery"
+      ],
+      "correctAnswer": 2,
+      "explanation": "UDP sends and receives data immediately without establishing handshakes, making it ideal for real-time video conferencing where speed matters more than guaranteed delivery."
+    },
+    {
+      "id": 3,
+      "question": "What transport protocol is HTTP/3 QUIC built on?",
+      "options": [
+        "UDP",
+        "SMTP",
+        "FTP"
+      ],
+      "correctAnswer": 0,
+      "explanation": "HTTP/3 QUIC (Quick UDP Internet Connections) is built on UDP and adds header compression and improved connection handling."
+    },
+    {
+      "id": 4,
+      "question": "How does HTTPS secure communication compared to standard HTTP?",
+      "options": [
+        "It compresses headers using QUIC",
+        "It adds Transport Layer Security (TLS) with public and session key exchange for encryption",
+        "It upgrades the connection to a full-duplex WebSocket"
+      ],
+      "correctAnswer": 1,
+      "explanation": "HTTPS extends HTTP with TLS; the server sends a public key and exchanges a session key for encrypted communication."
+    },
+    {
+      "id": 5,
+      "question": "How does a WebSocket connection begin before becoming full-duplex?",
+      "options": [
+        "It starts with an FTP handshake",
+        "It starts with a UDP datagram",
+        "It starts with an HTTP connection and upgrades to full-duplex"
+      ],
+      "correctAnswer": 2,
+      "explanation": "WebSocket starts with an HTTP connection and upgrades to a full-duplex connection for continuous two-way communication."
+    },
+    {
+      "id": 6,
+      "question": "What is the primary purpose of SMTP?",
+      "options": [
+        "Routing and delivering email messages through intermediate servers",
+        "Transferring large files between computers",
+        "Powering Virtual Reality streams over UDP"
+      ],
+      "correctAnswer": 0,
+      "explanation": "SMTP (Simple Mail Transfer Protocol) uses intermediate SMTP servers to receive, route, and deliver email messages across networks."
+    },
+    {
+      "id": 7,
+      "question": "Which protocol is specifically designed for transferring large files from one computer to another over a network?",
+      "options": [
+        "HTTP/3 QUIC",
+        "FTP",
+        "SMTP"
+      ],
+      "correctAnswer": 1,
+      "explanation": "FTP (File Transfer Protocol) is designed specifically for transferring large files between systems over a network."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "topic": "HLD: Photo-Sharing App (Instagram)",
+  "description": "Q&A covering requirements, client-server architecture, component design, data models, API endpoints, feed/asset optimizations, image editing, and file uploads.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What Functional Requirements are identified for an Instagram-like photo-sharing app?",
+      "answer": "Feeds, Create Post, List Post, Reels & Create Reels, Story & Create Story, Browse & Filter, Messaging, Like & Comments, Edit Features, and Profile & Followers."
+    },
+    {
+      "id": 2,
+      "question": "What Non-Functional Requirements should be considered in this HLD?",
+      "answer": "Security & Privacy Features, Desktop vs. Mobile device support, Authentication, SEO, Optimization, Accessibility, Offline Support, Testing, i18n / l10n (Internationalization & Localization), and Deployment."
+    },
+    {
+      "id": 3,
+      "question": "How should you approach Architecture Design and Component Architecture?",
+      "answer": "Start with high-level server/client design, MVC, client-server interactions, and data flow—avoiding framework/language-specific details or folder structure. Break the UI into Feed List (Comment Section, Add Comments), Feed Creation (Comment, Caption, User Details, Post Body), and Media (Image/Video)."
+    },
+    {
+      "id": 4,
+      "question": "What Data Models and API endpoints support the feed and post creation?",
+      "answer": "Models include Post (`id`, `caption`, `createdAt`, `updatedAt`, `userId`, `mediaIds[]`), Feed List (`postIds[]`, `totalPosts`), User (`id`, `name`, `profilePhotoUrl`), and Media (`id`, `type`). APIs include `GET /feedList` (`pageNo`, `size`) and `/create-post`."
+    },
+    {
+      "id": 5,
+      "question": "How are Assets and the Feed optimized for performance?",
+      "answer": "Assets use WebP/SVGs, `srcset`, `userAgent`, DPR, device connectivity, and prefetching. The feed uses SSR (above-the-fold), Lazy Loading, Infinite Scroll (Virtualization and Intersection Observer), Code Splitting, Loading Shimmers, Preserving Feed State, Web Workers, and Optimistic Updates."
+    },
+    {
+      "id": 6,
+      "question": "What technologies and techniques are used for Image Editing and File Upload?",
+      "answer": "Image editing (crop, resize, filters) uses the Canvas API or CSS Filters. File upload uses HTTPS POST with `multipart/form-data`, Base64 encoding, multi-selection, and file chunking."
+    }
+  ]
+}

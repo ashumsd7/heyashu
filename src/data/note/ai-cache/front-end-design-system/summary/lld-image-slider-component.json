@@ -1,0 +1,32 @@
+{
+  "intro": "This episode walks through building a Low-Level Design (LLD) Image Slider component in React, covering interview preparation, component state management, automatic timed sliding, and manual Previous/Next boundary controls.",
+  "sections": [
+    {
+      "heading": "Interview Approach & Core Requirements",
+      "definition": "Before writing UI code in an interview, first query and inspect the image data properly, then implement the slider once you have the array of image URLs.",
+      "points": [
+        "Render a single active image from an array of image URLs (`data`)",
+        "Provide two buttons (`Previous` and `Next`) to update the `src` of the `<img>` tag",
+        "Display a live slide counter (`{activeImageIndex + 1} / {data.length}`) above the image"
+      ]
+    },
+    {
+      "heading": "State Management & Auto-Slide Interval",
+      "definition": "The component tracks the visible slide with `useState(0)` (`activeImageIndex`) and uses `useEffect` with `setInterval` to advance automatically every 3 seconds.",
+      "points": [
+        "`setInterval` runs every `3000` ms inside `useEffect` with an empty dependency array `[]`",
+        "Uses a functional state update `(prevIndex) => (prevIndex + 1) % data.length` so the auto-slider wraps cleanly back to index `0` after the last image",
+        "Returns a cleanup function `() => clearInterval(interval)` to prevent memory leaks when the component unmounts"
+      ]
+    },
+    {
+      "heading": "Manual Navigation & Boundary Checks",
+      "definition": "Clicking `Previous` or `Next` manually adjusts `activeImageIndex` while guarding against out-of-bounds indices.",
+      "points": [
+        "`Previous` decrements `activeImageIndex - 1` when `activeImageIndex > 0`, otherwise alerts `'You are at the first image.'`",
+        "`Next` increments `activeImageIndex + 1` when `activeImageIndex < data.length - 1`, otherwise alerts `'You are at the last image.'`",
+        "Styled with Tailwind utility classes (`w-[600px]`, `mx-auto`, `shadow-lg`, `bg-blue-500`) and flex spacing for button alignment"
+      ]
+    }
+  ]
+}

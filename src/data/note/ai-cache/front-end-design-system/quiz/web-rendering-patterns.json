@@ -1,0 +1,83 @@
+{
+  "topic": "Web Rendering Patterns",
+  "description": "Test your understanding of CSR, SSR, SSG, Hydration, and React Server Components (RSC) as covered in the Next.js rendering patterns lesson.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is Hydration in web rendering?",
+      "options": [
+        "Compressing HTML files on the server before sending them",
+        "Attaching event listeners and application state to existing DOM elements to make static HTML interactive",
+        "Pre-building static pages during deployment"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Hydration is the step where frameworks like React attach event listeners and state to existing DOM elements so the page becomes interactive."
+    },
+    {
+      "id": 2,
+      "question": "What is a major performance drawback of Client-Side Rendering (CSR) highlighted in the notes?",
+      "options": [
+        "It cannot make `fetch` API calls",
+        "LCP (Largest Contentful Paint) gets delayed because CSS, JS, images, and API calls load before painting the main content",
+        "Hydration never runs in the browser"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In CSR, the browser waits to fetch scripts, styles, and API data before rendering content, delaying LCP."
+    },
+    {
+      "id": 3,
+      "question": "In Server-Side Rendering (SSR), where does hydration happen?",
+      "options": [
+        "Only on the database server",
+        "Still in the browser, where event listeners are attached to the server-rendered HTML",
+        "SSR eliminates hydration completely"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Even though SSR generates HTML and runs API calls on the server, hydration still occurs in the browser to make the page interactive."
+    },
+    {
+      "id": 4,
+      "question": "When is Static Site Generation (SSG) a better fit than SSR?",
+      "options": [
+        "When content is mostly static (such as blogs) and does not change frequently per request",
+        "When every request requires real-time user-specific data",
+        "When you want the API to run on every page visit"
+      ],
+      "correctAnswer": 0,
+      "explanation": "SSG pre-builds pages at build time via `getStaticProps`, making it ideal for mostly static content, whereas SSR fits dynamic per-request data."
+    },
+    {
+      "id": 5,
+      "question": "Which Next.js function is used for SSG vs SSR in the lesson's examples?",
+      "options": [
+        "`getStaticProps` for SSG and `getServerSideProps` for SSR",
+        "`useEffect` for SSG and `getStaticProps` for SSR",
+        "`getServerSideProps` for SSG and `getClientProps` for SSR"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The lesson contrasts `getServerSideProps` (runs on every request in SSR) with `getStaticProps` (runs at build time in SSG)."
+    },
+    {
+      "id": 6,
+      "question": "How do you mark a component as a client component in React Server Components (RSC)?",
+      "options": [
+        "Add `'use client'` at the top before defining the component",
+        "Export a `getServerSideProps` function",
+        "Wrap the JSX in a `<csr>` tag"
+      ],
+      "correctAnswer": 0,
+      "explanation": "In RSC, adding `'use client'` at the top of a file marks that component to render on the client."
+    },
+    {
+      "id": 7,
+      "question": "Which of the following is NOT listed as a benefit of React Server Components (RSC)?",
+      "options": [
+        "Smaller client-side JavaScript bundle size",
+        "Sensitive logic stays on the server",
+        "Eliminating the need for any server or build step"
+      ],
+      "correctAnswer": 2,
+      "explanation": "RSC benefits include server-side data fetching, security, caching, smaller client bundles, faster initial load, streaming, and SEO."
+    }
+  ]
+}

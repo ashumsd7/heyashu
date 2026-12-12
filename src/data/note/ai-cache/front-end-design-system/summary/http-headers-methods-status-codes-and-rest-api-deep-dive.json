@@ -1,0 +1,54 @@
+{
+  "intro": "REST APIs power most client-server communication on the web. This deep dive covers 1-tier to 3-tier architecture, URL anatomy, CRUD HTTP methods, request/response headers, status code ranges, and building an Express.js Todo API.",
+  "sections": [
+    {
+      "heading": "Tier Architectures and REST API Fundamentals",
+      "definition": "REST (Representational State Transfer) APIs act as an intermediary—like a waiter between a restaurant dining area and kitchen—transferring resource state over HTTP.",
+      "points": [
+        "1-tier: frontend and backend in the same place; 2-tier: frontend and backend separated; 3-tier: frontend, backend, and database separated",
+        "REST API benefits: statelessness, scalability, uniform interface, caching, separation of concerns, language-agnostic interoperability, and JSON/XML flexibility",
+        "Data sent between client and server must be serialized (stringified) and parsed on each side",
+        "An HTTP request contains a URL, headers, and body; an HTTP response contains protocol/status code, response headers, and body data"
+      ]
+    },
+    {
+      "heading": "Anatomy of a URL",
+      "definition": "A URL targets specific backend resources and client-side anchors using distinct structural components.",
+      "points": [
+        "Scheme: the protocol used, such as http or https",
+        "Host: composed of subdomain (www), domain (heyashu), and Top-Level Domain (.in, .com, .org)",
+        "Path: targets specific resources or endpoints on the server (e.g., /api/todos)",
+        "Query String: starts after ? with key-value pairs separated by & (e.g., ?tag=networking&order=newest)",
+        "Fragment (#): targets an HTML element id on the client side only and is never sent to the server"
+      ]
+    },
+    {
+      "heading": "HTTP Methods and CRUD Operations",
+      "definition": "HTTP methods tell the server what CRUD (Create, Read, Update, Delete) or diagnostic action the client wants to perform.",
+      "points": [
+        "GET reads data; POST creates new data; DELETE removes data",
+        "PUT replaces the entire resource record, whereas PATCH edits or replaces only part of the data",
+        "Additional methods: HEAD (retrieves headers only), OPTIONS (sent by browsers before actual requests for security/CORS checks), CONNECT (establishes connection), TRACE (diagnostics)"
+      ]
+    },
+    {
+      "heading": "Request and Response Headers",
+      "definition": "Headers carry metadata about the client, origin, content format, caching, and authentication across every HTTP exchange.",
+      "points": [
+        "Key request headers: Host, Origin, Referer, User-Agent, Accept, Accept-Language, Accept-Encoding (gzip, deflate, br), Connection, Authorization, Cookie, If-Modified-Since, Cache-Control",
+        "Key response headers: Date, Server (hiding version details is safer), Content-Type, Content-Length, Set-Cookie, Content-Encoding, Cache-Control, Last-Modified, ETag, Expires"
+      ]
+    },
+    {
+      "heading": "HTTP Status Code Ranges",
+      "definition": "Status codes are grouped into five ranges (1XX–5XX) so the frontend can interpret request outcomes and guide users accordingly.",
+      "points": [
+        "1XX Informational: 100 Continue, 101 Switching Protocols",
+        "2XX Success: 200 OK, 201 Created, 202 Accepted, 204 No Content (common after DELETE), 206 Partial Content",
+        "3XX Redirection: 301 Moved Permanently, 302 Found, 307 Temporary Redirect (keeps method), 308 Permanent Redirect (keeps method)",
+        "4XX Client Errors: 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 405 Method Not Allowed, 429 Too Many Requests",
+        "5XX Server Errors: 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout, 507 Insufficient Storage"
+      ]
+    }
+  ]
+}

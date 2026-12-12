@@ -1,0 +1,36 @@
+{
+  "topic": "E9: Behind the Scenes of libuv & Event Loop",
+  "description": "Detailed Q&A on the Event Loop's outer phases, inner microtask cycles, Poll phase waiting, and nested `process.nextTick()` behavior.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the role of the Event Loop in Node.js?",
+      "answer": "The Event Loop (part of `libuv`) monitors V8's Call Stack and `libuv`'s callback queues. It ensures callbacks execute in a deterministic order and only pushes them to V8 once V8's Call Stack is empty."
+    },
+    {
+      "id": 2,
+      "question": "What are the four outer phases of the Event Loop described in Episode 9?",
+      "answer": "1) **Timer Phase**: handles expired `setTimeout` and `setInterval` callbacks. 2) **Poll Phase**: handles I/O callbacks like file reads, network calls, and crypto. 3) **Check Phase**: runs `setImmediate` callbacks. 4) **Close Phase**: handles cleanup tasks like socket closures."
+    },
+    {
+      "id": 3,
+      "question": "What runs in the inner cycle between every outer Event Loop phase?",
+      "answer": "Before each outer phase, the Event Loop checks two separate high-priority queues: first the `process.nextTick()` queue, and then the Promise callbacks queue."
+    },
+    {
+      "id": 4,
+      "question": "What does the Node.js Event Loop do when there is nothing left to run except a pending file read?",
+      "answer": "Instead of spinning continuously, the Event Loop pauses and waits at the **Poll Phase** until the I/O operation finishes and its callback is ready."
+    },
+    {
+      "id": 5,
+      "question": "Why does `setImmediate` run before `setTimeout(..., 0)` after the Event Loop waits at the Poll Phase?",
+      "answer": "When the Event Loop resumes after waiting at the Poll Phase, it continues forward to the **Check Phase** rather than restarting at the Timer Phase—so `setImmediate` (Check) runs before `setTimeout` (Timer)."
+    },
+    {
+      "id": 6,
+      "question": "How do nested `process.nextTick()` calls behave?",
+      "answer": "If a `process.nextTick()` callback schedules another `process.nextTick()`, the Event Loop keeps draining the `nextTick` queue until it is completely empty before moving to the next phase (printing outer -> inner -> inner inner in order)."
+    }
+  ]
+}

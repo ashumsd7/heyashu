@@ -1,0 +1,72 @@
+{
+  "topic": "Browser Local Storage",
+  "description": "Test your knowledge of Browser Local Storage, including persistence, 5MB limit, synchronous string-only storage, DevTools inspection, and security best practices.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Where can you inspect Local Storage values inside browser DevTools?",
+      "options": [
+        "Inspect Mode -> Console tab -> CSS Grid",
+        "Inspect Mode -> Application tab (next to the Network tab) -> Local Storage",
+        "Inspect Mode -> Performance tab -> Memory Leaks"
+      ],
+      "correctAnswer": 1,
+      "explanation": "You can view Local Storage by opening Inspect Mode and switching to the Application tab next to the Network tab."
+    },
+    {
+      "id": 2,
+      "question": "What is the storage size limit and execution model of Local Storage?",
+      "options": [
+        "4KB per domain and asynchronous",
+        "5MB per domain and synchronous",
+        "500MB per tab and reactive"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Local Storage allows up to 5MB per domain and its operations are synchronous."
+    },
+    {
+      "id": 3,
+      "question": "Which data format is allowed in Local Storage?",
+      "options": [
+        "Only serialized data (strings)",
+        "Raw binary File objects without serialization",
+        "Unserialized JavaScript functions and Promises"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Only serialized data (strings) are allowed in Local Storage (e.g., `localStorage.setItem('name', 'heyahsu')`)."
+    },
+    {
+      "id": 4,
+      "question": "In which browsing mode does Local Storage data NOT persist across sessions?",
+      "options": [
+        "Standard desktop browsing",
+        "Incognito Mode",
+        "Mobile Wi-Fi browsing"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Data persists after closing tabs or windows in normal mode, except in Incognito Mode."
+    },
+    {
+      "id": 5,
+      "question": "Which statement about Local Storage reactivity and security is true?",
+      "options": [
+        "It is reactive and safe for storing plain-text passwords",
+        "It is not reactive, and you should never store passwords or sensitive data due to XSS/CORS risks",
+        "It encrypts all data with the server's private key automatically"
+      ],
+      "correctAnswer": 1,
+      "explanation": "LocalStorage is not reactive, and sensitive data like passwords must never be stored there—be cautious of CORS and XSS attacks."
+    },
+    {
+      "id": 6,
+      "question": "Which four methods are shown for working with Local Storage?",
+      "options": [
+        "`setItem`, `getItem`, `removeItem`, and `clear`",
+        "`add`, `toArray`, `put`, and `transaction`",
+        "`push`, `pop`, `shift`, and `unshift`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The API methods demonstrated are `localStorage.setItem`, `localStorage.getItem`, `localStorage.removeItem`, and `localStorage.clear`."
+    }
+  ]
+}

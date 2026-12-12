@@ -1,0 +1,32 @@
+{
+  "intro": "This episode explains Config-Driven UI (also called Dynamic UI, Backend-Driven UI, or Server-Driven UI), showing how a JSON configuration fetched from an API controls page layout and content dynamically without frontend code changes.",
+  "sections": [
+    {
+      "heading": "What Is Config-Driven UI?",
+      "definition": "Config-Driven UI is a design pattern where a JSON configuration fetched from an API defines the webpage's layout, element order, and content dynamically instead of hardcoding them on the frontend.",
+      "points": [
+        "Also referred to as Dynamic UI, Backend-Driven UI, or Server-Driven UI",
+        "Ideal when a global website needs region- or audience-specific variations (such as showing an ad campaign only in India)",
+        "On initial load, an API call returns the config JSON, and the frontend renders the HTML structure based on that config"
+      ]
+    },
+    {
+      "heading": "Real-World Example: Swiggy",
+      "definition": "Swiggy uses a location-based skeleton API (`lat` and `lng` query parameters) that returns widget cards in JSON to render customized UI blocks per user location.",
+      "points": [
+        "Calling Swiggy's skeleton endpoint returns `skeleton.cards` entries with widget metadata like `@type`, `placeholder`, `cta` deeplink, and `height`",
+        "Changing the config on the backend automatically updates the UI layout and cards for users in that location"
+      ]
+    },
+    {
+      "heading": "Why Config-Driven UI Matters",
+      "definition": "Decoupling UI structure from static frontend code gives product teams rapid flexibility across locations and campaigns.",
+      "points": [
+        "Customizable layouts and content",
+        "Supports multiple UI variations based on user location",
+        "Easier and better UI management",
+        "No frontend code changes or redeployment required to adjust UI layout or widgets"
+      ]
+    }
+  ]
+}

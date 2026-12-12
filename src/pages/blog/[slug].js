@@ -32,6 +32,7 @@ import {
   isNamasteAiContentPath,
   resolveLocalImageSrc,
 } from "@/utils/publicImage";
+import { hasAiCache } from "@/data/note/ai-cache";
 
 dayjs.extend(customParseFormat);
 
@@ -79,9 +80,18 @@ export async function getStaticProps({ params }) {
 
   const fileContents = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(fileContents);
-  const collection = isNamasteAiContentPath(filePath)
+  const normalizedFilePath = String(filePath).replace(/\\/g, "/");
+  const isNamasteAi = isNamasteAiContentPath(filePath);
+  const aiCollection = isNamasteAi
     ? "namaste-ai-notes"
-    : String(filePath).replace(/\\/g, "/").includes("ai-clopedia")
+    : normalizedFilePath.includes("/front-end-design-system/")
+      ? "front-end-design-system"
+      : normalizedFilePath.includes("/notes-namaste-node-js/")
+        ? "namaste-node-js"
+        : null;
+  const collection = isNamasteAi
+    ? "namaste-ai-notes"
+    : normalizedFilePath.includes("ai-clopedia")
       ? "ai-clopedia"
       : undefined;
   if (data.thumbnail) {
@@ -131,6 +141,7 @@ export async function getStaticProps({ params }) {
       mdxSource,
       related,
       slug: params.slug,
+      aiCollection,
     },
   };
 }
@@ -156,7 +167,13 @@ export async function getStaticPaths() {
   };
 }
 
-export default function BlogPost({ frontMatter, mdxSource, related = [], slug }) {
+export default function BlogPost({
+  frontMatter,
+  mdxSource,
+  related = [],
+  slug,
+  aiCollection = null,
+}) {
   const router = useRouter();
   const [quickOpen, setQuickOpen] = useState(false);
   const [qnaOpen, setQnaOpen] = useState(false);
@@ -227,6 +244,12 @@ export default function BlogPost({ frontMatter, mdxSource, related = [], slug })
     window.speechSynthesis.speak(utter);
   };
 
+  const aiCacheSlug = aiCollection ? slug : undefined;
+  const showQuick = hasAiCache("summary", aiCacheSlug, aiCollection);
+  const showQuiz = hasAiCache("quiz", aiCacheSlug, aiCollection);
+  const showQna = hasAiCache("qna", aiCacheSlug, aiCollection);
+  const hasAnyAiTools = showQuick || showQuiz || showQna;
+
   return (
     <div className="bg-[#f7f4ee] text-[#1c1c1c] dark:bg-[#0b120e] dark:text-[#f0f4ef]">
       <CommonSlugHeadTags
@@ -281,32 +304,40 @@ export default function BlogPost({ frontMatter, mdxSource, related = [], slug })
 
       <article className="mx-auto max-w-[920px] px-5 pb-32 pt-10 md:px-8 md:pb-16 md:pt-12">
         {/* AI action pills — desktop; mobile uses sticky bottom */}
-        <div className="mb-8 hidden flex-wrap items-center justify-center gap-2 md:flex">
-          <button
-            type="button"
-            onClick={() => setQuickOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd5c8] bg-transparent px-3.5 py-1.5 text-[11px] font-medium text-[#171717] transition hover:bg-black/[0.03] dark:border-[#1e3328] dark:text-[#f0f4ef] dark:hover:bg-white/[0.04]"
-          >
-            <HiBolt className="h-3.5 w-3.5 text-violet-500" />
-            Quick AI Read
-          </button>
-          <button
-            type="button"
-            onClick={() => setQuizOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd5c8] bg-transparent px-3.5 py-1.5 text-[11px] font-medium text-[#171717] transition hover:bg-black/[0.03] dark:border-[#1e3328] dark:text-[#f0f4ef] dark:hover:bg-white/[0.04]"
-          >
-            <HiSparkles className="h-3.5 w-3.5 text-sky-500" />
-             Quiz
-          </button>
-          <button
-            type="button"
-            onClick={() => setQnaOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd5c8] bg-transparent px-3.5 py-1.5 text-[11px] font-medium text-[#171717] transition hover:bg-black/[0.03] dark:border-[#1e3328] dark:text-[#f0f4ef] dark:hover:bg-white/[0.04]"
-          >
-            <HiChatBubbleLeftRight className="h-3.5 w-3.5 text-violet-500" />
-            Q&amp;A
-          </button>
-        </div>
+        {hasAnyAiTools ? (
+          <div className="mb-8 hidden flex-wrap items-center justify-center gap-2 md:flex">
+            {showQuick ? (
+              <button
+                type="button"
+                onClick={() => setQuickOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd5c8] bg-transparent px-3.5 py-1.5 text-[11px] font-medium text-[#171717] transition hover:bg-black/[0.03] dark:border-[#1e3328] dark:text-[#f0f4ef] dark:hover:bg-white/[0.04]"
+              >
+                <HiBolt className="h-3.5 w-3.5 text-violet-500" />
+                Quick AI Read
+              </button>
+            ) : null}
+            {showQuiz ? (
+              <button
+                type="button"
+                onClick={() => setQuizOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd5c8] bg-transparent px-3.5 py-1.5 text-[11px] font-medium text-[#171717] transition hover:bg-black/[0.03] dark:border-[#1e3328] dark:text-[#f0f4ef] dark:hover:bg-white/[0.04]"
+              >
+                <HiSparkles className="h-3.5 w-3.5 text-sky-500" />
+                Quiz
+              </button>
+            ) : null}
+            {showQna ? (
+              <button
+                type="button"
+                onClick={() => setQnaOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd5c8] bg-transparent px-3.5 py-1.5 text-[11px] font-medium text-[#171717] transition hover:bg-black/[0.03] dark:border-[#1e3328] dark:text-[#f0f4ef] dark:hover:bg-white/[0.04]"
+              >
+                <HiChatBubbleLeftRight className="h-3.5 w-3.5 text-violet-500" />
+                Q&amp;A
+              </button>
+            ) : null}
+          </div>
+        ) : null}
 
         {/* Title + meta — centered */}
         <header className="mb-9 flex flex-col items-center text-center">
@@ -396,32 +427,40 @@ export default function BlogPost({ frontMatter, mdxSource, related = [], slug })
       {/* Mobile sticky AI + tools (same idea as notes) */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e8e2d7] bg-[#faf7f2]/95 px-2 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-md dark:border-[#1e3328] dark:bg-[#0b120e]/95 md:hidden">
         <div className="mx-auto flex max-w-[920px] flex-col gap-1.5">
-          <div className="flex items-center justify-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setQuickOpen(true)}
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#ddd5c8] bg-transparent px-2 py-2 text-[10px] font-medium text-[#171717] dark:border-[#1e3328] dark:text-[#f0f4ef]"
-            >
-              <HiBolt className="h-3.5 w-3.5 shrink-0 text-violet-500" />
-              Quick Read
-            </button>
-            <button
-              type="button"
-              onClick={() => setQuizOpen(true)}
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#ddd5c8] bg-transparent px-2 py-2 text-[10px] font-medium text-[#171717] dark:border-[#1e3328] dark:text-[#f0f4ef]"
-            >
-              <HiSparkles className="h-3.5 w-3.5 shrink-0 text-sky-500" />
-              Quiz
-            </button>
-            <button
-              type="button"
-              onClick={() => setQnaOpen(true)}
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#ddd5c8] bg-transparent px-2 py-2 text-[10px] font-medium text-[#171717] dark:border-[#1e3328] dark:text-[#f0f4ef]"
-            >
-              <HiChatBubbleLeftRight className="h-3.5 w-3.5 shrink-0 text-violet-500" />
-              Q&amp;A
-            </button>
-          </div>
+          {hasAnyAiTools ? (
+            <div className="flex items-center justify-center gap-1.5">
+              {showQuick ? (
+                <button
+                  type="button"
+                  onClick={() => setQuickOpen(true)}
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#ddd5c8] bg-transparent px-2 py-2 text-[10px] font-medium text-[#171717] dark:border-[#1e3328] dark:text-[#f0f4ef]"
+                >
+                  <HiBolt className="h-3.5 w-3.5 shrink-0 text-violet-500" />
+                  Quick Read
+                </button>
+              ) : null}
+              {showQuiz ? (
+                <button
+                  type="button"
+                  onClick={() => setQuizOpen(true)}
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#ddd5c8] bg-transparent px-2 py-2 text-[10px] font-medium text-[#171717] dark:border-[#1e3328] dark:text-[#f0f4ef]"
+                >
+                  <HiSparkles className="h-3.5 w-3.5 shrink-0 text-sky-500" />
+                  Quiz
+                </button>
+              ) : null}
+              {showQna ? (
+                <button
+                  type="button"
+                  onClick={() => setQnaOpen(true)}
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#ddd5c8] bg-transparent px-2 py-2 text-[10px] font-medium text-[#171717] dark:border-[#1e3328] dark:text-[#f0f4ef]"
+                >
+                  <HiChatBubbleLeftRight className="h-3.5 w-3.5 shrink-0 text-violet-500" />
+                  Q&amp;A
+                </button>
+              ) : null}
+            </div>
+          ) : null}
           <div className="flex items-center justify-between gap-1 border border-[#ddd5c8] bg-white px-1 py-0.5 dark:border-[#1e3328] dark:bg-[#121e17]">
             <button
               type="button"
@@ -477,10 +516,29 @@ export default function BlogPost({ frontMatter, mdxSource, related = [], slug })
         </div>
       </div>
 
-      <QuickReaderDrawer isOpen={quickOpen} setIsOpen={setQuickOpen} />
-      <QuestionsListDrawer isOpen={qnaOpen} setIsOpen={setQnaOpen} />
-      {quizOpen ? (
-        <AIQuestionDrawer isOpen={quizOpen} setIsOpen={setQuizOpen} />
+      {showQuick ? (
+        <QuickReaderDrawer
+          isOpen={quickOpen}
+          setIsOpen={setQuickOpen}
+          cacheSlug={aiCacheSlug}
+          cacheCollection={aiCollection}
+        />
+      ) : null}
+      {showQna ? (
+        <QuestionsListDrawer
+          isOpen={qnaOpen}
+          setIsOpen={setQnaOpen}
+          cacheSlug={aiCacheSlug}
+          cacheCollection={aiCollection}
+        />
+      ) : null}
+      {showQuiz && quizOpen ? (
+        <AIQuestionDrawer
+          isOpen={quizOpen}
+          setIsOpen={setQuizOpen}
+          cacheSlug={aiCacheSlug}
+          cacheCollection={aiCollection}
+        />
       ) : null}
 
       <DigiGardenFooter />

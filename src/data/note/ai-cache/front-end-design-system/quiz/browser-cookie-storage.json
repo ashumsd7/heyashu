@@ -1,0 +1,72 @@
+{
+  "topic": "Browser Cookie Storage",
+  "description": "Test your understanding of Browser Cookies, including automatic HTTP transmission, client vs. server visibility, session vs. persistent cookies, 4KB limits, and `document.cookie` CRUD.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What happens to cookie data during HTTP calls between the client and server?",
+      "options": [
+        "It stays strictly offline unless sent manually with `localStorage`",
+        "It automatically travels with HTTP requests from the client to the server",
+        "It is compressed into IndexedDB transactions"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Data stored in cookies is automatically transferred via HTTP calls on requests from the client to the server."
+    },
+    {
+      "id": 2,
+      "question": "Which statement accurately describes client vs. server access to cookies?",
+      "options": [
+        "Data set by the server is always readable by client JavaScript, while client cookies cannot reach the server",
+        "Whatever is saved on the client can always be read by the server, while server-set data is not necessarily accessible by the client",
+        "Neither client nor server can read cookies after page reload"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Client-saved cookies are always sent to and readable by the server, whereas server-set cookies are not necessarily accessible by the client."
+    },
+    {
+      "id": 3,
+      "question": "What is the size limit of cookies per domain, and why does excessive cookie use hurt performance?",
+      "options": [
+        "5MB; because they block CSS parsing",
+        "4KB; because cookies travel with every HTTP request",
+        "50MB; because they require Dexie.js"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Cookies have a 4KB per-domain limit, and excessive usage slows performance because cookies are sent with every request."
+    },
+    {
+      "id": 4,
+      "question": "What distinguishes a Session Cookie from a Persistent Cookie?",
+      "options": [
+        "Session cookies expire when the browser closes; Persistent cookies remain until a set expiry time (or browser close if unset)",
+        "Session cookies store 5MB; Persistent cookies store 4KB",
+        "Persistent cookies never expire even if deleted"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A Session Cookie expires when the browser is closed, while a Persistent Cookie remains until its expiry time is reached (or browser close if no expiry is set)."
+    },
+    {
+      "id": 5,
+      "question": "How do you delete a cookie using `document.cookie` in JavaScript?",
+      "options": [
+        "Call `document.cookie.clear()`",
+        "Set its expiration date to a past date (e.g., `expires=Thu, 01 Jan 1970 00:00:00 UTC`)",
+        "Assign `document.cookie = null`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "To delete a cookie, set its `expires` attribute to a past date such as `Thu, 01 Jan 1970 00:00:00 UTC`."
+    },
+    {
+      "id": 6,
+      "question": "What are the primary recommended use cases for cookies?",
+      "options": [
+        "Storing large media datasets and video chunks",
+        "Authorization (lightweight data the server can use) and user preferences for customizing experience",
+        "Replacing server-side SQL databases"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Cookies serve authorization needs (lightweight server-readable data) and user preferences, and should not be used for large datasets."
+    }
+  ]
+}

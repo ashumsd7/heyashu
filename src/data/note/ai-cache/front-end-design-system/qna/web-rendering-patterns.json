@@ -1,0 +1,36 @@
+{
+  "topic": "Web Rendering Patterns",
+  "description": "Q&A covering Client-Side Rendering (CSR), Server-Side Rendering (SSR), Static Site Generation (SSG), Hydration, and React Server Components (RSC).",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does Client-Side Rendering (CSR) work, and why can it hurt LCP?",
+      "answer": "In CSR, the browser loads minimal HTML first and then fetches CSS, JavaScript, images, and API data (such as inside `useEffect`) before rendering the UI. Because all of that must load first, Largest Contentful Paint (LCP) is delayed."
+    },
+    {
+      "id": 2,
+      "question": "What is Hydration in React and other frontend frameworks?",
+      "answer": "Hydration is the process where the JavaScript framework takes static HTML and attaches event listeners and application state to existing DOM elements so the page becomes interactive."
+    },
+    {
+      "id": 3,
+      "question": "How does Server-Side Rendering (SSR) differ from CSR, and what should you watch out for?",
+      "answer": "In SSR (`getServerSideProps`), HTML, API calls, JS execution, and CSS are processed on the server before sending HTML to the browser, while hydration still runs in the browser. However, if a server-side API call takes several seconds on initial load, LCP is still impacted."
+    },
+    {
+      "id": 4,
+      "question": "When should you choose Static Site Generation (SSG) over SSR?",
+      "answer": "Use SSG (`getStaticProps`) when content is mostly static (like blogs) because pages are pre-built once and served directly without calling APIs on every request. Use SSR when data changes dynamically for each request or user."
+    },
+    {
+      "id": 5,
+      "question": "What is the key idea behind React Server Components (RSC)?",
+      "answer": "While SSR renders the entire page on the server, RSC lets you decide which components render on the server and which render on the client (by adding `'use client'` at the top of client components)."
+    },
+    {
+      "id": 6,
+      "question": "What are the main benefits of React Server Components?",
+      "answer": "RSC offers server-side data fetching, improved security (keeping sensitive logic on the server), server-side caching, smaller client-side JS bundles, faster initial page loads, progressive streaming, and better SEO."
+    }
+  ]
+}

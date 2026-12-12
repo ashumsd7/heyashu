@@ -1,0 +1,46 @@
+{
+  "topic": "How the Web Works",
+  "description": "Essential questions and answers covering networking fundamentals, URL resolution, handshakes, and browser rendering.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the client-server model?",
+      "answer": "In the client-server model, the client is the entity requesting information (such as a browser) and the server is the entity providing and serving that information over a network."
+    },
+    {
+      "id": 2,
+      "question": "How do IP addresses and domain names work together?",
+      "answer": "Every device on the internet has a unique IP address (like IPv4 192.168.1.1 or IPv6 addresses) that acts like a home address. A domain name provides a human-readable label mapped to that IP address via DNS so users don't have to memorize numbers."
+    },
+    {
+      "id": 3,
+      "question": "What happens inside the browser before a URL request reaches the ISP?",
+      "answer": "First, the browser checks its own cache for the resource. Next, if a service worker is registered, it intercepts the request and can serve cached or offline responses. Otherwise, the request moves to the router (which may also cache responses) and then to the ISP."
+    },
+    {
+      "id": 4,
+      "question": "What are the main steps between the ISP and the server to fetch a web page?",
+      "answer": "First, a DNS lookup resolves the domain name to an IP address. Second, a TCP handshake (using SYN and ACK) verifies server availability. Third, for HTTPS, an SSL handshake exchanges certificates and sets up encryption. Finally, an HTTP GET request is sent and the server returns HTML, CSS, JS, and assets."
+    },
+    {
+      "id": 5,
+      "question": "What are the layers of ISPs, and how do companies like Netflix optimize around them?",
+      "answer": "Requests typically pass through local, regional, and global ISPs to reach a server. Large companies like Google and Netflix deploy data centers across multiple countries—and Netflix even stores data at the regional ISP level—to minimize cross-region hops and reduce latency."
+    },
+    {
+      "id": 6,
+      "question": "What are the DOM, CSSOM, and Render Tree?",
+      "answer": "The DOM (Document Object Model) is the object tree built from parsed HTML, and the CSSOM (CSS Object Model) is built from parsed CSS. During the rendering phase, the browser merges the DOM and CSSOM into a Render Tree to perform layouting and paint pixels onto the screen."
+    },
+    {
+      "id": 7,
+      "question": "How do CSS and JavaScript affect HTML parsing and page rendering?",
+      "answer": "CSS is render-blocking, meaning the browser waits until CSS is parsed before rendering the page. JavaScript is parser-blocking, pausing HTML parsing until the script executes—unless attributes like 'defer' (wait until HTML parsing finishes) or 'async' (execute immediately once loaded) are used."
+    },
+    {
+      "id": 8,
+      "question": "When do DOMContentLoaded and window.load fire?",
+      "answer": "DOMContentLoaded fires as soon as all synchronous content is loaded and parsed, while window.load fires only after everything on the page—including images and external resources—has finished loading."
+    }
+  ]
+}

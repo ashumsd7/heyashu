@@ -1,0 +1,32 @@
+{
+  "intro": "A site running fast on your own machine doesn't guarantee it performs well for every user worldwide. This episode organizes web performance testing tools across three personas—Real User Data, Simulated Environments, and Developer Mode—plus essential DevTools testing habits.",
+  "sections": [
+    {
+      "heading": "Three Personas of Web Performance Testing",
+      "definition": "To verify performance reliably across networks, devices, and locations, testing is split into three distinct environments.",
+      "points": [
+        "Developer Mode: local inspection directly inside your browser",
+        "Simulated Environment: controlled lab tests run from distant locations and network profiles",
+        "Real User Data: field telemetry collected from actual visitors using your site"
+      ]
+    },
+    {
+      "heading": "Real-Time User Data (Field Tools)",
+      "definition": "Field tools capture how real visitors experience Core Web Vitals, errors, and page speed in production.",
+      "points": [
+        "Chrome CrUX (Chrome User Experience Report): shows how real Chrome users experience a website",
+        "PageSpeed Insights (pagespeed.web.dev): analyzes web vitals using real-user and lab insights",
+        "Monitoring & analytics tools: Request Metrics (via injected script), Microsoft Clarity (page-wise core vitals and error tracking), New Relic, Sentry, and Google Analytics"
+      ]
+    },
+    {
+      "heading": "Simulated Environment and Developer Mode Tools",
+      "definition": "Lab and local DevTools allow developers to debug network waterfalls, rendering bottlenecks, and page vitals before shipping.",
+      "points": [
+        "Simulated Environment: WebPageTest (webpagetest.org) provides detailed waterfall and performance data from distant test locations",
+        "Developer Mode: Lighthouse audits, Chrome DevTools Network tab (what loads and when), and Performance tab (detailed execution and rendering analysis)",
+        "Best practices when testing locally: always test in Incognito mode (to avoid extension interference) and dock out DevTools to test in full viewport"
+      ]
+    }
+  ]
+}

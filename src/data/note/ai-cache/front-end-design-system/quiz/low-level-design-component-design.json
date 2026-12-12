@@ -1,0 +1,72 @@
+{
+  "topic": "Low-Level Design: Component Design",
+  "description": "Test your understanding of front-end LLD, component hierarchy, quality attributes, Single Responsibility Principle (SRP), and Higher-Order Components (HOC).",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What does Front-end Low-Level Design (LLD) focus on?",
+      "options": [
+        "Choosing cloud database regions and DNS providers",
+        "Detailed component-level implementation, interactions, rendering patterns, and code structure within the UI",
+        "Configuring HSTS headers on a web server"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Front-end LLD deals with how individual UI features and components are structured, written, and connected."
+    },
+    {
+      "id": 2,
+      "question": "Which five qualities should well-designed component code have according to the notes?",
+      "options": [
+        "Modular, Reusable, Readable, Testable, Scalable",
+        "Monolithic, Hardcoded, Inline, Coupled, Static",
+        "Obfuscated, Synchronous, Uncached, Global, Stateful"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The lesson explicitly lists Modular, Reusable, Readable, Testable, and Scalable as key traits of good frontend LLD code."
+    },
+    {
+      "id": 3,
+      "question": "Why should you plan the component hierarchy before writing code?",
+      "options": [
+        "To skip writing CSS",
+        "For better structure, easier maintenance, and less refactoring in the future",
+        "Because React cannot compile without a handwritten diagram"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Sketching the component hierarchy beforehand yields cleaner structure, easier maintenance, and less future refactoring."
+    },
+    {
+      "id": 4,
+      "question": "How does the Single Responsibility Principle (SRP) apply to React components?",
+      "options": [
+        "Put an entire page's 500–600 lines inside one root component",
+        "Give each component a single responsibility and split oversized components into smaller reusable ones",
+        "Use only one state variable for the whole application"
+      ],
+      "correctAnswer": 1,
+      "explanation": "SRP states that a component should have one responsibility; large 500–600 line files should be split into smaller reusable components."
+    },
+    {
+      "id": 5,
+      "question": "What does a Higher-Order Component (HOC) do?",
+      "options": [
+        "Deletes child components at build time",
+        "Takes a component as input, wraps it to add extra features, and returns a new enhanced component",
+        "Replaces React Router for protected routes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "An HOC wraps an existing component (like wrapping `Card` in `PromotedCard` to add a 'Pro' tag) without modifying the original component."
+    },
+    {
+      "id": 6,
+      "question": "In the sidebar design prompt, what three things does the notes say you must explain in an interview?",
+      "options": [
+        "Where to place components, how to manage state properly, and how to structure the component for efficiency",
+        "How to write SQL joins, configure QUIC, and set `Expires` headers",
+        "How to obfuscate CSS and remove source maps"
+      ],
+      "correctAnswer": 0,
+      "explanation": "When designing a sidebar with a toggle state, you should explain component placement, state management, and efficient component structure."
+    }
+  ]
+}

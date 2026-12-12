@@ -1,0 +1,72 @@
+{
+  "topic": "Short Polling",
+  "description": "Test your understanding of how short polling works, its JavaScript implementation, use cases, and scalability tradeoffs.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does short polling work between the frontend and backend?",
+      "options": [
+        "It keeps a single TCP socket open forever for two-way streaming",
+        "It repeatedly calls an API at regular intervals, closing after each response",
+        "It waits for the server to initiate an HTTP POST callback"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Short polling opens a short-lived request at regular intervals, receives the response, and repeats—like knocking on a door every few seconds."
+    },
+    {
+      "id": 2,
+      "question": "Does short polling establish a persistent connection?",
+      "options": [
+        "Yes, using 101 Switching Protocols",
+        "Yes, using text/event-stream",
+        "No, each interval makes a fresh short-lived API call"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Short polling is not a persistent connection; it calls the API repeatedly at a set interval."
+    },
+    {
+      "id": 3,
+      "question": "In the episode's JavaScript example, how is repeated polling triggered after the initial fetchData() call?",
+      "options": [
+        "setInterval(fetchData, 5000)",
+        "new EventSource('/getData')",
+        "socket.on('getData')"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The example calls fetchData() immediately and schedules recurring calls every 5 seconds with setInterval(fetchData, 5000)."
+    },
+    {
+      "id": 4,
+      "question": "Why does the author warn 'Do not forget to clear this interval' in the code snippet?",
+      "options": [
+        "Because fetchData() will otherwise block CSS rendering",
+        "Because leaving setInterval running indefinitely causes unnecessary continuous polling",
+        "Because intervals automatically upgrade to WebSockets"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Un-cleared intervals continue firing API requests endlessly, wasting client and server resources."
+    },
+    {
+      "id": 5,
+      "question": "Which scenario is short polling recommended for?",
+      "options": [
+        "Loading small amounts of data quickly when requests are fast",
+        "Large-scale enterprise systems with strict API rate limits",
+        "Transferring large files over a network"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Short polling is recommended only when you need to load small amounts of data quickly and each request is fast (a few milliseconds and bytes)."
+    },
+    {
+      "id": 6,
+      "question": "What is the main drawback of short polling for large-scale applications?",
+      "options": [
+        "Browsers do not support fetch()",
+        "Data must be sent in binary Protobuf format",
+        "Repeatedly calling an API at high frequency causes scalability issues"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Calling an API repeatedly is not scalable for large-scale applications or backends with limited resources."
+    }
+  ]
+}

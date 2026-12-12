@@ -1,0 +1,33 @@
+{
+  "intro": "Episode 8 takes a deep dive inside Google's V8 JavaScript Engine to show how your JS code is parsed, interpreted, JIT-compiled, optimized, and cleaned up in memory. You learn how Ignition and Turbofan work together and which garbage collectors keep V8 memory healthy.",
+  "sections": [
+    {
+      "heading": "Parsing, Tokenizing & AST",
+      "definition": "Before executing code, V8 breaks raw JavaScript source text into tokens and builds structured representations like an Abstract Syntax Tree (AST).",
+      "points": [
+        "Tokenizing/Lexing splits code into smaller meaningful tokens",
+        "Tools like AST Explorer (`astexplorer.net`) let you inspect how code turns into syntax trees",
+        "Understanding syntax vs. expressions in JS connects directly to how engines parse code"
+      ]
+    },
+    {
+      "heading": "Interpreted + Compiled: Ignition, Turbofan & JIT",
+      "definition": "JavaScript in V8 is both interpreted and compiled using Just-In-Time (JIT) compilation to balance fast startup with high execution speed.",
+      "points": [
+        "An interpreter executes code line by line, whereas a compiler reads the full code and compiles it before execution",
+        "V8 uses the **Ignition** interpreter to produce bytecode and the **Turbofan** compiler to generate optimized machine code",
+        "Hot code executed repeatedly is optimized by Turbofan (using techniques like inline caching and copy elision), though deoptimization can occur if assumptions break",
+        "Historically, V8 also used the Crankshaft compiler before Ignition and Turbofan"
+      ]
+    },
+    {
+      "heading": "Garbage Collection in V8",
+      "definition": "While your code runs, V8 performs garbage collection in parallel to reclaim unused memory.",
+      "points": [
+        "V8 garbage collection runs in parallel with program execution to free memory",
+        "Key garbage collectors mentioned for V8: Orinoco, Oilpan, MCompact, and Scavenger",
+        "Uses algorithms such as **Mark-and-Sweep** to identify and clean up unreachable objects"
+      ]
+    }
+  ]
+}

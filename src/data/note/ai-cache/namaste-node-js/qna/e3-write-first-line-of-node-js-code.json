@@ -1,0 +1,36 @@
+{
+  "topic": "E3: Write First Line of Node.js Code",
+  "description": "Answers covering Node.js setup, REPL vs file execution, global objects across browsers and Node.js, and `globalThis`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How do you verify Node.js is installed and run your first JavaScript file?",
+      "answer": "Open your terminal (e.g., `Ctrl + backtick` in VS Code) and run `node -v` to confirm the installed version (NPM is installed automatically too). Then create a file such as `app.js` and execute it with `node app.js`."
+    },
+    {
+      "id": 2,
+      "question": "What is the Node.js REPL, and how does it compare to a browser console?",
+      "answer": "REPL stands for Read-Eval-Print-Loop, entered by typing `node` in the terminal. Both the Node REPL and a browser console evaluate JS interactively, but a browser console combines a JS engine with browser APIs, while the Node REPL combines V8 with Node.js APIs."
+    },
+    {
+      "id": 3,
+      "question": "Why does `window` fail in Node.js and `global` fail in Chrome's console?",
+      "answer": "`window` is a global object provided by web browsers, whereas `global` is the global object provided by Node.js on the server. Neither exists in the other environment, so accessing `window` in Node.js or `global` in a browser console produces an error."
+    },
+    {
+      "id": 4,
+      "question": "Are `global` and `setTimeout` part of the V8 engine?",
+      "answer": "No. V8 strictly runs ECMAScript/JavaScript code and does not define `setTimeout` or `global`. Those capabilities are provided by the Node.js runtime on the server (or by the browser via `window` on the client)."
+    },
+    {
+      "id": 5,
+      "question": "What does `this` refer to by default in Node.js vs. browsers?",
+      "answer": "In browsers, `window`, `self`, `frames`, and top-level `this` all point to the `window` object. In Node.js, top-level `this` defaults to `{}` (an empty object) instead of `global`."
+    },
+    {
+      "id": 6,
+      "question": "What problem does `globalThis` solve?",
+      "answer": "Introduced in ES20, `globalThis` provides one standard identifier across every JavaScript environment—pointing to `window` in browsers and `global` in Node.js so developers do not have to worry about platform-specific global names."
+    }
+  ]
+}

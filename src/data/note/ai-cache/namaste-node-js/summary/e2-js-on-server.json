@@ -1,0 +1,36 @@
+{
+  "intro": "Episode 2 explains what a server is, how client-server communication works over DNS and IP addresses, and how V8 and Node.js collaborate to execute JavaScript on a server. It also covers why V8 and Node.js are written in C++ and how high-level JavaScript becomes machine code.",
+  "sections": [
+    {
+      "heading": "Servers & Client-Server Communication",
+      "definition": "A server is simply a computer (local or remote/cloud) that serves pages or services to clients over a network using DNS and IP addresses.",
+      "points": [
+        "A local server runs on your own computer, while a remote/cloud server runs in another location",
+        "Browsers send requests to a domain name (e.g., heyashu.in), which DNS translates into an IP address like 54.161.234.33",
+        "Domain names are purchased from registrars like GoDaddy or Hostinger because humans struggle to memorize raw IP addresses",
+        "Running JS on the server lets one JavaScript developer build both frontend and backend (full-stack)"
+      ]
+    },
+    {
+      "heading": "V8 Engine vs. Node.js Runtime",
+      "definition": "V8 is Chrome's C++ JavaScript engine that compiles JS to machine code, while Node.js wraps V8 with C++ and JavaScript APIs to form a complete server runtime.",
+      "points": [
+        "Every browser has a JS engine; Chrome's V8 repo on GitHub is over 70% C++",
+        "V8 executes JavaScript and WebAssembly following ECMA standards (ECMAScript): JS code -> V8 (C++) -> Machine Code",
+        "V8 can be embedded inside any C++ application, which is how Node.js uses it as a dependency",
+        "V8 alone cannot handle HTTP requests or database access—Node.js wraps V8 to provide those superpowers",
+        "Node.js itself combines C++ with roughly 25% JavaScript code to create the Node.js runtime"
+      ]
+    },
+    {
+      "heading": "Language Levels & Machine Code",
+      "definition": "Computers only execute binary machine code, so engines like V8 bridge the gap from human-readable high-level JavaScript down to hardware instructions.",
+      "points": [
+        "Low-level / machine-level language is binary (010101010) understood directly by hardware",
+        "Middle-level language is assembly language (e.g., ADD A, B)",
+        "High-level languages include C, C++, Java, and JavaScript, which are human-friendly",
+        "V8 converts high-level JavaScript into low-level machine code for processors like ARM and x86"
+      ]
+    }
+  ]
+}
