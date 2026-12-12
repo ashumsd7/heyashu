@@ -1,0 +1,40 @@
+{
+  "intro": "This episode explains how Hybrid RAG combines results from Sparse (BM25) and Dense (vector) retrieval when their raw relevance scores live on completely different scales—using Reciprocal Rank Fusion (RRF), the smoothing constant `k`, and Weighted RRF (fusion weights).",
+  "sections": [
+    {
+      "heading": "Why Raw Scores Cannot Be Merged Directly",
+      "definition": "Dense vector similarity scores (e.g., 0.4–0.9) and Sparse BM25 scores (e.g., 1.2, 2.8) use incompatible numerical scales, so adding or comparing raw scores directly produces skewed rankings.",
+      "points": [
+        "Hybrid retrieval queries both dense and sparse retrievers for the same user prompt",
+        "Raw scores differ across models, metrics, and algorithms",
+        "Instead of comparing raw numbers, RRF merges results based on rank position in each list"
+      ]
+    },
+    {
+      "heading": "Reciprocal Rank Fusion (RRF)",
+      "definition": "RRF (introduced in the Cormack et al. SIGIR 2009 paper) merges multiple ranked lists into a single ranking using each item's rank position via `1 / (k + rank)`, rewarding chunks that rank near the top.",
+      "points": [
+        "Formula: `score = 1 / (k + rank)` (e.g., when `k = 0` and `rank = 2`, `1 / (0 + 2) = 0.50`)",
+        "A chunk's reciprocal scores from Dense and Sparse lists are summed into a single Fusion Score (e.g., `1.0 + 0.50 = 1.5`)",
+        "All candidate chunks are then re-sorted by their combined Fusion Score"
+      ]
+    },
+    {
+      "heading": "The Smoothing Constant `k` & Weighted RRF",
+      "definition": "The smoothing constant `k` (typically 60) controls how strongly top ranks dominate lower ranks, while Weighted RRF adds multipliers so one retriever can carry more influence than another.",
+      "points": [
+        "`k` (usually `60`) prevents rank #1 from overwhelmingly crushing ranks #2–#5",
+        "Standard RRF treats every retriever equally; Weighted RRF uses fusion weights (e.g., 70% Dense vs 30% BM25) to prioritize semantic or keyword retrieval for your use case",
+        "Example fusion weights let domain apps tune whether exact terms or conceptual meaning matters more"
+      ]
+    },
+    {
+      "heading": "Accuracy vs. Latency & Cost Tradeoff",
+      "definition": "Adding hybrid retrieval and RRF introduces extra computation and slight latency, which is worthwhile when answer accuracy outweighs raw speed.",
+      "points": [
+        "Running both sparse and dense retrievers plus fusion costs more compute than single-path basic RAG",
+        "Choose Hybrid + RRF when high precision and reliability are critical for your application"
+      ]
+    }
+  ]
+}

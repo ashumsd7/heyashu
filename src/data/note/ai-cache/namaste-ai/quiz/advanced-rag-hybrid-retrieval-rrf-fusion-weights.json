@@ -1,0 +1,94 @@
+{
+  "topic": "Advanced RAG: Hybrid Retrieval, RRF & Fusion Weights",
+  "description": "Test your understanding of why raw dense/sparse scores can't be merged directly, Reciprocal Rank Fusion (`1 / (k + rank)`), the smoothing constant `k`, and Weighted RRF.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why can't you directly compare or add raw Dense Retrieval scores and Sparse (BM25) scores?",
+      "options": [
+        "Because BM25 only returns negative numbers",
+        "Because Dense scores (e.g., 0.4–0.9) and Sparse scores (e.g., 1.2, 2.8) are on completely different, incompatible numerical scales",
+        "Because Dense Retrieval doesn't return any scores"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Cosine similarity and BM25 scores operate on different scales, so merging by raw score would unfairly bias rankings."
+    },
+    {
+      "id": 2,
+      "question": "What does Reciprocal Rank Fusion (RRF) use instead of raw relevance scores to combine search lists?",
+      "options": [
+        "The chunk's character length",
+        "Each result's rank position in each retriever's ranked list",
+        "Alphabetical order of filenames"
+      ],
+      "correctAnswer": 1,
+      "explanation": "RRF ignores inconsistent raw scores and combines rank positions (`1 / (k + rank)`) across lists."
+    },
+    {
+      "id": 3,
+      "question": "What is the RRF score formula for a single ranked list?",
+      "options": [
+        "`rank * k`",
+        "`1 / (k + rank)`",
+        "`log(rank) - k`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Each item receives `1 / (k + rank)` from each list, and those reciprocal scores are summed into its final Fusion Score."
+    },
+    {
+      "id": 4,
+      "question": "Using the example in the notes (`k = 0`, `rank = 2`), what is the reciprocal rank score for Chunk B?",
+      "options": [
+        "`0.25`",
+        "`0.50`",
+        "`2.0`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`1 / (0 + 2) = 1 / 2 = 0.50`."
+    },
+    {
+      "id": 5,
+      "question": "If Chunk A has an RRF score of 1.0 in one list and 0.5 in the second list, what is its final Fusion Score?",
+      "options": [
+        "`0.5`",
+        "`1.5`",
+        "`0.75`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "RRF adds a chunk's reciprocal rank scores across all ranked lists: `1.0 + 0.5 = 1.5`."
+    },
+    {
+      "id": 6,
+      "question": "What is the smoothing constant `k` in RRF, and what value is usually used in practice?",
+      "options": [
+        "A number (usually `60`) that controls how much extra credit top-ranked results get over lower-ranked ones",
+        "The maximum number of tokens in a chunk (usually 512)",
+        "The number of vector dimensions (usually 1536)"
+      ],
+      "correctAnswer": 0,
+      "explanation": "`k` (commonly set to `60`) smooths out the curve so rank #1 gets boosted without completely drowning out nearby top ranks."
+    },
+    {
+      "id": 7,
+      "question": "What does Weighted RRF (Fusion Weights) let you do that standard RRF does not?",
+      "options": [
+        "Skip tokenization completely",
+        "Give one retriever (e.g., 70% Dense vs 30% BM25) more influence in the final ranking instead of treating all retrievers equally",
+        "Eliminate the need for a database"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Standard RRF treats every retriever equally, while Weighted RRF multiplies/weights each retriever based on what your app needs."
+    },
+    {
+      "id": 8,
+      "question": "What is the main tradeoff of adding Hybrid Search + RRF compared to single-path Basic RAG?",
+      "options": [
+        "It reduces accuracy in every scenario",
+        "It adds extra compute cost and latency, which is worth it when answer accuracy matters more than maximum speed",
+        "It stops the LLM from reading context"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Running multiple retrievers and fusion takes more time and cost, so it fits apps where accuracy is more important than ultra-low latency."
+    }
+  ]
+}

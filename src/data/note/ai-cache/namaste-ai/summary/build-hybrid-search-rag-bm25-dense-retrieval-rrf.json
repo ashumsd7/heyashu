@@ -1,0 +1,42 @@
+{
+  "intro": "This hands-on coding episode implements the BM25 Sparse Retrieval engine from scratch in JavaScript (`retrieveBM25.js`) alongside the existing Qdrant Dense Retrieval (`retrieveChunks.js`), preparing both ranked lists to be fused with Reciprocal Rank Fusion (RRF) for Hybrid Search RAG.",
+  "sections": [
+    {
+      "heading": "Hybrid Search Architecture in `query.js`",
+      "definition": "Instead of relying solely on Qdrant vector search, `query.js` combines Dense Retrieval (`retrieveChunks`) with Sparse Keyword Retrieval (`retrieveBM25`) and merges them using RRF.",
+      "points": [
+        "Dense path: `retrieveChunks(embedding)` queries Qdrant (`client.query('heyashu', { query: embedding, with_payload: true, limit: 3 })`)",
+        "Sparse path options: use an npm package like `fast-bm25`, another library, or write BM25 from scratch (`retrieveBM25.js`)",
+        "Final step: pass both Top-K ranked lists into RRF to build unified Hybrid Search results"
+      ]
+    },
+    {
+      "heading": "Tokenization & Chunk Preparation (`retrieveBM25.js` Steps 1–4)",
+      "definition": "Load `src/docs/heyashu.txt`, split it into paragraphs, tokenize every chunk while keeping duplicate words, and deduplicate tokenized query terms.",
+      "points": [
+        "Keep duplicate tokens inside each chunk so Term Frequency (`tf`) and chunk length (`d`) stay accurate",
+        "Deduplicate query words (`[...new Set(tokenizeText(query))]`) so repeated query terms aren't double-counted",
+        "Return `[]` early if there are zero chunks or zero valid query terms"
+      ]
+    },
+    {
+      "heading": "IDF & Corpus Length Normalization (`retrieveBM25.js` Steps 5–6)",
+      "definition": "Compute Inverse Document Frequency (IDF) for each query term and average chunk length across the corpus before scoring.",
+      "points": [
+        "`df` counts how many chunks contain the query term; `idf = Math.log(1 + (N - df + 0.5) / (df + 0.5))` gives rarer terms higher weight",
+        "BM25 tuning constants: `k1 = 1.2` (term frequency saturation) and `b = 0.75` (length normalization strength)",
+        "Computes `avgLengthOfToken = allTokenLength / chunks.length` across all tokenized chunks"
+      ]
+    },
+    {
+      "heading": "BM25 Scoring & Top-K Filtering (`retrieveBM25.js` Steps 7–9)",
+      "definition": "For each chunk, sum the BM25 contribution of every matching query term, filter positive finite scores, and return the Top 3 ranked chunks.",
+      "points": [
+        "`lengthNorm = 1 - b + b * (d / avgLengthOfToken)` normalizes chunk length relative to corpus average",
+        "Score accumulation: `score += idf * ((tf * (k1 + 1)) / (tf + k1 * lengthNorm))` (skipping `tf === 0` to avoid unnecessary work)",
+        "Critical coding details: wrap `(tf + k1 * lengthNorm)` in parentheses and use `+=` so multiple query terms accumulate instead of overwriting",
+        "Filter `Number.isFinite(score) && score > 0`, sort descending (`b.score - a.score`), and `.slice(0, 3)`"
+      ]
+    }
+  ]
+}

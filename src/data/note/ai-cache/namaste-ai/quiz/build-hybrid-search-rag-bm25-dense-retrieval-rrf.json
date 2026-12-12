@@ -1,0 +1,116 @@
+{
+  "topic": "Build Hybrid Search in RAG from Scratch with BM25, Dense Retrieval & RRF",
+  "description": "Test your understanding of implementing `retrieveBM25.js` in JavaScript, IDF & length normalization, BM25 constants (`k1`, `b`), bug-free scoring accumulation, and combining with Qdrant dense retrieval.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "In `retrieveBM25.js`, why must duplicate tokens be KEPT when tokenizing each document chunk?",
+      "options": [
+        "Because JavaScript arrays cannot contain unique strings",
+        "So Term Frequency (`tf`) and chunk token length (`d`) remain accurate for BM25 scoring",
+        "So every chunk has identical length"
+      ],
+      "correctAnswer": 1,
+      "explanation": "If you deduplicated chunk tokens, you couldn't count how many times a keyword appears (`tf`) or measure the chunk's real token length (`d`)."
+    },
+    {
+      "id": 2,
+      "question": "Why are duplicate words removed from `queryTerms` using `new Set(tokenizeText(query))`?",
+      "options": [
+        "To prevent `QdrantClient` from crashing",
+        "So each unique query term is scored once in `termWeight` rather than repeating the same IDF/TF loop",
+        "To shorten the document chunks"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Deduplicating query terms ensures each unique query keyword is evaluated cleanly in the IDF and BM25 scoring loops."
+    },
+    {
+      "id": 3,
+      "question": "What does `df` represent in the IDF calculation inside `retrieveBM25.js`?",
+      "options": [
+        "Default font size",
+        "Document frequency—how many chunks in the corpus contain that query term",
+        "Total file size in bytes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`df` counts how many chunks include `term`; rarer terms (lower `df`) receive higher `idf` weight."
+    },
+    {
+      "id": 4,
+      "question": "Which formula computes `idf` in `retrieveBM25.js`?",
+      "options": [
+        "`Math.log(1 + (N - df + 0.5) / (df + 0.5))`",
+        "`N * df`",
+        "`1 / (60 + df)`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The code uses `Math.log(1 + (N - df + 0.5) / (df + 0.5))`, ensuring non-negative IDF weights where rarer terms score higher."
+    },
+    {
+      "id": 5,
+      "question": "What values are used for the BM25 tuning constants `k1` and `b` in `retrieveBM25.js`?",
+      "options": [
+        "`k1 = 60` and `b = 0`",
+        "`k1 = 1.2` and `b = 0.75`",
+        "`k1 = 1536` and `b = 384`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Standard Okapi BM25 defaults used in the code are `k1 = 1.2` and `b = 0.75`."
+    },
+    {
+      "id": 6,
+      "question": "What happens if `tf === 0` for a query term in a chunk inside the scoring loop?",
+      "options": [
+        "The loop throws an exception",
+        "`if (tf === 0) continue;` skips adding anything (adds 0) for that term",
+        "It deletes the chunk from `heyashu.txt`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "When a query term doesn't appear in a chunk (`tf === 0`), it contributes 0 to the score and is skipped cleanly."
+    },
+    {
+      "id": 7,
+      "question": "What two coding mistakes do the comments in Step 7 warn about in the BM25 formula line?",
+      "options": [
+        "Forgetting `async/await` and forgetting `console.log`",
+        "Forgetting parentheses around `(tf + k1 * lengthNorm)` in the denominator, and using `=` instead of `+=` (overwriting earlier term scores)",
+        "Using `let` instead of `var`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Missing parentheses breaks operator precedence in division, and `=` instead of `+=` overwrites the accumulated score across query terms."
+    },
+    {
+      "id": 8,
+      "question": "How does Step 8 finalize the BM25 candidates before returning?",
+      "options": [
+        "Filters `Number.isFinite(score) && score > 0`, sorts highest score first (`b.score - a.score`), and slices the top 3",
+        "Returns all chunks including score `0`",
+        "Sorts ascending so the lowest score comes first"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Only positive finite scores are kept, sorted descending so best matches are first, and sliced to Top 3."
+    },
+    {
+      "id": 9,
+      "question": "Which npm library is mentioned as an alternative if you don't want to write BM25 from scratch?",
+      "options": [
+        "`fast-bm25`",
+        "`framer-motion`",
+        "`rehype-highlight`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The episode notes you can use an existing package like `fast-bm25` or build BM25 from scratch as shown in `retrieveBM25.js`."
+    },
+    {
+      "id": 10,
+      "question": "In the Hybrid Search pipeline, what happens right after getting results from both `retrieveChunks` (dense) and `retrieveBM25` (sparse)?",
+      "options": [
+        "Both ranked lists are merged using RRF (Reciprocal Rank Fusion)",
+        "The dense results are deleted",
+        "The text is re-chunked into single characters"
+      ],
+      "correctAnswer": 0,
+      "explanation": "RRF merges the top dense results from Qdrant and top sparse results from BM25 into one combined Hybrid Search ranking."
+    }
+  ]
+}

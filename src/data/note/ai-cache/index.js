@@ -22,6 +22,8 @@ import s4BasicRagP1Summary from "./namaste-ai/summary/build-basic-rag-pipeline-o
 import s4BasicRagP2Summary from "./namaste-ai/summary/build-basic-rag-querying-pipeline-openai-qdrant.json";
 import s4DenseSparseSummary from "./namaste-ai/summary/dense-vs-sparse-retrieval-rag-semantic-vs-keyword-search.json";
 import s4Bm25HybridSummary from "./namaste-ai/summary/bm25-hybrid-search-rag-sparse-vs-dense-retrieval.json";
+import s4RrfSummary from "./namaste-ai/summary/advanced-rag-hybrid-retrieval-rrf-fusion-weights.json";
+import s4BuildHybridSummary from "./namaste-ai/summary/build-hybrid-search-rag-bm25-dense-retrieval-rrf.json";
 
 import welcomeQuiz from "./namaste-ai/quiz/welcome-to-namaste-ai-notes.json";
 import historyQuiz from "./namaste-ai/quiz/complete-artificial-intelligence-history.json";
@@ -47,6 +49,8 @@ import s4BasicRagP1Quiz from "./namaste-ai/quiz/build-basic-rag-pipeline-openai-
 import s4BasicRagP2Quiz from "./namaste-ai/quiz/build-basic-rag-querying-pipeline-openai-qdrant.json";
 import s4DenseSparseQuiz from "./namaste-ai/quiz/dense-vs-sparse-retrieval-rag-semantic-vs-keyword-search.json";
 import s4Bm25HybridQuiz from "./namaste-ai/quiz/bm25-hybrid-search-rag-sparse-vs-dense-retrieval.json";
+import s4RrfQuiz from "./namaste-ai/quiz/advanced-rag-hybrid-retrieval-rrf-fusion-weights.json";
+import s4BuildHybridQuiz from "./namaste-ai/quiz/build-hybrid-search-rag-bm25-dense-retrieval-rrf.json";
 
 import welcomeQna from "./namaste-ai/qna/welcome-to-namaste-ai-notes.json";
 import historyQna from "./namaste-ai/qna/complete-artificial-intelligence-history.json";
@@ -72,6 +76,8 @@ import s4BasicRagP1Qna from "./namaste-ai/qna/build-basic-rag-pipeline-openai-em
 import s4BasicRagP2Qna from "./namaste-ai/qna/build-basic-rag-querying-pipeline-openai-qdrant.json";
 import s4DenseSparseQna from "./namaste-ai/qna/dense-vs-sparse-retrieval-rag-semantic-vs-keyword-search.json";
 import s4Bm25HybridQna from "./namaste-ai/qna/bm25-hybrid-search-rag-sparse-vs-dense-retrieval.json";
+import s4RrfQna from "./namaste-ai/qna/advanced-rag-hybrid-retrieval-rrf-fusion-weights.json";
+import s4BuildHybridQna from "./namaste-ai/qna/build-hybrid-search-rag-bm25-dense-retrieval-rrf.json";
 
 const NAMASTE_AI_CACHE = {
   summary: {
@@ -99,6 +105,8 @@ const NAMASTE_AI_CACHE = {
     "build-basic-rag-querying-pipeline-openai-qdrant": s4BasicRagP2Summary,
     "dense-vs-sparse-retrieval-rag-semantic-vs-keyword-search": s4DenseSparseSummary,
     "bm25-hybrid-search-rag-sparse-vs-dense-retrieval": s4Bm25HybridSummary,
+    "advanced-rag-hybrid-retrieval-rrf-fusion-weights": s4RrfSummary,
+    "build-hybrid-search-rag-bm25-dense-retrieval-rrf": s4BuildHybridSummary,
   },
   quiz: {
     "welcome-to-namaste-ai-notes": welcomeQuiz,
@@ -125,6 +133,8 @@ const NAMASTE_AI_CACHE = {
     "build-basic-rag-querying-pipeline-openai-qdrant": s4BasicRagP2Quiz,
     "dense-vs-sparse-retrieval-rag-semantic-vs-keyword-search": s4DenseSparseQuiz,
     "bm25-hybrid-search-rag-sparse-vs-dense-retrieval": s4Bm25HybridQuiz,
+    "advanced-rag-hybrid-retrieval-rrf-fusion-weights": s4RrfQuiz,
+    "build-hybrid-search-rag-bm25-dense-retrieval-rrf": s4BuildHybridQuiz,
   },
   qna: {
     "welcome-to-namaste-ai-notes": welcomeQna,
@@ -151,6 +161,8 @@ const NAMASTE_AI_CACHE = {
     "build-basic-rag-querying-pipeline-openai-qdrant": s4BasicRagP2Qna,
     "dense-vs-sparse-retrieval-rag-semantic-vs-keyword-search": s4DenseSparseQna,
     "bm25-hybrid-search-rag-sparse-vs-dense-retrieval": s4Bm25HybridQna,
+    "advanced-rag-hybrid-retrieval-rrf-fusion-weights": s4RrfQna,
+    "build-hybrid-search-rag-bm25-dense-retrieval-rrf": s4BuildHybridQna,
   },
 };
 

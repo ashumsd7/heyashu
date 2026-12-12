@@ -1,0 +1,36 @@
+{
+  "topic": "Advanced RAG: Hybrid Retrieval, RRF & Fusion Weights",
+  "description": "Q&A covering why raw dense/sparse scores are incompatible, how RRF (`1 / (k + rank)`) works, the smoothing constant `k`, Weighted RRF, and accuracy vs latency tradeoffs.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why can't you merge Dense and Sparse retrieval results simply by sorting their raw scores?",
+      "answer": "Dense similarity scores (often between 0.4 and 0.9) and Sparse BM25 scores (such as 1.2 or 2.8) are produced on completely different mathematical scales, so direct numeric comparison is invalid."
+    },
+    {
+      "id": 2,
+      "question": "What is Reciprocal Rank Fusion (RRF), and how does it solve the score-merging problem?",
+      "answer": "RRF (from the Cormack et al. SIGIR 2009 paper) ignores raw relevance scores and instead converts each item's rank position in each list using `1 / (k + rank)`, summing those reciprocal scores across lists into a final Fusion Score."
+    },
+    {
+      "id": 3,
+      "question": "How is a chunk's final Fusion Score calculated in RRF?",
+      "answer": "For each ranked list where the chunk appears, compute `1 / (k + rank)`. Add the reciprocal scores from every list (e.g., Dense + Sparse = `1.0 + 0.5 = 1.5`) and re-rank all chunks by their summed Fusion Score—rewarding chunks that rank high across multiple methods."
+    },
+    {
+      "id": 4,
+      "question": "What is the constant `k` in RRF (`1 / (k + rank)`), and what is its typical value?",
+      "answer": "`k` is a smoothing constant—usually set to `60`—that controls how much extra credit top-ranked results receive over lower-ranked results."
+    },
+    {
+      "id": 5,
+      "question": "What is Weighted RRF (Fusion Weights), and when would you use it?",
+      "answer": "Standard RRF gives every retriever equal weight. Weighted RRF applies different fusion weights (for example, 70% priority to Dense Retrieval and 30% to BM25) when your application benefits from favoring semantic meaning over exact keywords—or vice versa."
+    },
+    {
+      "id": 6,
+      "question": "Do Hybrid Search and RRF add extra cost and latency?",
+      "answer": "Yes. Running both dense and sparse retrieval plus fusion adds extra steps, compute cost, and latency—making it a smart choice when retrieval accuracy is a higher priority than ultra-fast response speed."
+    }
+  ]
+}

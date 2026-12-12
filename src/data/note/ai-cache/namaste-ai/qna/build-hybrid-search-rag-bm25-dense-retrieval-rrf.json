@@ -1,0 +1,46 @@
+{
+  "topic": "Build Hybrid Search in RAG from Scratch with BM25, Dense Retrieval & RRF",
+  "description": "Q&A on building `retrieveBM25.js` from scratch, tokenization & IDF, BM25 length normalization and scoring fixes, and combining with Qdrant dense retrieval via RRF.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the three ways to implement BM25 sparse retrieval in Node.js mentioned in Episode 12?",
+      "answer": "1) Use an npm library like `fast-bm25`, 2) use another third-party search library, or 3) write your own BM25 implementation from scratch (as done in `retrieveBM25.js`)."
+    },
+    {
+      "id": 2,
+      "question": "Why does `retrieveBM25.js` keep duplicate tokens in chunk `tokens` while deduplicating `queryTerms`?",
+      "answer": "Chunks need duplicate words preserved so Term Frequency (`tf`) and total chunk length (`d`) are exact. Query terms are deduplicated with `new Set` so each unique query keyword is scored once instead of repeating identical IDF calculations."
+    },
+    {
+      "id": 3,
+      "question": "What are the 5 conceptual steps before/during BM25 retrieval listed in the episode?",
+      "answer": "1) Query, 2) Text Analysis and Tokenization, 3) Inverted Index / term matching, 4) Inverse Document Frequency (IDF), and 5) BM25 scoring."
+    },
+    {
+      "id": 4,
+      "question": "How is IDF calculated in `retrieveBM25.js`?",
+      "answer": "For each query term, `df` counts how many chunks contain that term (`tokens.includes(term)`), and `idf = Math.log(1 + (N - df + 0.5) / (df + 0.5))` where `N` is the total number of chunks. Rarer terms get higher `idf` weights."
+    },
+    {
+      "id": 5,
+      "question": "What do `k1 = 1.2`, `b = 0.75`, and `lengthNorm` do in `retrieveBM25.js`?",
+      "answer": "`k1` (1.2) controls term frequency saturation (diminishing returns for repeated words), `b` (0.75) controls how much chunk length matters, and `lengthNorm = 1 - b + b * (d / avgLengthOfToken)` ensures longer chunks don't beat shorter, precise ones purely because of length."
+    },
+    {
+      "id": 6,
+      "question": "What two subtle bugs do the comments in `retrieveBM25.js` highlight in the BM25 scoring line?",
+      "answer": "1) Always wrap `(tf + k1 * lengthNorm)` in parentheses so division divides by the full denominator, and 2) use `+=` instead of `=` so scores across multiple query terms accumulate rather than overwriting the previous term's score."
+    },
+    {
+      "id": 7,
+      "question": "How does `retrieveBM25.js` filter and rank the final BM25 results?",
+      "answer": "It filters out zero/non-finite scores (`Number.isFinite(score) && score > 0`), sorts descending (`b.score - a.score`), and returns the top 3 matches via `.slice(0, 3)`."
+    },
+    {
+      "id": 8,
+      "question": "How do `retrieveChunks` (Dense) and `retrieveBM25` (Sparse) fit together in `query.js`?",
+      "answer": "`retrieveChunks(embedding)` fetches the top semantic matches from Qdrant, `retrieveBM25(query)` fetches the top keyword matches from BM25, and Reciprocal Rank Fusion (RRF) merges both ranked lists into the final Hybrid Search context for the LLM."
+    }
+  ]
+}
