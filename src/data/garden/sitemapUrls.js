@@ -11,6 +11,7 @@ const STATIC_PATHS = [
   "/digital-garden",
   "/digital-garden/notes",
   "/digital-garden/notes/namaste-ai-notes",
+  "/digital-garden/notes/namaste-javascript-notes",
   "/blog",
   "/ai-interview-handbook",
   "/digital-garden/books",
@@ -60,6 +61,11 @@ const CONTENT_ROUTE_MAP = [
   {
     dir: "src/content/namaste-ai-notes",
     prefix: "/digital-garden/notes/namaste-ai-notes",
+  },
+  { dir: "src/content/namaste-javascript-notes", prefix: "/blog" },
+  {
+    dir: "src/content/namaste-javascript-notes",
+    prefix: "/digital-garden/notes/namaste-javascript-notes",
   },
   { dir: "src/content/ai-clopedia", prefix: "/blog" },
   {

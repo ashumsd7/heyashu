@@ -112,6 +112,47 @@ collections:
         widget: "markdown"
         editor_components: ["image", "code-block"]
         hint: "Images: click + → Image → choose a file (saved to /images/namaste-ai/). Do NOT paste ImgBB URLs. Links: write [text](https://example.com) — never wrap a URL in angle brackets like <https://...>, that breaks the site build."
+  - name: "namaste-javascript-notes"
+    label: "Namaste JavaScript Notes"
+    description: Get the best-explained notes for each chapter of the Namaste JavaScript course by Akshay Saini. These notes are contributed by the open source community.✨
+    folder: "/src/content/namaste-javascript-notes"
+    media_folder: "../../../public/images/namaste-javascript"
+    public_folder: /images/namaste-javascript
+    create: true
+    slug: ""
+    delete: false
+    fields:
+      - { label: "Feature as blog", name: "featureAsBlog", widget: "boolean", default: true, hint: "When on, this entry appears on /blog." }
+      - { label: "Slug of the page", name: "title", widget: "string", hint: "This will be used as slug, Instructions: After filling out this form and adding your markdown, click the 'Save' button at the top. This action will create a Pull Request (PR) on GitHub. Within a few minutes, your PR will be merged, and your content will go live at https://heyashu.in/digital-garden/notes/namaste-javascript-notes/your-slug. To track the PR status, visit this repo link https://github.com/ashumsd7/heyashu/pulls. Thank you!" }
+      - { label: "Note Title", name: "name", widget: "string", hint: "This is the heading for your note, shown at the top of the page." }
+      - { label: "Episode Title", name: "episodeTitle", widget: "string", required: false, hint: "Used for NamasteDev official notes (optional)" }
+      - { label: "Episode Number", name: "episode", widget: "number", hint: "Episode number" }
+      - { label: "Season Number", name: "seasonNumber", widget: "number", required: false, default: 1, hint: "Season Number, By Default 1 (renders under Namaste JavaScript)" }
+      - { label: "Publish Date", name: "publishedOn", widget: "datetime", time_format: false, date_format: "MM-DD-YYYY", format: "MM-DD-YYYY" }
+      - { label: "Updated On", name: "updatedOn", widget: "datetime", time_format: false, date_format: "MM-DD-YYYY", format: "MM-DD-YYYY" }
+      - label: "Episode Thumbnail Image"
+        name: "thumbnail"
+        widget: "image"
+        required: false
+        choose_url: true
+        default: "https://i.ibb.co/PsNSxD9K/namaste-js-thumbnail.png"
+        hint: "Defaults to the Namaste JavaScript thumbnail; you can upload a new image (saved to /images/namaste-javascript/) or paste an image URL."
+      - { label: "Author", name: "author", widget: "string", default: "Ashutosh Anand Tiwari" }
+      - { label: "Tags", name: "tags", required: false, default: "#JavaScript, #NamasteJS, #JSNotes", widget: "string", hint: "Add tags comma separated e.g.: JavaScript, Closures, Event Loop, that can be used for SEO or categorization." }
+      - label: "Your profile picture"
+        name: "profilePic"
+        widget: "image"
+        required: false
+        choose_url: false
+        default: "/images/blogs/pfp2.png"
+        hint: "Upload your avatar — saved to public/images/namaste-javascript/."
+      - { label: "Social Link (When user clicks on follow button: we will contact you once your content will be live after saving)", name: "followLink", widget: "string", default: "https://www.instagram.com/javascripterrr", required: false }
+      - { label: "Resource Video Link", name: "resourceVideoLink", widget: "string", required: false, hint: "Add a YouTube or other video link associated with this note (optional)" }
+      - label: "Describe your content here"
+        name: "body"
+        widget: "markdown"
+        editor_components: ["image", "code-block"]
+        hint: "Images: click + → Image → choose a file (saved to /images/namaste-javascript/). Do NOT paste ImgBB URLs. Links: write [text](https://example.com) — never wrap a URL in angle brackets like <https://...>, that breaks the site build."
   - name: "ai-clopedia"
     label: "AI Interview QnA Handbook"
     description: Interview-ready QnA on prompt engineering, LLMs, and GenAI. Listed at /ai-interview-handbook. Each note opens at /blog/your-slug.✨

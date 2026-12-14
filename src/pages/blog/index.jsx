@@ -78,6 +78,7 @@ const FOLDER_CATEGORY = {
   nodejsProcodrr: "nodejs",
   fsd: "frontend",
   nodejsS1AkshaySaini: "nodejs",
+  namasteJsNotes: "javascript",
   namasteAiNotes: "ai",
   aiCyclopedia: "interview",
   ydkjs: "javascript",
@@ -257,6 +258,10 @@ export async function getStaticProps() {
       process.cwd(),
       "src/content/notes-namaste-node-js"
     ),
+    namasteJsNotes: path.join(
+      process.cwd(),
+      "src/content/namaste-javascript-notes"
+    ),
     namasteAiNotes: path.join(process.cwd(), "src/content/namaste-ai-notes"),
     aiCyclopedia: path.join(process.cwd(), "src/content/ai-clopedia"),
     ydkjs: path.join(process.cwd(), "src/content/ydkjs"),
@@ -279,9 +284,11 @@ export async function getStaticProps() {
           const collection =
             folderKey === "namasteAiNotes"
               ? "namaste-ai-notes"
-              : folderKey === "aiCyclopedia"
-                ? "ai-clopedia"
-                : undefined;
+              : folderKey === "namasteJsNotes"
+                ? "namaste-javascript-notes"
+                : folderKey === "aiCyclopedia"
+                  ? "ai-clopedia"
+                  : undefined;
           const thumbFromBody = firstMarkdownImage(content);
 
           posts.push({

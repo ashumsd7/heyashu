@@ -61,6 +61,19 @@ export function resolveLocalImageSrc(src, { collection } = {}) {
       const file = p.split("/").filter(Boolean).pop();
       p = `/images/namaste-ai/${file}`;
     }
+  } else if (
+    collection === "namaste-javascript-notes" ||
+    p.includes("/namaste-javascript/") ||
+    p.includes("/images/blogs/namaste-javascript/")
+  ) {
+    p = p.replace(
+      /^\/images\/blogs\/namaste-javascript\//,
+      "/images/namaste-javascript/"
+    );
+    if (!p.startsWith("/images/namaste-javascript/") && !p.startsWith("/images/blogs/")) {
+      const file = p.split("/").filter(Boolean).pop();
+      p = `/images/namaste-javascript/${file}`;
+    }
   }
 
   return withExistingExt(p);

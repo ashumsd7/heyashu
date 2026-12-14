@@ -42,6 +42,7 @@ const contentFolders = [
   "src/content/js-snippets",
   "src/content/node-js-procodrr",
   "src/content/notes-namaste-node-js",
+  "src/content/namaste-javascript-notes",
   "src/content/namaste-ai-notes",
   "src/content/ai-clopedia",
   "src/content/ydkjs",
@@ -91,9 +92,11 @@ export async function getStaticProps({ params }) {
         : null;
   const collection = isNamasteAi
     ? "namaste-ai-notes"
-    : normalizedFilePath.includes("ai-clopedia")
-      ? "ai-clopedia"
-      : undefined;
+    : normalizedFilePath.includes("/namaste-javascript-notes/")
+      ? "namaste-javascript-notes"
+      : normalizedFilePath.includes("ai-clopedia")
+        ? "ai-clopedia"
+        : undefined;
   if (data.thumbnail) {
     data.thumbnail = resolveLocalImageSrc(data.thumbnail, { collection });
   }
