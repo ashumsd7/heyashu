@@ -430,6 +430,14 @@ function BlogsPage({ posts }) {
   }, [posts]);
 
   useEffect(() => {
+    const q = router?.query?.search;
+    if (typeof q === "string" && q.trim()) {
+      setSearchTerm(q);
+      setDebouncedSearch(q.trim());
+    }
+  }, [router?.query?.search]);
+
+  useEffect(() => {
     const t = setTimeout(() => setDebouncedSearch(searchTerm.trim()), 220);
     return () => clearTimeout(t);
   }, [searchTerm]);

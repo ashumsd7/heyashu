@@ -1,222 +1,325 @@
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/router";
+import { useTheme } from "next-themes";
+import { AnimatePresence, motion } from "framer-motion";
 import { IoMdClose } from "react-icons/io";
 import { HiMenuAlt3 } from "react-icons/hi";
-import { HiOutlineClock } from "react-icons/hi2";
-import Image from "next/image";
-import { useRouter } from "next/router";
-import ThemeToggle from "./ToogleDarkModeButton";
-import { getNavbarItems, NAV_SHOW_JOURNEY_ICON } from "@/data/navbar";
-
-function JourneyNavIcon() {
-  return (
-    <Link
-      href="/journey"
-      aria-label="Archives"
-      className="relative grid h-10 w-10 place-items-center text-violet-500 dark:text-violet-300"
-    >
-      <span className="absolute h-8 w-8 rounded-full bg-violet-500/10 dark:bg-violet-400/10" />
-      <HiOutlineClock className="relative h-5 w-5 opacity-90 [animation:pulse_3.5s_ease-in-out_infinite]" />
-    </Link>
-  );
-}
+import {
+  HiArrowRight,
+  HiChevronDown,
+  HiCodeBracket,
+  HiOutlineMoon,
+  HiOutlineSun,
+} from "react-icons/hi2";
+import { getNavbarItems, MORE_NAV_ITEMS } from "@/data/navbar";
+import { PHONE_CALL_THIRTY_MIN } from "@/utils/constant";
 
 function Navbar() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const router = useRouter();
-  const [hireText, setHireText] = useState("Hire me for your work");
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const moreRef = useRef(null);
 
   useEffect(() => {
-    // Check system preference initially
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setIsDarkMode(true);
-      document.documentElement.classList.add('dark');
-    }
-
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    setMounted(true);
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    // Prevent scrolling when mobile menu is open
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    const closeAll = () => {
+      setIsOpen(false);
+      setMoreOpen(false);
+    };
+    router.events.on("routeChangeStart", closeAll);
+    return () => router.events.off("routeChangeStart", closeAll);
+  }, [router.events]);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isOpen]);
 
   useEffect(() => {
-    const texts = [
-      "Hire me for your work",
-      "Review your resume", 
-      "Practice Interviews",
-      "Career guidance",
-    ];
-    let index = 0;
-
-    const interval = setInterval(() => {
-      index = (index + 1) % texts.length;
-      setHireText(texts[index]);
-    }, 2000);
-
-    return () => clearInterval(interval);
+    const onDocClick = (e) => {
+      if (moreRef.current && !moreRef.current.contains(e.target)) {
+        setMoreOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setMoreOpen(false);
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-    document.documentElement.classList.toggle('dark');
+  const navItems = getNavbarItems();
+  const isDark = mounted && resolvedTheme === "dark";
+
+  const isItemActive = (href) => {
+    if (href === "/") return router.pathname === "/";
+    if (href === "/tech") {
+      return (
+        router.pathname === "/tech" ||
+        (router.pathname.startsWith("/tech/") &&
+          !router.pathname.startsWith("/tech/projects"))
+      );
+    }
+    if (href === "/digital-garden") {
+      return (
+        router.pathname === "/digital-garden" ||
+        router.pathname.startsWith("/digital-garden/")
+      );
+    }
+    return router.pathname === href || router.pathname.startsWith(`${href}/`);
   };
 
-  const navItems = getNavbarItems();
+  const isMoreActive = MORE_NAV_ITEMS.some(
+    (m) => router.pathname === m.href || router.pathname.startsWith(`${m.href}/`)
+  );
 
-  const isGardenNavActive =
-    router.pathname === "/digital-garden" ||
-    router.pathname.startsWith("/digital-garden/") ||
-    router.pathname.startsWith("/blog");
-
-  function renderNavLabel(item, mobile = false) {
-    if (!item.isSpecial) return item.label;
-    return (
-      <span className={`nav-garden-chip ${mobile ? "nav-garden-chip-mobile" : ""}`}>
-        <span className="nav-garden-chip-inner">
-          <span className="nav-garden-chip-dot" aria-hidden="true" />
-          <span className="nav-garden-chip-text">{item.label}</span>
-        </span>
-      </span>
-    );
-  }
-
-  // Check if current route is shadi-invite
-  const isShadiInvitePage = router.pathname?.includes('shadi-invite') || router.asPath?.includes('shadi-invite');
+  const isShadiInvitePage =
+    router.pathname?.includes("shadi-invite") ||
+    router.asPath?.includes("shadi-invite");
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled 
-        ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-lg'
-        : 'bg-transparent'
-    } ${isShadiInvitePage ? 'opacity-0 pointer-events-none' : ''}`}>
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex-shrink-0">
-             <div className="flex items-center gap-2">
-              <div className="relative">
-                <Image 
-                  width={40}
-                  height={40}
-                  src="https://avatars.githubusercontent.com/u/40313523?v=4"
-                  alt="Profile"
-                  className="w-10 h-10 rounded-full border-2 border-indigo-500 transition-transform duration-200 hover:scale-110"
-                />
-              </div>
-              <div 
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  router.push("/product");
-                }}
-                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 w-[160px] border-indigo-500 bg-transparent backdrop-blur-md transition-colors duration-150 hover:bg-accent-foreground hover:text-white cursor-pointer`}>
-                <div className="mr-1 flex aspect-square h-[14px] w-[14px] animate-pulse rounded-full bg-green-500/50 dark:bg-green-400/50 sm:m-0 md:mr-1" aria-hidden="true">
-                  <div className="m-auto h-2 w-2 rounded-full bg-green-500 dark:bg-green-400"></div>
-                </div>
-                <div className="relative overflow-hidden h-[20px] flex items-center">
-                  <span 
-                    className="text-gray-800 dark:text-gray-200 whitespace-nowrap"
-                  >
-                    {hireText}
-                  </span>
-                </div>
-              </div>
-            </div>
+    <>
+    <nav
+      className={`fixed inset-x-0 top-0 z-[90] transition-all duration-300 ${
+        isScrolled
+          ? "border-b border-emerald-950/10 bg-white/85 shadow-[0_8px_30px_rgba(13,110,63,0.06)] backdrop-blur-md dark:border-emerald-500/15 dark:bg-[#0b130f]/85"
+          : "border-b border-transparent bg-white/60 backdrop-blur-sm dark:bg-[#09110d]/60"
+      } ${isShadiInvitePage ? "pointer-events-none opacity-0" : ""}`}
+    >
+      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <Link
+            href="/"
+            className="group flex shrink-0 items-center gap-2.5 no-underline"
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#e5f5ec] text-[#0d6e3f] ring-1 ring-emerald-700/10 transition-transform duration-200 group-hover:scale-105 dark:bg-emerald-950/80 dark:text-emerald-400 dark:ring-emerald-400/20">
+              <HiCodeBracket className="h-[18px] w-[18px] stroke-[2.2]" />
+            </span>
+            <span className="font-fraunces text-[1.15rem] font-bold tracking-[-0.015em] text-slate-900 dark:text-white">
+              HeyAshu
+              <span className="text-[#0d6e3f] dark:text-emerald-400">.in</span>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-5 lg:space-x-7">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={
-                  item.isSpecial
-                    ? "inline-flex transition-transform duration-200 hover:scale-[1.02]"
-                    : `text-base font-medium transition-colors duration-200 ${
-                        router.pathname === item.href ||
-                        (item.href !== "/" && router.pathname.startsWith(item.href))
-                          ? "text-indigo-600 dark:text-indigo-400"
-                          : "text-gray-700 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400"
-                      }`
-                }
-                aria-current={item.isSpecial && isGardenNavActive ? "page" : undefined}
+          <div className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => {
+              const active = isItemActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.9rem] font-medium no-underline transition-colors ${
+                    active
+                      ? "bg-[#e5f4ec] font-semibold text-[#0d6e3f] dark:bg-emerald-950/80 dark:text-emerald-300"
+                      : "text-slate-600 hover:bg-emerald-50/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-white"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {item.badge ? (
+                    <span className="rounded-full bg-[#0d6e3f] px-2 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-white dark:bg-emerald-500 dark:text-slate-950">
+                      {item.badge}
+                    </span>
+                  ) : null}
+                </Link>
+              );
+            })}
+
+            {/* More Dropdown */}
+            <div className="relative" ref={moreRef}>
+              <button
+                type="button"
+                onClick={() => setMoreOpen((v) => !v)}
+                aria-expanded={moreOpen}
+                className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[0.9rem] font-medium transition-colors ${
+                  isMoreActive || moreOpen
+                    ? "bg-[#e5f4ec] font-semibold text-[#0d6e3f] dark:bg-emerald-950/80 dark:text-emerald-300"
+                    : "text-slate-600 hover:bg-emerald-50/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-emerald-950/40 dark:hover:text-white"
+                }`}
               >
-                {renderNavLabel(item)}
-              </Link>
-            ))}
-            
-            {NAV_SHOW_JOURNEY_ICON ? <JourneyNavIcon /> : null}
-            <ThemeToggle/>
+                <span>More</span>
+                <HiChevronDown
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    moreOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {moreOpen ? (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                    transition={{ duration: 0.16, ease: "easeOut" }}
+                    className="absolute left-0 top-[calc(100%+8px)] w-72 overflow-hidden rounded-2xl border border-emerald-950/10 bg-white/95 p-1.5 shadow-[0_18px_40px_-12px_rgba(13,110,63,0.18)] backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#101c16]/95"
+                  >
+                    {MORE_NAV_ITEMS.map((sub) => {
+                      const subActive =
+                        router.pathname === sub.href ||
+                        router.pathname.startsWith(`${sub.href}/`);
+                      return (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          onClick={() => setMoreOpen(false)}
+                          className={`block rounded-xl px-3.5 py-2.5 no-underline transition-colors ${
+                            subActive
+                              ? "bg-[#e8f6ee] text-[#0d6e3f] dark:bg-emerald-950/70 dark:text-emerald-300"
+                              : "hover:bg-emerald-50/70 dark:hover:bg-emerald-950/40"
+                          }`}
+                        >
+                          <div className="text-[13px] font-semibold text-slate-900 dark:text-white">
+                            {sub.label}
+                          </div>
+                          {sub.desc ? (
+                            <div className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                              {sub.desc}
+                            </div>
+                          ) : null}
+                        </Link>
+                      );
+                    })}
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+            </div>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="flex md:hidden items-center space-x-3">
-            {NAV_SHOW_JOURNEY_ICON ? <JourneyNavIcon /> : null}
-            <ThemeToggle/>
-            
+          {/* Right Action Cluster */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Theme toggle */}
             <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+              type="button"
+              onClick={() => setTheme(isDark ? "light" : "dark")}
+              aria-label="Toggle color theme"
+              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              className="grid h-9 w-9 place-items-center rounded-full border border-emerald-950/10 bg-[#f4f8f5] text-slate-600 transition-colors hover:border-emerald-700/30 hover:text-[#0d6e3f] dark:border-emerald-500/15 dark:bg-emerald-950/50 dark:text-amber-300 dark:hover:border-emerald-400/40"
+            >
+              {isDark ? (
+                <HiOutlineSun className="h-[18px] w-[18px]" />
+              ) : (
+                <HiOutlineMoon className="h-[18px] w-[18px]" />
+              )}
+            </button>
+
+            {/* Primary CTA */}
+            <a
+              href={PHONE_CALL_THIRTY_MIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 rounded-lg bg-[#0d6e3f] px-4 py-2 text-[13px] font-semibold text-white no-underline shadow-sm transition hover:bg-[#095731] dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 sm:inline-flex"
+            >
+              <span>Get in Touch</span>
+              <HiArrowRight className="h-3.5 w-3.5" />
+            </a>
+
+            {/* Mobile Hamburger */}
+            <button
+              type="button"
+              onClick={() => setIsOpen((v) => !v)}
+              aria-expanded={isOpen}
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              className="grid h-9 w-9 place-items-center rounded-lg border border-emerald-950/10 bg-[#f4f8f5] text-slate-700 transition hover:bg-emerald-50 dark:border-emerald-500/15 dark:bg-emerald-950/50 dark:text-slate-200 lg:hidden"
             >
               {isOpen ? (
-                <IoMdClose className="w-7 h-7" />
+                <IoMdClose className="h-5 w-5" />
               ) : (
-                <HiMenuAlt3 className="w-7 h-7" />
+                <HiMenuAlt3 className="h-5 w-5" />
               )}
             </button>
           </div>
         </div>
       </div>
-
-      {/* Mobile Navigation */}
-      <div className={`md:hidden fixed inset-0 bg-white dark:bg-gray-900 z-50 transition-all duration-500 ease-in-out transform ${
-        isOpen ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0 pointer-events-none'
-      }`}>
-        <div className="h-full flex flex-col">
-          <button 
-            onClick={() => setIsOpen(false)}
-            className="absolute top-4 right-4 p-2 text-gray-600 dark:text-gray-300"
-          >
-            <IoMdClose className="w-6 h-6" />
-          </button>
-          
-          <div className="flex-1 flex flex-col justify-center items-center space-y-8 px-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={
-                  item.isSpecial
-                    ? "inline-flex transition-transform duration-300 transform hover:scale-105"
-                    : `text-center w-full py-4 text-2xl font-medium transition-all duration-300 transform hover:scale-105 ${
-                        router.pathname === item.href
-                          ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 rounded-lg"
-                          : "text-gray-800 dark:text-gray-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg"
-                      }`
-                }
-                onClick={() => setIsOpen(false)}
-              >
-                {renderNavLabel(item, true)}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
     </nav>
+
+      {/* Mobile Navigation Drawer — rendered outside <nav> so backdrop-filter doesn't clip fixed height */}
+      <AnimatePresence>
+        {isOpen && !isShadiInvitePage ? (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 top-16 bottom-0 z-[100] overflow-y-auto border-t border-emerald-950/10 bg-white/[0.98] px-5 py-6 backdrop-blur-lg dark:border-emerald-500/15 dark:bg-[#09110d]/[0.98] lg:hidden"
+          >
+            <div className="mx-auto flex max-w-md flex-col gap-2">
+              {navItems.map((item) => {
+                const active = isItemActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium no-underline transition ${
+                      active
+                        ? "bg-[#e5f4ec] font-semibold text-[#0d6e3f] dark:bg-emerald-950/80 dark:text-emerald-300"
+                        : "text-slate-700 hover:bg-emerald-50/70 dark:text-slate-200 dark:hover:bg-emerald-950/40"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {item.badge ? (
+                      <span className="rounded-full bg-[#0d6e3f] px-2.5 py-0.5 text-[11px] font-semibold text-white dark:bg-emerald-500 dark:text-slate-950">
+                        {item.badge}
+                      </span>
+                    ) : null}
+                  </Link>
+                );
+              })}
+
+              <div className="my-2 border-t border-emerald-950/10 pt-3 dark:border-emerald-500/15">
+                <p className="mb-2 px-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  More
+                </p>
+                {MORE_NAV_ITEMS.map((sub) => (
+                  <Link
+                    key={sub.href}
+                    href={sub.href}
+                    onClick={() => setIsOpen(false)}
+                    className="block rounded-xl px-4 py-2.5 text-[15px] font-medium text-slate-600 no-underline transition hover:bg-emerald-50/70 hover:text-[#0d6e3f] dark:text-slate-300 dark:hover:bg-emerald-950/40"
+                  >
+                    {sub.label}
+                  </Link>
+                ))}
+              </div>
+
+              <a
+                href={PHONE_CALL_THIRTY_MIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d6e3f] px-5 py-3.5 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-[#095731] dark:bg-emerald-500 dark:text-slate-950"
+              >
+                <span>Get in Touch</span>
+                <HiArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </>
   );
 }
 

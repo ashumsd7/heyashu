@@ -1,3 +1,4 @@
+import Navbar from "@/components/base/Navbar";
 import Head from "next/head";
 import MainPage from "@/components/Home/MainPage";
 import dynamic from "next/dynamic";
@@ -34,6 +35,16 @@ export default function Home() {
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" href="/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+          rel="stylesheet"
+        />
         <meta
           name="description"
           content="Explore the journey of Ashutosh Anand Tiwari, a passionate coder and traveler. Dive into his blogs on tech, travel, and more."
@@ -76,3 +87,12 @@ export default function Home() {
     </>
   );
 }
+
+Home.getLayout = function getHomeLayout(page) {
+  return (
+    <>
+      <Navbar />
+      {page}
+    </>
+  );
+};
