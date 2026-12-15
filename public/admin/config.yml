@@ -138,7 +138,7 @@ collections:
         default: "https://i.ibb.co/PsNSxD9K/namaste-js-thumbnail.png"
         hint: "Defaults to the Namaste JavaScript thumbnail; you can upload a new image (saved to /images/namaste-javascript/) or paste an image URL."
       - { label: "Author", name: "author", widget: "string", default: "Ashutosh Anand Tiwari" }
-      - { label: "Tags", name: "tags", required: false, default: "#JavaScript, #NamasteJS, #JSNotes", widget: "string", hint: "Add tags comma separated e.g.: JavaScript, Closures, Event Loop, that can be used for SEO or categorization." }
+      - { label: "Tags", name: "tags", required: false, default: "#JavaScript #NamasteJS #JSNotes", widget: "string", hint: "Add tags comma separated e.g.: JavaScript, Closures, Event Loop, that can be used for SEO or categorization." }
       - label: "Your profile picture"
         name: "profilePic"
         widget: "image"

@@ -15,7 +15,7 @@ export const metaTagsForNamasteJS = {
     "Searchable, episode-by-episode Namaste JavaScript course notes — execution context, closures, event loop, promises & more.",
   ogImage: "https://i.ibb.co/PsNSxD9K/namaste-js-thumbnail.png",
   coursePath: "/digital-garden/notes/namaste-javascript-notes",
-  startPath: "/digital-garden/notes/namaste-javascript-notes/demo-chapter",
+  startPath: "/digital-garden/notes/namaste-javascript-notes/javascript-execution-context-call-stack-explained",
 };
 
 export const NAMASTE_JS_COURSE_ABOUT = [

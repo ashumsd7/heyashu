@@ -20,9 +20,9 @@ export { BACKEND, NODEJS, AKSHAY_SAINI, FRONTEND, NEWBIE, JAVASCRIPT };
  * Dynamic chapter markdown still lives under src/content/*.
  */
 
-export const AKSHAY_SAINI_AVATAR="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLsta1rjvtSLTy5cqxWHC0b05h8ZoHejpHwWmZ-yPxV7jkotf0G9PVMIWl&s=10"
-export const ANURAG_SINGH_AVATAR="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhdpdiLTqbrt6YF5rbegaFIIkd0r6C7QXutI9hi1KEJw&s=10"
-export const ASHUTOSH_ANAND_TIWARI_AVATAR="https://heyashu.in/_next/image?url=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F40313523%3Fv%3D4&w=48&q=75"
+export const AKSHAY_SAINI_AVATAR = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLsta1rjvtSLTy5cqxWHC0b05h8ZoHejpHwWmZ-yPxV7jkotf0G9PVMIWl&s=10"
+export const ANURAG_SINGH_AVATAR = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhdpdiLTqbrt6YF5rbegaFIIkd0r6C7QXutI9hi1KEJw&s=10"
+export const ASHUTOSH_ANAND_TIWARI_AVATAR = "https://heyashu.in/_next/image?url=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F40313523%3Fv%3D4&w=48&q=75"
 export const NOTES_CONFIG = [
   {
     id: "namaste-ai",
@@ -102,7 +102,7 @@ export const NOTES_CONFIG = [
       "AI Interview QnA Handbook: interview-ready notes on prompt engineering, LLMs, and GenAI — curated explanations with practical examples in Python and JavaScript.",
     homeDesc:
       "Interview-ready handbook for Artificial Intelligence and Generative AI: prompt engineering, zero-shot, few-shot, CoT, ReAct, and more — with examples you can use in real interviews.",
- 
+
     homeMeta: "AI · GenAI · Interview · Prompt Engineering · Ashutosh",
     featuredOnHome: true,
     homeOrder: 2,
@@ -206,8 +206,8 @@ export const NOTES_CONFIG = [
     tags: [FRONTEND, JAVASCRIPT, AKSHAY_SAINI, NEWBIE],
     githubLink:
       "https://github.com/ashumsd7/heyashu/tree/main/src/content/namaste-javascript-notes",
-    route: "/digital-garden/notes/namaste-javascript-notes/demo-chapter",
-    startRoute: "/digital-garden/notes/namaste-javascript-notes/demo-chapter",
+    route: "/digital-garden/notes/namaste-javascript-notes/javascript-execution-context-call-stack-explained",
+    startRoute: "/digital-garden/notes/namaste-javascript-notes/javascript-execution-context-call-stack-explained",
     shortDesc:
       "Deep-dive digital notes for Akshay Saini’s Namaste JavaScript course — covering Execution Context, Call Stack, Hoisting, Closures, Event Loop, and async JavaScript.",
     homeDesc:
