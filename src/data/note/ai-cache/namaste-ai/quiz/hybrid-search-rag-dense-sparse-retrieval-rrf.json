@@ -1,0 +1,94 @@
+{
+  "topic": "Hybrid Search in RAG with Dense Retrieval, Sparse Retrieval & RRF",
+  "description": "Test your understanding of combining Qdrant dense results with BM25 sparse results, normalizing payload keys, RRF fusion (`rrf.js`), and optimizing `query.js`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why does `query.js` pass `[vectorChunks, bm25Result]` through RRF instead of sorting by the raw scores returned by Qdrant and BM25?",
+      "options": [
+        "Because Qdrant scores are small decimals (e.g. `0.619`) while BM25 scores can be much larger numbers (e.g. `7.629`), so raw scores aren't directly comparable",
+        "Because BM25 scores are negative numbers",
+        "Because JavaScript `Map` cannot store decimal numbers"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Dense cosine similarity and sparse BM25 produce incompatible score scales. RRF relies on rank position (`1 / (c + rank)`) rather than raw score magnitude."
+    },
+    {
+      "id": 2,
+      "question": "In `query.js`, what two inputs are passed to `rrf(...)`?",
+      "options": [
+        "An array `[vectorChunks, bm25Result]` and the top-k limit `3`",
+        "Only the raw user query string",
+        "OpenAI API keys and the Qdrant collection schema"
+      ],
+      "correctAnswer": 0,
+      "explanation": "`const rrfResult = rrf([vectorChunks, bm25Result], 3)` passes both ranked lists inside one outer array plus `k = 3`."
+    },
+    {
+      "id": 3,
+      "question": "Which payload properties identify a chunk's location in the Qdrant dense search response vs. the BM25 response?",
+      "options": [
+        "Both use identical `payload.docId` strings",
+        "Qdrant uses `payload.file_path` and `payload.paragraph`, while BM25 uses `payload.filePath` and `payload.paragraphIndex`",
+        "BM25 omits `payload` completely"
+      ],
+      "correctAnswer": 1,
+      "explanation": "`rrf.js` reconciles both schemas using `(result.payload.filePath || result.payload.file_path)` and `paragraphIndex` vs. `paragraph`."
+    },
+    {
+      "id": 4,
+      "question": "What is the purpose of building `key = (result.payload.filePath || result.payload.file_path) + `#${idx}`` inside `rrf.js`?",
+      "options": [
+        "To encrypt the text before sending it to the LLM",
+        "To uniquely identify and merge scores when the same chunk appears in both dense and sparse results",
+        "To drop duplicate words inside a sentence"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Using a normalized chunk key lets `fused.get(key).score += ...` combine contributions from both retrieval lists for the same paragraph."
+    },
+    {
+      "id": 5,
+      "question": "What value is used for the RRF smoothing constant `c` in `rrf.js`?",
+      "options": [
+        "1",
+        "60",
+        "1000"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Standard RRF uses `c = 60` (`score += 1 / (60 + rank)`) so top ranks don't overpower steady consensus across retrievers."
+    },
+    {
+      "id": 6,
+      "question": "In `query.js`, which step runs immediately after `rrfResult` is computed?",
+      "options": [
+        "`buildContext(rrfResult)` formats the fused top chunks before calling `generateResponse(query, builtContext)`",
+        "`createEmbeddings` re-indexes the entire `.txt` file",
+        "The user query is deleted"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The fused Top-K chunks are passed to `buildContext(rrfResult)`, and that context along with `query` goes to `generateResponse`."
+    },
+    {
+      "id": 7,
+      "question": "In the episode's `rrf.js` snippet, why should you watch out for `sort((a, b) => b.score = a.score)` and `let rank = 0` inside the inner loop?",
+      "options": [
+        "Because `b.score = a.score` assigns instead of subtracting (`b.score - a.score`), and resetting `rank` inside the inner loop prevents rank from incrementing per item",
+        "Because `sort` only works on strings in ES modules",
+        "Because `Map` is already sorted descending automatically"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A valid comparator subtracts (`b.score - a.score`), and `rank` should track each item's 1-based position across that retriever's list (declared outside the inner `for (const result of results)` loop)."
+    },
+    {
+      "id": 8,
+      "question": "What performance improvement does the episode suggest at the end for `query.js`?",
+      "options": [
+        "Remove dense retrieval entirely",
+        "Replace sequential `await` calls with `Promise`-based concurrency (such as `Promise.all`) where operations don't depend on each other",
+        "Run Qdrant embeddings inside CSS"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Running independent async steps concurrently with Promises reduces end-to-end retrieval latency."
+    }
+  ]
+}

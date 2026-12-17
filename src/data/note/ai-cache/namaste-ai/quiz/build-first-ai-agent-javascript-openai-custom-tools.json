@@ -1,0 +1,94 @@
+{
+  "topic": "Build Your First AI Agent with JavaScript, OpenAI & Custom Tools",
+  "description": "Quiz on AI agents (`Intelligence + Actions`), Workflows vs. Agents, HITL vs. Autonomous agents, building `menu.js` + `ask.js`, and why dynamic tool calling matters.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "According to the episode, what two ingredients define an AI agent?",
+      "options": [
+        "CSS + HTML",
+        "Intelligence (LLM) + Actions (tools)",
+        "Vectors + BM25 only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The episode sums up agents as **Intelligence + Actions**: an LLM provides reasoning, while tools let the app perform real operations."
+    },
+    {
+      "id": 2,
+      "question": "What does HITL stand for in the context of AI agents?",
+      "options": [
+        "Hypertext Inference Token Layer",
+        "Human-in-the-Loop",
+        "Hybrid Index Translation Logic"
+      ],
+      "correctAnswer": 1,
+      "explanation": "When humans confirm or steer decisions inside an agent's steps, it is called Human-in-the-Loop (HITL); without human intervention, it is an Autonomous Agent."
+    },
+    {
+      "id": 3,
+      "question": "How does a Workflow differ from an AI Agent?",
+      "options": [
+        "A workflow follows a strict pre-set sequence (`if this, do that`), while an AI agent chooses steps and tools dynamically to reach a goal",
+        "An AI agent cannot call functions",
+        "A workflow always costs more tokens because it decides every step from scratch"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Workflows are rigid tracks ideal for predictable automation; agents observe tool results, adapt, and pick next actions on their own."
+    },
+    {
+      "id": 4,
+      "question": "What happens in the first version of `ask.js` before `getMenu()` is added when you ask for the price of a Paneer Roll at Namaste Eats?",
+      "options": [
+        "It returns ₹120 immediately from pre-training memory",
+        "The model asks which Namaste Eats location/menu you mean because it has no access to your private menu data",
+        "Node.js throws a syntax error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Out of the box, an LLM lacks private business data like your custom restaurant menu."
+    },
+    {
+      "id": 5,
+      "question": "What unit does `getMenu()` in `menu.js` store prices in, and how do the system instructions tell the model to present them?",
+      "options": [
+        "US cents converted to Euros",
+        "`pricePaise` converted to Indian Rupees (`₹`, where `100 paise = ₹1`)",
+        "Kilobytes per item"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Menu items use `pricePaise` (e.g. `12000` for Paneer Roll), and the prompt instructs the model to divide by 100 and format as `₹120`."
+    },
+    {
+      "id": 6,
+      "question": "Which npm packages are installed in the `ai-agents` project setup?",
+      "options": [
+        "`openai` and `dotenv`",
+        "`express` and `mongoose`",
+        "`qdrant-client` and `fast-bm25`"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The project initializes with `npm init -y`, then installs `npm i openai` and `npm i dotenv` to load `OPENAI_API_KEY`."
+    },
+    {
+      "id": 7,
+      "question": "What problem does the episode point out when `ask.js` calls `await getMenu()` unconditionally before every prompt?",
+      "options": [
+        "It breaks `JSON.stringify`",
+        "Even simple greetings like `\"Hello\"` or `\"Who are you?\"` trigger unnecessary menu fetches because the model isn't deciding when to use the tool",
+        "OpenAI rejects prompts longer than 5 words"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Always running `getMenu()` upfront wastes work; smart tool calling lets the LLM decide **when** a tool is actually needed."
+    },
+    {
+      "id": 8,
+      "question": "Which use case in the episode illustrates why an LLM needs a live weather/temperature tool?",
+      "options": [
+        "Formatting a JavaScript string",
+        "Answering the current temperature of a city accurately (live real-time information)",
+        "Explaining what a `const` variable is"
+      ],
+      "correctAnswer": 1,
+      "explanation": "LLMs do not have live real-time data on their own, so answering current city temperature requires calling an external tool or API."
+    }
+  ]
+}

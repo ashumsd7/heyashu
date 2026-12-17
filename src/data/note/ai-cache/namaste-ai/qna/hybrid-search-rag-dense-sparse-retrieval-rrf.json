@@ -1,0 +1,41 @@
+{
+  "topic": "Hybrid Search in RAG with Dense Retrieval, Sparse Retrieval & RRF",
+  "description": "Q&A covering how `rrf.js` merges Qdrant vector results and BM25 keyword results, normalizes chunk keys, avoids common bugs, and connects into `query.js`.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why can't we simply compare Qdrant scores and BM25 scores directly to pick the Top-K chunks?",
+      "answer": "Qdrant dense search produces decimal similarity scores (e.g. `0.6195` or `0.5868`), whereas BM25 produces much larger keyword scores (e.g. `7.6297` or `6.5287`). Because the two scoring systems operate on completely different scales, RRF uses rank positions instead of raw score values."
+    },
+    {
+      "id": 2,
+      "question": "How does `query.js` orchestrate Hybrid Search from start to finish?",
+      "answer": "1) Embed the query with `createEmbeddings([query])`, 2) fetch dense chunks with `retrieveChunks(embedding)` and sparse chunks with `retrieveBM25(query)`, 3) fuse both lists via `rrf([vectorChunks, bm25Result], 3)`, 4) pass `rrfResult` to `buildContext`, and 5) generate the final LLM answer with `generateResponse(query, builtContext)`."
+    },
+    {
+      "id": 3,
+      "question": "How does `rrf.js` match the same paragraph coming from both Qdrant and BM25 when their payload shapes differ?",
+      "answer": "Qdrant results store `payload.file_path` and `payload.paragraph`, while BM25 results store `payload.filePath` and `payload.paragraphIndex`. `rrf.js` normalizes them into a single deduplication key `(result.payload.filePath || result.payload.file_path) + '#' + idx` inside a `Map`."
+    },
+    {
+      "id": 4,
+      "question": "How does the RRF formula in `rrf.js` update a chunk's fused score?",
+      "answer": "Using smoothing constant `c = 60`, each occurrence of a chunk in a ranked list adds `1 / (c + rank)` to `fused.get(key).score`. Chunks appearing near the top of both dense and sparse lists accumulate the highest combined score."
+    },
+    {
+      "id": 5,
+      "question": "What subtle bugs in the raw notes' `rrf.js` snippet should you fix if implementing it in production?",
+      "answer": "Three things: 1) initialize `rank` outside the inner `for (const result of results)` loop so rank progresses 1, 2, 3...; 2) use subtraction `b.score - a.score` instead of assignment `b.score = a.score` inside `.sort(...)`; and 3) match `await rrf(...)` consistently depending on whether `rrf` is `async` or synchronous."
+    },
+    {
+      "id": 6,
+      "question": "Why does the episode suggest converting sequential `await` calls in `query.js` to Promises?",
+      "answer": "Right after creating the query embedding, `retrieveChunks(embedding)` and `retrieveBM25(query)` don't depend on each other's output (in fact `retrieveBM25(query)` doesn't even need the embedding!). Running independent tasks in parallel with `Promise.all` cuts retrieval latency noticeably."
+    },
+    {
+      "id": 7,
+      "question": "What happens to a chunk that appears in only one list (dense OR sparse) versus both lists?",
+      "answer": "If a chunk appears in only one list at rank 1, it gets `1 / 61`. If another chunk appears in both lists even at slightly lower ranks (say rank 2 in each), its combined score `2 / 62` beats single-list items—rewarding consensus between meaning and exact keywords."
+    }
+  ]
+}

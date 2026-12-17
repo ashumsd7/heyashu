@@ -1,0 +1,41 @@
+{
+  "intro": "This episode implements Reciprocal Rank Fusion (`rrf.js`) in `query.js` to merge Top-K results from Qdrant dense vector retrieval and BM25 sparse keyword search into a single unified ranking for Hybrid Search RAG.",
+  "sections": [
+    {
+      "heading": "Why RRF Is Needed Between Dense & Sparse Search",
+      "definition": "Semantic search (cosine similarity) and BM25 output completely incompatible score scales, so raw scores cannot be added or compared directly.",
+      "points": [
+        "Dense retrieval from Qdrant returns decimal similarity scores (for example `0.6195` or `0.5868`)",
+        "BM25 sparse retrieval outputs unbounded keyword relevance scores (for example `7.6297` or `6.5287`)",
+        "Reciprocal Rank Fusion ignores raw score magnitude and merges lists cleanly using each chunk's rank position"
+      ]
+    },
+    {
+      "heading": "Unified Payload Keys Across Qdrant & BM25",
+      "definition": "Dense Qdrant results and custom BM25 results use slightly different payload property names, so `rrf.js` normalizes both into a consistent deduplication key.",
+      "points": [
+        "Qdrant dense chunks store `payload.file_path` and `payload.paragraph`",
+        "BM25 sparse chunks store `payload.filePath` and `payload.paragraphIndex`",
+        "Normalizing into `key = (payload.filePath || payload.file_path) + '#' + idx` ensures identical chunks found by both methods merge into one entry"
+      ]
+    },
+    {
+      "heading": "Inside `rrf(resultList, k = 3)`",
+      "definition": "Each ranked list contributes `1 / (c + rank)` (with smoothing constant `c = 60`) to a shared `Map`, boosting chunks that rank well across multiple retrievers.",
+      "points": [
+        "`resultList` holds `[vectorChunks, bm25Result]` from `retrieveChunks(embedding)` and `retrieveBM25(query)`",
+        "The `fused` Map stores `{ payload, score }` per normalized chunk key and accumulates `score += 1 / (c + rank)`",
+        "Entries are sorted descending by fused score and `.slice(0, k)` selects the top `k` chunks (default `3`) before `buildContext` and `generateResponse`"
+      ]
+    },
+    {
+      "heading": "End-to-End Query Flow & Async Optimization",
+      "definition": "The complete `query.js` pipeline connects embedding, dual retrieval, RRF fusion, context construction, and LLM generation—and can be sped up further using Promises.",
+      "points": [
+        "Full pipeline: `createEmbeddings` → `retrieveChunks` + `retrieveBM25` → `rrf([vectorChunks, bm25Result], 3)` → `buildContext` → `generateResponse`",
+        "In the tutorial's `rrf.js`, rank increments per item and `.sort((a, b) => b.score - a.score)` orders highest RRF scores first (watch for typo bugs like `b.score = a.score` or resetting `let rank = 0` inside the inner loop)",
+        "Since `retrieveChunks` and `retrieveBM25` are independent once `embedding` / `query` are ready, replacing sequential `await`s with `Promise.all` improves latency"
+      ]
+    }
+  ]
+}

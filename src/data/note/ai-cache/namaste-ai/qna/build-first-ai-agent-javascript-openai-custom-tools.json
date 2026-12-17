@@ -1,0 +1,41 @@
+{
+  "topic": "Build Your First AI Agent with JavaScript, OpenAI & Custom Tools",
+  "description": "Q&A on AI agents (`Intelligence + Actions`), Workflows vs. Agents, HITL vs. Autonomous agents, `menu.js` + `ask.js`, and why on-demand tool calling is needed next.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How is an AI Agent defined in simple terms in this episode?",
+      "answer": "An AI agent is a program (`Intelligence + Actions`) that uses an LLM to choose its next step toward a goal, execute actions via tools, inspect the results, and iterate until the task is complete."
+    },
+    {
+      "id": 2,
+      "question": "What is the key difference between a Workflow and an AI Agent?",
+      "answer": "A workflow follows a strict, developer-defined checklist (`Step A → Step B → Step C`) suited for predictable tasks. An AI agent receives a goal and a set of tools, and decides on its own which steps and tools to use based on changing results."
+    },
+    {
+      "id": 3,
+      "question": "What is the difference between an HITL agent and an Autonomous agent?",
+      "answer": "In a Human-in-the-Loop (HITL) agent, a person stays involved to confirm or steer critical decisions (like approving a date or booking). In an Autonomous agent, the agent completes the multi-step goal end-to-end without human intervention."
+    },
+    {
+      "id": 4,
+      "question": "What are the main limitations of a plain LLM without tools or integrations?",
+      "answer": "A standalone LLM has no access to live real-time data (like current weather or stock prices), has no access to private internal data (like your restaurant's menu), and cannot execute real-world actions (like sending an email or canceling an order) on its own."
+    },
+    {
+      "id": 5,
+      "question": "What role do `menu.js` and `ask.js` play in the episode's hands-on example?",
+      "answer": "`menu.js` exports `getMenu()`, returning Namaste Eats menu items with `pricePaise`. `ask.js` initializes OpenAI (`client.responses.create`), injects instructions to convert paise to `₹`, passes the fetched menu items into the input, and gets the exact answer (`The Paneer Roll costs ₹120.`)."
+    },
+    {
+      "id": 6,
+      "question": "Why does the episode call the initial `ask.js` implementation 'not a fully-fledged agent' yet?",
+      "answer": "Because `ask.js` blindly calls `await getMenu()` on every single question—even on `\"Hello\"` or `\"Who are you?\"`. A true agent lets the LLM decide **when** a tool call is actually needed instead of executing every tool upfront."
+    },
+    {
+      "id": 7,
+      "question": "What controls how much power an AI agent actually has inside an application?",
+      "answer": "The host application sets the limits: it decides which tools (`Actions`) exist, what boundaries and instructions apply, and when user approval or API guards are enforced."
+    }
+  ]
+}

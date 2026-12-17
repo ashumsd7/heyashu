@@ -1,0 +1,41 @@
+{
+  "intro": "Season 5 Episode 1 introduces AI Agents (`Intelligence + Actions`)—contrasting rigid rule-based Workflows with goal-driven Agents, and showing step by step how passing custom JavaScript tools (`menu.js`) bridges an LLM's private-knowledge blind spot in `ask.js`.",
+  "sections": [
+    {
+      "heading": "What Is an AI Agent? (Intelligence + Actions)",
+      "definition": "An AI agent is a program that uses an LLM to decide its next action toward a goal, inspect tool/action outputs, and loop until the task is complete or human input is needed.",
+      "points": [
+        "Core formula: **Intelligence** (from the LLM) + **Actions** (real steps executed through tools)",
+        "Human-in-the-Loop (**HITL**) agents pause for human confirmation on sensitive choices; **Autonomous Agents** run end-to-end without manual approval",
+        "Unlike standard Q&A chatbots that only generate text, agents read external state and take actions (checking calendars, calling APIs, booking tickets)"
+      ]
+    },
+    {
+      "heading": "Workflow vs. AI Agent",
+      "definition": "A workflow follows a fixed, pre-programmed path (`Step A → Step B → Step C`), whereas an AI agent reasons dynamically over a goal and available tools.",
+      "points": [
+        "Workflows work best for predictable, repetitive flows where every branch is planned ahead by a developer (e.g., form submit → save to sheet → send static email)",
+        "AI agents handle messy, unpredictable goals (e.g., planning a ₹15,000 weekend trip to Jaipur by checking fares, comparing hotels, and adapting if prices spike)",
+        "The host application defines the boundaries and safety limits of what the agent is allowed to execute"
+      ]
+    },
+    {
+      "heading": "Why LLMs Need Tools for Private & Live Data",
+      "definition": "An out-of-the-box LLM has no access to your private databases, internal restaurant menus, or live real-time data—and cannot perform side effects on its own.",
+      "points": [
+        "In `ask.js`, asking `\"What is the Cost of Paneer Roll at Namaste Eats\"` initially causes the LLM to hesitate because it doesn't know Namaste Eats' menu",
+        "Creating a custom JavaScript tool (`getMenu()` in `menu.js` returning items with `pricePaise`) supplies domain data so the LLM converts `12000` paise and answers `₹120` accurately",
+        "Clear system instructions guide formatting, currency conversion (`100 paise = ₹1`), conciseness, and fallback behavior for missing items"
+      ]
+    },
+    {
+      "heading": "The Next Limitation: Smart Tool Calling",
+      "definition": "Always calling `getMenu()` eagerly and stuffing the entire menu into every prompt is wasteful when the user just says `\"Hello\"` or `\"Who are you?\"`.",
+      "points": [
+        "Hardcoding `await getMenu()` runs the function on every single user message, regardless of intent",
+        "True agentic tool calling lets the LLM decide **when** a tool (like `getMenu` or a weather lookup) is actually needed vs. answering directly",
+        "Next step in the series: registering structured tool schemas so the model invokes JavaScript functions dynamically on demand"
+      ]
+    }
+  ]
+}
