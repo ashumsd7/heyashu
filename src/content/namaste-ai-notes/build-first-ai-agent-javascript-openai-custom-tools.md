@@ -75,7 +75,7 @@ An AI agent is like hiring a capable human assistant. Instead of giving them a r
 
 Now, I think you understand what an agent is and how intelligence and actions are used in an agent!
 
-Each company has its own AI agent. For example, ChatGPT has **Operator**, and Meta has **Muse**. These are agents, and they are different from AI assistants like ChatGPT, which mostly answer questions. An agent does more than just answer questions. It can perform tasks using tools, actions, and workflows.
+Each company has its own AI agent. For example, ChatGPT has **Dots**, and Meta has **Muse**. These are agents, and they are different from AI assistants like ChatGPT, which mostly answer questions. An agent does more than just answer questions. It can perform tasks using tools, actions, and workflows.
 
 #### LLM Limitations
 
